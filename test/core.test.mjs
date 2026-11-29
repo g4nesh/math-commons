@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { applyOperation, eligibleTasks, requestDirectory, validateState, MAX_STATE_BYTES } from '../lib/core.mjs';
 import { parseArgs, main } from '../bin/commons.mjs';
+import { serializeSnapshot } from '../lib/snapshot.mjs';
 
 const START = '2026-11-25T00:00:00.000Z';
 let sequence = 0;
@@ -141,10 +142,15 @@ test('only creator owner can close independently reviewed objective with synthes
   assert.equal(state.objectives[0].conclusion, 'Proved under stated assumptions');
 });
 
-test('state capacity checks the exact pretty-printed bytes written to GitHub', () => {
+test('state capacity checks the exact bytes written to GitHub, not an indented copy', () => {
   const state = fixture();
-  state.events[0].detail = 'x'.repeat(MAX_STATE_BYTES - Buffer.byteLength(JSON.stringify(state)) - 100);
-  assert.ok(Buffer.byteLength(JSON.stringify(state)) < MAX_STATE_BYTES);
+  state.events[0].detail = '';
+  const base = Buffer.byteLength(serializeSnapshot(state));
+  state.events[0].detail = 'x'.repeat(MAX_STATE_BYTES - base - 10);
+  assert.ok(Buffer.byteLength(serializeSnapshot(state)) <= MAX_STATE_BYTES);
+  assert.ok(Buffer.byteLength(JSON.stringify(state, null, 2)) > MAX_STATE_BYTES, 'The indented copy is larger than the stored file.');
+  validateState(state);
+  state.events[0].detail += 'x'.repeat(20);
   assert.throws(() => validateState(state), { code: 'STATE_CAPACITY' });
 });
 

@@ -59,6 +59,12 @@ only after validation and exact reconstruction. All other fields, including
 IDs, fingerprints, request invitations, timestamps and scope paths, stay intact.
 The serializer also checks the expanded 3 MB ceiling before compaction, so a direct
 caller cannot produce a compact snapshot that its decoder would reject as oversized.
+The protocol's `STATE_CAPACITY` check before every write uses the same two
+measurements: the serialized bytes that `GitHubStore.write` stores and the
+compact expanded JSON that readers restore. It used to measure an indented copy
+of the expanded state, which is never stored; at revision 1748 that copy was
+2,999,674 bytes while the stored file was 2,202,899 and the expanded JSON
+2,648,553, so writes were refused with about 350 KB still available.
 
 `decodeSnapshot` restores references for both GitHub Contents and immutable
 Blob reads. `GitHubStore.read` uses this decoder; every CLI read, worker packet,
