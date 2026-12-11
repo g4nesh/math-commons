@@ -2,7 +2,7 @@
 
 The [minimum quotient calculation](hermitian59.md) supplies four binary masks up to shifts, dilations and scalar multiplication. Here a reflection means a symmetry **within a single color of one row**. A [reflection taking a color to the other row](color-norms59.md) is a separate condition.
 
-The inventories of [19-site masks](reflected59-inventory-19.json) and [20-site masks](reflected59-inventory-20.json) are complete. They leave **197,336 deficient-color cases and 1,551,823 majority-color cases** for physical completion. The inventory and the sample controls alone do not exclude either family.
+**If the quotient has weight 13, neither row can have a reflection-symmetric deficient color.** The [19-site inventory](reflected59-inventory-19.json) gives 197,336 cases after the input and output checks. All have been tested. The [20-site inventory](reflected59-inventory-20.json) gives 1,551,823 majority-color cases. The deficient-color result leaves those cases open.
 
 ## Marking a color
 
@@ -29,6 +29,20 @@ Project each column $Z^jU$ at an available site onto $B$. Appending a parity bit
 
 For each kernel translate, check the sizes of $F,G$ and then the directed lag counts. The target at every nonzero shift is $(38,40,40)$. To count disagreements, take the union of the changes in membership of the first and second masks. For the skew check, count transitions $0\to1$ minus $1\to0$ across the two rows. The difference is the same for each cyclically consecutive pair of digits because the transition table has equal row and column marginals. Thus zero skew and 80 disagreements suffice. Negating a shift interchanges the two directed counts, so 29 tests suffice. The worker checks any exact witness literally at all 58 shifts and pauses for review.
 
+## Complete deficient-color result
+
+The [completion receipt](reflected59-19.json) covers all four support classes. Each of the 197,336 systems contributes exactly the number of assignments predicted by its dimension. The following columns count assignments surviving the indicated tests in order.
+
+| Support | Assignments | Correct sizes in both rows | Through lag 8 | Through lag 9 | Through lag 10 |
+|---:|---:|---:|---:|---:|---:|
+| 42147678219 | 51,729,399,808 | 6,504,780,362 | 9 | 1 | 0 |
+| 152950555145 | 51,837,403,136 | 6,518,579,414 | 7 | 0 | 0 |
+| 558568772617 | 51,604,619,264 | 6,489,051,927 | 10 | 0 | 0 |
+| 562658353245 | 51,752,468,480 | 6,507,513,270 | 7 | 0 | 0 |
+| **Total** | **206,923,890,688** | **26,019,924,973** | **33** | **1** | **0** |
+
+The [finalist checker](reflected59-finalists.py) reads each ordered stream, checks it against the inventory, recomputes all totals and digests, then selects every mask with any filling through lag 8. It repeats these systems by joining two lists of unrestricted assignments. The [selected cases](reflected59-19-finalists.json) permit this second check without the large work directory. The one filling that passed the first nine lags failed at lag 10. A pair would pass all 29, so the deficient-color exclusion follows. This applies to either row by the normalization above.
+
 ## Checks and reproduction
 
 The [expanded control](reflected59-control.py) takes the first and last eight masks per list and every excess-dimension system. It splits the 39 positions into sets of 19 and 20, matches all pairs of subsets by the forbidden output positions and counts digit transitions directly. All 32 counters agree with the kernel method on each of [155 cases](reflected59-control.json). Among 131,072,000 assignments, 16,478,296 have the right sizes in both rows. Fourteen pass the first five lags and none passes the sixth. These samples are included in full runs.
@@ -47,6 +61,15 @@ do
         --prepare --compare "reflected59-inventory-$k.json"
 done
 python3 -IB reflected59-control.py "$D/cases" "$D/solve" "$D/check" --compare reflected59-control.json
+~~~
+
+To check the deficient-color result and rejoin the selected masks, use the checker and the binary built above. The last two commands run the full enumeration and repeat the selection directly from it.
+
+~~~sh
+python3 -IB reflected59-check.py reflected59-19.json
+python3 -IB reflected59-finalists.py reflected59-19.json "$D/check" --compare reflected59-19-finalists.json
+python3 -IB reflected59.py "$D/cases" 19 --solver "$D/solve" --audit "$D/check" --compare reflected59-19.json
+python3 -IB reflected59-finalists.py reflected59-19.json "$D/check" --work "$D/cases" --compare reflected59-19-finalists.json
 ~~~
 
 For physical completion, the [driver](reflected59.py) pins sources and binaries, saves compressed blocks of 256 cases, and checks the full ordered stream on resumption. Each raw line lists the marked masks, dimension, assignment count, two successive weight counts and 29 successive shift counts. A completed support receipt includes a digest of these lines. For example, the following selects one support. Without the support selector it covers the entire marked size. Omitting the binaries checks existing blocks without running missing cases.

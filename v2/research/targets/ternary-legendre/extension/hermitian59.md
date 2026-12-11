@@ -2,7 +2,7 @@
 
 The first nonmonomial weight in $\mathbb F_4[Z]/(Z^{59}-1)$ for $UU^\dagger=1$ is **13**. There are **41,064 labeled units** at that weight, in **four classes** under shifts, nonzero dilations and multiplication by a nonzero scalar. In each class the nonzero coefficients are all equal. Here $U^\dagger$ conjugates the coefficients and reverses the sites.
 
-After the [singular-row exclusion](singular59-census.md), both polynomials of a physical pair are units. Their autocorrelations coincide modulo two, so the quotient $Y/X$ satisfies this equation. A monomial would make the rows shifted phase copies, [already excluded](affine59-search.md). Consequently the quotient has weight at least 13. At equality there are no exceptional phase/shift alignments, by the bounds [25 for one](one-alignment59.md) and [29 for two](primitive-zero-quotients59.md). This classifies algebraic operators only. Existence of physical pairs at this or any other quotient weight remains open.
+After the [singular-row exclusion](singular59-census.md), both polynomials of a physical pair are units. Their autocorrelations coincide modulo two, so the quotient $Y/X$ satisfies this equation. A monomial would make the rows shifted phase copies, [already excluded](affine59-search.md). Consequently the quotient has weight at least 13. At equality there are no exceptional phase/shift alignments, by the bounds [25 for one](one-alignment59.md) and [29 for two](primitive-zero-quotients59.md). At equality, [neither deficient color can have a reflection center](reflected59.md). Existence of physical pairs at this or any other quotient weight remains open.
 
 ## Support coverage
 
