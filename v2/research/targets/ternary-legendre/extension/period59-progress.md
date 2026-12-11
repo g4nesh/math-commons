@@ -13,7 +13,7 @@ python3 -IB period59-progress.py
   3,381 and 2,801 first-prime masks. None passed the second prime. The
   sole untested case at this checkpoint is group 59-1-0, split 18,
   slice 1 of the zero-based slices 0, 1 and 2. It has half sizes 9 and
-  10 and omits zero. The 119 cuts do not close the search.
+  10 and omits zero. The [final receipt](one-split-six-physical59.md) subsequently closed the last cut.
 * **Four changes.** The single-site solver matched 477 of the 520 new
   [production trees](four-frontier-mod4.json) and 911 of their 1,068
   leaves. The checker binds each saved marker to the tree and executable

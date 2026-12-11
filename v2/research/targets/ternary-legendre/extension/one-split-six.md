@@ -2,7 +2,7 @@
 
 At period 53, a component of a ternary Legendre pair with exactly one unequal opposed pair about an ordinary reflection center must have **at least eight and at most sixteen nonreal lags up to sign**, always an even number. Here a lag is nonreal when the periodic autocorrelation has a nonzero imaginary part. The other component has the opposite imaginary part at each lag and is otherwise unrestricted. The earlier [one-split enumeration](one-split-spectrum.md) left 427 possible words at six lags. The arithmetic and physical checks below exclude a mate for every one of them.
 
-At period 59 the same arithmetic excludes 213 of the 251 words on the six-lag boundary. The remaining 38 require a separate physical search. The earlier even range of six to eighteen remains valid at this checkpoint. Neither period has a known pair from these calculations.
+At period 59 the same arithmetic excludes 213 of the 251 words on the six-lag boundary. The [complete physical search](one-split-six-physical59.md) excludes all 38 remaining words with an unrestricted mate. The number of nonreal lags up to sign is thus **even and between eight and eighteen**. Neither period has a known pair from these calculations.
 
 ## The norm that a mate would supply
 
@@ -53,6 +53,8 @@ python3 -B one-split-six.py "$D/spectra" --p 53 --export "$D/rows.json"
 python3 -B one-split-six.py "$D/spectra" --p 59
 python3 -IB fixed-row-batch.py controls "$D/batch"
 python3 -IB fixed-row-evidence.py replay one-split-six-physical53.json.gz --complete
+python3 -IB fixed-row-evidence.py replay one-split-six-physical59.json.gz --complete
+python3 -IB one-split-six-59-mask-count.py
 python3 -IB fixed-row-batch.py prepare "$D/rows.json" "$D/new"
 ~~~
 
