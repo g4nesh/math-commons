@@ -1,0 +1,79 @@
+# The period-59 arithmetic screen at weight 17
+
+The [extended-code calculation](primitive-zero-extended18.md) gives
+7,592 balanced orientations up to row exchange for each asymmetric
+shape. Every one fixes both deficient letters and requires exactly
+14 common copies of each letter. The [screen receipt](asymmetric59-weight17-screen.json)
+leaves 71,198 tasks across all 26 shapes. **This is partial coverage of
+weight 17.** Every shape has orientations still requiring a physical
+completion test.
+
+| Binary rank | Shapes | Balanced orientations | Power exclusions | Additional divisor exclusions | Tasks for completion |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 83 | 12 | 91,104 | 35,352 | 22,544 | 33,208 |
+| 84 | 14 | 106,288 | 41,944 | 26,354 | 37,990 |
+| **Total** | **26** | **197,392** | **77,296** | **48,898** | **71,198** |
+
+## Verification of the screen
+
+The [driver](asymmetric59-weight17.py) checks the SHA-256 of the full
+radius-seven catalog and verifies its orbit records by polynomial
+division. It compares all 96 classes in the extended weight-18 layer
+with the six projective seeds. The 26 asymmetric weight-17 classes are
+numbered from zero by increasing pair of bit masks. For each shape,
+the balanced orientations computed by array arithmetic agree with the
+list obtained by testing all $2^{16}$ choices with the first change
+positive.
+
+The [arithmetic tests](asymmetric59-lift.md#arithmetic-screen-for-every-sign)
+use the same certified cosine intervals and exact reconstruction of
+$n$ as at weights 15 and 16. The first test rejects a real conjugate
+where $80-\delta\bar\delta$ is negative. For a surviving positive norm
+$n$ the second test looks for a divisor $u$ satisfying
+\[
+ u>1,\quad \gcd(u,n/u)=\gcd(u,177)=1,\quad u\not\equiv1\pmod{177}.
+\]
+First strip factors of 3 and 59 and test the entire remaining part.
+Then try the full powers of prime divisors of the form $354i-1$ for
+$1\le i\le10{,}000$. This finite list only affects the number of
+rejections. Each rejection checks the actual divisor conditions.
+The receipt binds the sorted orientations, power witnesses, signed
+norms and divisors to one digest per orbit. Regenerating the screen
+also recovers the list of signs for each worker.
+
+## Controls and replay
+
+The two pilot inputs use the first surviving orientation of orbits
+0 and 3. A scalar traversal and a separate traversal in cosets of
+order 59 each tested 536,870,913 phases per input. The two traversals
+agree on all counters. Orbit 0 gave 15 balanced fillings on that input
+and orbit 3 gave 14. None passed every directed shift. The pilots are
+part of the frontier and are counted again in any full replay.
+
+The following commands use Python with NumPy and a C++17 compiler.
+The two compiler flags for hardware instructions are optional on
+other architectures. The [checker](asymmetric59-check17.py) compares
+the arithmetic results and regenerates the pilot packets. With the
+binary supplied it also repeats both traversals.
+
+~~~sh
+D=$(mktemp -d)
+c++ -O3 -std=c++17 -mpopcnt primitive-distance-audit.cpp -o "$D/catalog"
+"$D/catalog" --orbit59 > "$D/c59"
+python3 -IB asymmetric59-weight17.py "$D/c59" "$D/tasks"
+c++ -O3 -std=c++17 -mpopcnt -mpclmul asymmetric59-lift.cpp -o "$D/phase"
+python3 -IB asymmetric59-controls.py "$D/phase"
+python3 -IB asymmetric59-check17.py "$D/tasks" --binary "$D/phase"
+~~~
+
+Use the [restartable worker](asymmetric59-run17.py) with the same
+frontier. For example, the following selects the smallest task list.
+The worker stores one receipt per input, compares both traversals for
+the first input, and checks any reported pair against all 58 directed
+lags. A witness pauses the run. Verification rebuilds every packet
+and checks exact coverage and all recorded counters.
+
+~~~sh
+python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 18 --run "$D/phase"
+python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 18 --verify "$D/orbit-18.json"
+~~~

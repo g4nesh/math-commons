@@ -1,0 +1,405 @@
+{
+  "catalog_sha256": "2b1016895adee80624f1f65b4a472ff717756e15dc47e76da4ea46226a660fdf",
+  "frontier_sha256": "e7dca8b7f2e5b95412a38c1404d6ca5ab47d01b253f328171d8ed30873c1ff3c",
+  "orbits": [
+    {
+      "divisors": 1864,
+      "index": 0,
+      "orientations": 7592,
+      "planes": [
+        25274937,
+        146508824915378697
+      ],
+      "power": 2912,
+      "rank": 83,
+      "records_sha256": "8d7e7197ba972d5e09921fc053576aaa1dcfcc076d93fa61525b4befaa59f6d9",
+      "remaining": 2816,
+      "tasks": 2816
+    },
+    {
+      "divisors": 1920,
+      "index": 1,
+      "orientations": 7592,
+      "planes": [
+        403899337,
+        288247968609928837
+      ],
+      "power": 2903,
+      "rank": 83,
+      "records_sha256": "5532e690fa6d9903f7cd6b3fb1af118fbb6e11d420022c0873986eade298865b",
+      "remaining": 2769,
+      "tasks": 2769
+    },
+    {
+      "divisors": 1823,
+      "index": 2,
+      "orientations": 7592,
+      "planes": [
+        2258774098,
+        1130303355761682
+      ],
+      "power": 2941,
+      "rank": 83,
+      "records_sha256": "7ba2543f5e7ed3315b0683e1d4f0a0de5c2e48c759483722b30d121997d469a7",
+      "remaining": 2828,
+      "tasks": 2828
+    },
+    {
+      "divisors": 1875,
+      "index": 3,
+      "orientations": 7592,
+      "planes": [
+        2853218864,
+        18017718695403552
+      ],
+      "power": 3032,
+      "rank": 84,
+      "records_sha256": "acb0be6259ae4cec09c698ce44b858a662730f260afd44c0dfa858e91552b0c0",
+      "remaining": 2685,
+      "tasks": 2685
+    },
+    {
+      "divisors": 1846,
+      "index": 4,
+      "orientations": 7592,
+      "planes": [
+        2857644416,
+        153263125424320772
+      ],
+      "power": 3020,
+      "rank": 83,
+      "records_sha256": "3e3546db3b709a43caca5ef5d0638ba4e7ffec3bdb903bf6eac39e29aef95186",
+      "remaining": 2726,
+      "tasks": 2726
+    },
+    {
+      "divisors": 1913,
+      "index": 5,
+      "orientations": 7592,
+      "planes": [
+        26107749088,
+        220975448973156448
+      ],
+      "power": 2937,
+      "rank": 84,
+      "records_sha256": "b133390422e9f510a0b0f135ce3ef900d36160a5a507b586279ad587411d9f55",
+      "remaining": 2742,
+      "tasks": 2742
+    },
+    {
+      "divisors": 1931,
+      "index": 6,
+      "orientations": 7592,
+      "planes": [
+        27525222592,
+        432345574031832064
+      ],
+      "power": 2905,
+      "rank": 83,
+      "records_sha256": "933797d70d23f4656c832ae5a10b14b1dd740f34c5299771795a66970b7d420b",
+      "remaining": 2756,
+      "tasks": 2756
+    },
+    {
+      "divisors": 1920,
+      "index": 7,
+      "orientations": 7592,
+      "planes": [
+        29595207938,
+        36170651282770322
+      ],
+      "power": 2895,
+      "rank": 83,
+      "records_sha256": "c42a9080020e7c5dd3c1964884797013e41f62c9cd2802cb31b090dc92dd1c44",
+      "remaining": 2777,
+      "tasks": 2777
+    },
+    {
+      "divisors": 1880,
+      "index": 8,
+      "orientations": 7592,
+      "planes": [
+        35639210049,
+        281488935833633
+      ],
+      "power": 3052,
+      "rank": 84,
+      "records_sha256": "ea9509d86b9a034ff6995e08d2dd88d93b55777f7b7de5de2c88da6b36414afc",
+      "remaining": 2660,
+      "tasks": 2660
+    },
+    {
+      "divisors": 1899,
+      "index": 9,
+      "orientations": 7592,
+      "planes": [
+        43161752336,
+        29276696188686608
+      ],
+      "power": 2972,
+      "rank": 84,
+      "records_sha256": "af691b46a32166c29e6fdbc1cc824914cbc204c8c5ec51d00629181cf7c7cd7d",
+      "remaining": 2721,
+      "tasks": 2721
+    },
+    {
+      "divisors": 1797,
+      "index": 10,
+      "orientations": 7592,
+      "planes": [
+        43805848224,
+        1125934606914178
+      ],
+      "power": 3027,
+      "rank": 84,
+      "records_sha256": "789ecbe4df83e1763f8e8fbbabe8443999493d36811e25a3c7b3c9508debd520",
+      "remaining": 2768,
+      "tasks": 2768
+    },
+    {
+      "divisors": 1880,
+      "index": 11,
+      "orientations": 7592,
+      "planes": [
+        52078098468,
+        72102141442414596
+      ],
+      "power": 2978,
+      "rank": 83,
+      "records_sha256": "7f6e31fec8416f1bbbde8a924bea8443d493a65baad718d69fc4eb463bb1ef5c",
+      "remaining": 2734,
+      "tasks": 2734
+    },
+    {
+      "divisors": 1943,
+      "index": 12,
+      "orientations": 7592,
+      "planes": [
+        56910047488,
+        149199518821410817
+      ],
+      "power": 2918,
+      "rank": 84,
+      "records_sha256": "45b23e7a57a2162a4ae207d3ec5a9250ccb99961d854da9f9b98d6a49bf8ac2b",
+      "remaining": 2731,
+      "tasks": 2731
+    },
+    {
+      "divisors": 1836,
+      "index": 13,
+      "orientations": 7592,
+      "planes": [
+        71407272624,
+        3377981067395616
+      ],
+      "power": 3030,
+      "rank": 84,
+      "records_sha256": "e3fc9cd0bd60d9b0467848a6653e2257b2d7a534d79ff5cbe1a9d5c35eb8ee57",
+      "remaining": 2726,
+      "tasks": 2726
+    },
+    {
+      "divisors": 1919,
+      "index": 14,
+      "orientations": 7592,
+      "planes": [
+        75166715975,
+        9558517055553
+      ],
+      "power": 2987,
+      "rank": 84,
+      "records_sha256": "7149bdfaf11f09851711838f6c7f23bb7f505ccbc0dc2bbdd775020999fca758",
+      "remaining": 2686,
+      "tasks": 2686
+    },
+    {
+      "divisors": 1927,
+      "index": 15,
+      "orientations": 7592,
+      "planes": [
+        181518469184,
+        72130850114242688
+      ],
+      "power": 2939,
+      "rank": 84,
+      "records_sha256": "5608a5dd2615993d0b95cb4c75c85acdf499eeb4bb2f3959dd5692b03c12ca89",
+      "remaining": 2726,
+      "tasks": 2726
+    },
+    {
+      "divisors": 1848,
+      "index": 16,
+      "orientations": 7592,
+      "planes": [
+        223615173142,
+        9288812752572476
+      ],
+      "power": 3063,
+      "rank": 84,
+      "records_sha256": "d0ad545ed124f3910832109bbe207ecd1cc2520c67e873f8908af4c9b23d47ec",
+      "remaining": 2681,
+      "tasks": 2681
+    },
+    {
+      "divisors": 1885,
+      "index": 17,
+      "orientations": 7592,
+      "planes": [
+        278721200432,
+        293860151167820146
+      ],
+      "power": 2953,
+      "rank": 84,
+      "records_sha256": "4688b76da3bf2601882dba9a5a36929139fa9340af4f2afc6eccf9cebc161ca7",
+      "remaining": 2754,
+      "tasks": 2754
+    },
+    {
+      "divisors": 1885,
+      "index": 18,
+      "orientations": 7592,
+      "planes": [
+        314682385512,
+        9324137784848480
+      ],
+      "power": 3062,
+      "rank": 84,
+      "records_sha256": "32ce0720a47d557d6e3ce6a6fdaff6485734489b96388ece22041102731a6715",
+      "remaining": 2645,
+      "tasks": 2645
+    },
+    {
+      "divisors": 1917,
+      "index": 19,
+      "orientations": 7592,
+      "planes": [
+        356784841856,
+        144683158880683520
+      ],
+      "power": 2832,
+      "rank": 83,
+      "records_sha256": "27d57a25fb5c00e9d952b3d0eae490aa454328b2ff1a4cdbe6fc5f1ef687b72a",
+      "remaining": 2843,
+      "tasks": 2843
+    },
+    {
+      "divisors": 1805,
+      "index": 20,
+      "orientations": 7592,
+      "planes": [
+        438160662536,
+        90085908313276424
+      ],
+      "power": 3060,
+      "rank": 84,
+      "records_sha256": "816cb6cd85741ce0a64f200775a4b0cedd93e283ab434f0231adb1a2596429bb",
+      "remaining": 2727,
+      "tasks": 2727
+    },
+    {
+      "divisors": 1878,
+      "index": 21,
+      "orientations": 7592,
+      "planes": [
+        704510040272,
+        1145158609672256
+      ],
+      "power": 3005,
+      "rank": 83,
+      "records_sha256": "39461f8a7f0470f55564558bbc8d1b4914f02272d75bd93401ea1822f17bddce",
+      "remaining": 2709,
+      "tasks": 2709
+    },
+    {
+      "divisors": 1942,
+      "index": 22,
+      "orientations": 7592,
+      "planes": [
+        1649404343424,
+        18015833163333764
+      ],
+      "power": 2912,
+      "rank": 84,
+      "records_sha256": "4192aac264a7c505e08b485fa154247638a742dcd5cb86a347cee6123b11b74b",
+      "remaining": 2738,
+      "tasks": 2738
+    },
+    {
+      "divisors": 1831,
+      "index": 23,
+      "orientations": 7592,
+      "planes": [
+        1941493006553,
+        74309671581647448
+      ],
+      "power": 2988,
+      "rank": 83,
+      "records_sha256": "e23a47fa6cb1d70b01a36145385c18b1c755ea2e2eafce85e1062db32f090f3b",
+      "remaining": 2773,
+      "tasks": 2773
+    },
+    {
+      "divisors": 1819,
+      "index": 24,
+      "orientations": 7592,
+      "planes": [
+        4947812427873,
+        9716109388809217
+      ],
+      "power": 3013,
+      "rank": 83,
+      "records_sha256": "3165d7fbe9e8e02c3c792374460238898878643f91f42202e23d79dbc113e47e",
+      "remaining": 2760,
+      "tasks": 2760
+    },
+    {
+      "divisors": 1915,
+      "index": 25,
+      "orientations": 7592,
+      "planes": [
+        6649817698433,
+        200265873752192
+      ],
+      "power": 2960,
+      "rank": 83,
+      "records_sha256": "e89e517a51920ee3d2336b261b8cb3d24b7477b0cb16067450ca04283024bc88",
+      "remaining": 2717,
+      "tasks": 2717
+    }
+  ],
+  "pilots": [
+    {
+      "key": [
+        0,
+        518,
+        1
+      ],
+      "packet": "5e68d8011b7af463e97a3c85592a4023266371e2475a4aa3bb138736624fa056",
+      "pins": {
+        "catalog": "2b1016895adee80624f1f65b4a472ff717756e15dc47e76da4ea46226a660fdf"
+      },
+      "scalar_control": true,
+      "stdout": "complete 59 phases 536870913 expected 536870913 kernel 2 consistent 16782261 nonzero 178 balanced 15 exact 0\n"
+    },
+    {
+      "key": [
+        3,
+        138,
+        0
+      ],
+      "packet": "3fabdd3f931fa16700b350bed6fbaf3bc55d6640e606a2f2b103c11acd0ec0e5",
+      "pins": {
+        "catalog": "2b1016895adee80624f1f65b4a472ff717756e15dc47e76da4ea46226a660fdf"
+      },
+      "scalar_control": true,
+      "stdout": "complete 59 phases 536870913 expected 536870913 kernel 1 consistent 33555695 nonzero 224 balanced 14 exact 0\n"
+    }
+  ],
+  "totals": {
+    "divisors": 48898,
+    "orientations": 197392,
+    "power": 77296,
+    "remaining": 71198,
+    "tasks": 71198
+  }
+}
