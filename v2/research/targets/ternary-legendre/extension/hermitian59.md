@@ -28,7 +28,7 @@ On the ordered sites $s_i$ write the labels as $\omega^{x_i}$ with $x_i\in\mathb
 * For two edges, the two contributions must agree. Subtract the edge exponents to get a linear equation.
 * For three edges, the three contributions must be distinct. Their exponents must therefore sum to zero. This linear condition alone permits equal labels, so the actual field sum is still tested.
 
-The solver pivots on the largest variable index in each independent equation. In ascending index order it tries all three values for every free coordinate and the unique forced value for each pivot. At the last endpoint of each occupied lag it checks the sum in the four-element field. All lag sums have closed when a solution is recorded. The [original solver](binary-unitary-filter.cpp) uses recursive support generation and direct partial field sums without the linear equations.
+The solver pivots on the largest variable index in each independent equation. In ascending index order it tries all three values for every free coordinate and the unique forced value for each pivot. At the last endpoint of each occupied lag it checks the sum in the four-element field. All lag sums have closed when a solution is recorded. The [original solver](binary-unitary-filter.cpp) uses recursive support generation and direct partial field sums without the linear equations. A second complete run with this solver reproduced every cut counter and successful support, including the witness labels. All 48 period-59 output files agreed byte for byte. The 20 small controls also agreed after sorting witnesses within each cut. Only the order of the period-11 weight-7 witnesses in cut 2 differed.
 
 | Cut | Centered mask | Least affine image | Rank using only two-edge equations | Normalized labelings |
 |---:|---:|---:|---:|---:|
@@ -42,6 +42,8 @@ On all four successful supports, [separate row reduction](binary-unitary-labels.
 ## Reproduction
 
 The [checker](hermitian59-audit.py) verifies source digests, coverage counts, witnesses, orbit sizes, successful labels and the binary census comparison. At 7 and 11 it enumerates the labeled words directly. To repeat the searches for excluded supports, generate the cut outputs as in the second block. The compact receipt alone does not replay those searches.
+
+For either run, order all 68 files by ASCII filename. For each file append its basename and newline, its witness lines in ASCII order and the final cut line, with a newline after each line. Both streams have SHA-256 digest `d6f560103f41e436121a47c77ae7539aa2cf8ef4c4990406c970b333c14ac3fa`.
 
 ~~~sh
 python3 -IB hermitian59-audit.py hermitian59-results.json

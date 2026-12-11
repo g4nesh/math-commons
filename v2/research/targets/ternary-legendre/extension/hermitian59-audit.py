@@ -100,6 +100,12 @@ def main():
                 AUDIT["audit_group"](root, p, k, True)
                 if p == 59:
                     audit_labels(root, k)
+    stream = sha256()
+    for name, value in sorted(data["cuts"].items()):
+        stream.update((name+"\n"+value).encode("ascii"))
+    check(len(data["cuts"]) == 68 and
+          stream.hexdigest() == "d6f560103f41e436121a47c77ae7539aa2cf8ef4c4990406c970b333c14ac3fa",
+          "full cut stream from the two traversals")
     if args.write:
         with args.receipt.open("x") as f:
             json.dump(data, f, indent=2)
