@@ -6,7 +6,7 @@ Let $X,Y$ be the two words of a ternary Legendre pair of period 59. Reduce their
 \[
  D_{\lambda,a}(Z)=Y(Z)-\lambda Z^aX(Z)\quad\text{in }R=\mathbb F_4[Z]/(Z^{59}-1).
 \]
-Among the 177 alignments, the number for which $D_{\lambda,a}$ vanishes at a primitive 59th root belongs to $\{0,1,2,177\}$. Each such difference vanishes on exactly one of the two primitive factors. These are necessary restrictions on a putative pair. The argument uses no orbit search.
+Among the 177 alignments, the number for which $D_{\lambda,a}$ vanishes at a primitive 59th root belongs to $\{0,1,2,177\}$. Each such difference vanishes on exactly one of the two primitive factors. These are necessary restrictions on a putative pair. The argument uses no orbit search. After the singular-row exclusion, the quotient has weight at least [25 in the one-alignment case](one-alignment59.md) and [29 in the two-alignment case](primitive-zero-quotients59.md).
 
 ## The test at each factor
 
