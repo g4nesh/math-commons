@@ -30,8 +30,8 @@ def echelon(rows, n):
     return rows[:len(pivots)], pivots
 
 
-def recover(sites, is_unit):
-    p, k = 53, len(sites)
+def recover(sites, is_unit, p=53):
+    k = len(sites)
     pairs = [[] for _ in range(p)]
     for i, x in enumerate(sites):
         for j, y in enumerate(sites):
