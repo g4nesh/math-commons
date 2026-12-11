@@ -8,6 +8,8 @@ In a period-59 ternary Legendre pair, **exactly 0, 3 or 5 of the nine cross-row 
 * If the corresponding condition holds after replacing the second row by its conjugate reversal, no translation can match a color across the rows.
 * If both conditions hold, all nine comparisons fail. This conclusion compares one row to the other. It leaves open whether two norms within a row can coincide.
 
+The [quotient criterion](color-quotient.md) extends the count to period 53 and gives a direct test at both lengths by inspecting the coefficient values of two quotients.
+
 ## Two roots determine the possibilities
 
 Write $X,Y$ for the row polynomials in $\mathbb F_4[Z]/(Z^{59}-1)$. Use a bar for coefficientwise squaring and dagger for conjugate reversal. Work at the primitive components, where the [singular-row calculation](singular59-census.md) guarantees invertibility. Modulo two, the pair identity gives
