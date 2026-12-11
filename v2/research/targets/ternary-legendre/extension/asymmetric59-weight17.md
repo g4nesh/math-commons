@@ -1,18 +1,34 @@
-# The period-59 arithmetic screen at weight 17
+# Period-59 completion at weight 17
 
 The [extended-code calculation](primitive-zero-extended18.md) gives
 7,592 balanced orientations up to row exchange for each asymmetric
 shape. Every one fixes both deficient letters and requires exactly
 14 common copies of each letter. The [screen receipt](asymmetric59-weight17-screen.json)
-leaves 71,198 tasks across all 26 shapes. **This is partial coverage of
-weight 17.** Every shape has orientations still requiring a physical
-completion test.
+leaves 71,198 tasks across all 26 shapes. **Coverage of weight 17 is
+partial.** Only completed shapes appear in the physical results.
 
 | Binary rank | Shapes | Balanced orientations | Power exclusions | Additional divisor exclusions | Tasks for completion |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 83 | 12 | 91,104 | 35,352 | 22,544 | 33,208 |
 | 84 | 14 | 106,288 | 41,944 | 26,354 | 37,990 |
 | **Total** | **26** | **197,392** | **77,296** | **48,898** | **71,198** |
+
+## Completed shapes
+
+The [physical receipt](asymmetric59-weight17-results.json) covers 2,645
+of the 71,198 tasks. The other 68,553 tasks lie outside this receipt.
+Each completed orbit has zero exact pairs. Orbit numbers follow the
+catalog order and start at zero.
+
+| Orbit | Tasks | Phases | Consistent | Nonzero fillings | Balanced fillings | Exact pairs |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 18 | 2,645 | 1,420,023,564,885 | 88,751,102,509 | 502,262 | 38,918 | 0 |
+
+For orbit 18, the masks are 314682385512 and 9324137784848480.
+The arithmetic tests remove 3,062 orientations by power and 1,885 more
+by divisor. These and the 2,645 physical tasks exhaust all 7,592
+orientations. The rank is 84, giving one filling per consistent phase.
+Every balanced filling failed at least one directed lag.
 
 ## Verification of the screen
 
@@ -76,4 +92,11 @@ and checks exact coverage and all recorded counters.
 ~~~sh
 python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 18 --run "$D/phase"
 python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 18 --verify "$D/orbit-18.json"
+python3 -IB asymmetric59-results17.py "$D/orbit-18.json" --compare asymmetric59-weight17-results.json
 ~~~
+
+The [receipt checker](asymmetric59-results17.py) accepts one or more
+disjoint verification outputs. With just the committed receipt as an
+argument it checks source and frontier hashes, task totals and counter
+bounds. Comparing a fresh traversal also checks the digest of the ordered
+task keys, packet hashes, individual counters and witness lists.
