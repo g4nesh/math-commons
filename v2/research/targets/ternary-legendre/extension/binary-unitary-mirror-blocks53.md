@@ -16,6 +16,9 @@ matched letter is 1. Its masks are now $E$ in $X$ and $UE=E^*$ in $Y$.
 Conjugate reversal preserves autocorrelation, so $(X,Y^\dagger)$ is a pair
 with common color $E$.
 
+A [larger search at both lengths](mirror-blocks.md) now gives at least 14
+further agreements and at least 13 disagreements in this alignment.
+
 ## The two blocks outside the matched color
 
 Let $C$ contain the further agreements of $X,Y^\dagger$ and $S$ the
