@@ -75,7 +75,8 @@ the table directly. The weight of $Q$ is 59 minus the multiplicity of $v$.
 The two minimum-weight quotients have coincident primitive alignment
 shifts $d=0$. They are $\omega A$ and $\omega^2 B$. The same shift
 also gives four dense quotients by addition of a constant to those
-coefficient vectors.
+coefficient vectors. For the other 522 choices the shifts differ, so
+[no reflected color match](color-norms59.md) is possible across the rows.
 
 ## Two tests on physical rows
 

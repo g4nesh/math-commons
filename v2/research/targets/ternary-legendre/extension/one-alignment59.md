@@ -2,7 +2,7 @@
 
 If exactly one relative shift and phase makes the difference vanish at a primitive factor modulo two, **the quotient of the two words has at least 25 nonzero coefficients**. With [two exceptional alignments](primitive-zero-quotients59.md) the bound is 29. Both statements concern the quotient in the quaternary cyclic ring. The Hamming distance in the exceptional alignment counts the nonzero coefficients of $(U+1)X$, which may differ from the weight of $U+1$.
 
-The [single-alignment census](one-alignment59.txt) counts all algebraic possibilities after normalization. Each phase gives every odd weight from 25 through 59. Realization by physical words remains open.
+The [single-alignment census](one-alignment59.txt) counts all algebraic possibilities after normalization. Each phase gives every odd weight from 25 through 59. A [color norm argument](color-norms59.md) rules out every reflected match of a color set across the two rows in this case. Realization by physical words remains open.
 
 | Principal value of $U$ | Quotients | Minimum weight | Number at the minimum | Minimum weight of $U+1$ |
 |---|---:|---:|---:|---:|
