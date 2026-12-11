@@ -18,7 +18,7 @@ python3 -IB period59-progress.py
   [production trees](four-frontier-mod4.json) and 911 of their 1,068
   leaves. The checker binds each saved marker to the tree and executable
   digest and checks the counters. The remaining 43 trees are outside
-  this partial replay. The production calculation itself is complete.
+  this partial replay. The [completed replay](four-frontier-mod4-59-replay.md) subsequently verified all 520 trees.
 
 ## Preparing the weight-17 work
 

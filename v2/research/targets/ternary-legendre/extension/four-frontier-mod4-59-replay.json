@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "period": 59,
+  "baseline_commit": "df3c1c19f1618fc4ca46cda5b1aedba74c3de547",
+  "production_commit": "0c507f0ba430cf94fe2928a6740cdfd886444b71",
+  "production_receipt_sha256": "c8483c51eba3d41fa0f711403c00dd49b764ad37b38ba14eed8d230e18d07110",
+  "new_rows_sha256": "af8057b1c12d09763d29afabd343465acb741af8c8cc1e7270df889c1e1a28a0",
+  "sources_sha256": {
+    "four-frontier-mod4.cpp": "e70aaa9e84c2bdbd334b9676eb81d87bab9d9a61b541ca6aaed4c3791761fa5f",
+    "four-progressions.cpp": "6c4e13a5850916270c5c5c18834872b050bed8e02171ac1feba628e9f2de7cba",
+    "four-frontier-mod4.py": "7c5ce86f7d5900906f3b721a99fc26680aed1b23c7570b19fcf27e21d13cf13e",
+    "four-progressions.py": "69d05f726d512700b66c6832f738d2362ec2a6549c97603684dfdcf58b32cc29"
+  },
+  "executable_sha256": "6800f81308d78128b97e26b1808e83f8c5fd5171f52825af001817cc6c5b0d7a",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "compile_arguments": [
+    "-O3",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-pedantic"
+  ],
+  "templates": 520,
+  "leaves": 1068,
+  "counters_per_leaf": 9,
+  "modulo_four_joins": 0,
+  "balanced_joins": 0,
+  "exact_pairs": 0
+}
