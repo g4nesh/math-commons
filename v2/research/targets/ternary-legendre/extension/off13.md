@@ -6,11 +6,13 @@ correspond, so a match of differently named colors under an affine map
 must use both majority labels. [Translations](translate13.md) and
 [reflections](mirror-colors.md#different-labels-under-a-reflection) are
 excluded at both periods. The search below concerns the other multipliers.
-At period 53 this completes the exclusion for differently named
-majorities. Together with the [corresponding-label result](mirror-colors.md#period-53)
-it rules out **every affine color match between rows** there. The
-[within-row calculation](inside13.md#comparing-the-two-lists-at-53)
-checks the reflected survivors by a different enumeration.
+The [multipliers at 53](binary-unitary-affine-color53.md) and
+[at 59](color-norms59.md#other-affine-multipliers), together with
+[the reflection test](mirror-colors.md), already cover corresponding
+labels. Combining the two cases rules out **every affine color match
+between rows** at both periods. The [within-row calculation](inside13.md#comparing-the-two-lists-at-53)
+checks the reflected survivors at 53 by a different enumeration. At 59
+neither enumeration leaves any skew survivor.
 
 ## A reduction to one mask
 
@@ -91,15 +93,16 @@ All skew survivors fail the agreement test by lag 5.
 ## Period 59
 
 The [receipt](off13-59.json) and [archived masks](off13-59-masks.json.gz)
-cover 3 of 4 support classes. The last class remains open.
-All 107,043 balanced triples fail skew by lag 10.
+cover all 4 support classes.
+All 142,829 balanced triples fail skew by lag 10.
 
 | Support | Multipliers | Assignments | Disjoint | Sized | Balanced | Exact skew | Pairs |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 42147678219 | 28 | 1,513,061,401,600 | 1,438,636 | 40,507 | 35,354 | 0 | 0 |
 | 152950555145 | 28 | 1,513,016,468,992 | 1,438,974 | 40,876 | 35,753 | 0 | 0 |
 | 558568772617 | 28 | 1,513,067,733,376 | 1,440,382 | 41,137 | 35,936 | 0 | 0 |
-| Total | 84 | 4,539,145,603,968 | 4,317,992 | 122,520 | 107,043 | 0 | 0 |
+| 562658353245 | 28 | 1,512,941,869,440 | 1,440,245 | 40,921 | 35,786 | 0 | 0 |
+| Total | 112 | 6,052,087,473,408 | 5,758,237 | 163,441 | 142,829 | 0 | 0 |
 
 ## Checks and reproduction
 
@@ -145,10 +148,10 @@ python3 -IB off13-control.py "$D/solve" 53
 python3 -IB off13.py 53 \
     --work "$D/work" --binary "$D/solve" --controls \
     --compare off13-53.json --archive off13-53-masks.json.gz
-python3 -IB off13.py 59 --supports 42147678219 152950555145 558568772617 \
+python3 -IB off13.py 59 \
     --compare off13-59.json --archive off13-59-masks.json.gz
 python3 -IB off13-control.py "$D/solve" 59
-python3 -IB off13.py 59 --supports 42147678219 152950555145 558568772617 \
+python3 -IB off13.py 59 \
     --work "$D/work" --binary "$D/solve" --controls \
     --compare off13-59.json --archive off13-59-masks.json.gz
 ~~~

@@ -1,9 +1,9 @@
 # Affine equivalence of majority colors within a row
 
 Suppose a ternary Legendre pair at period 53 or 59 has quotient of weight
-13. Let $p=3h-1$. At both periods the three colors in either row
-belong to **three distinct affine orbits with trivial stabilizers**.
-At 53 the six color masks have 16,536 distinct affine images in total.
+13. Let $p=3h-1$. The six color masks across the two rows belong to
+**six distinct affine orbits with trivial stabilizers**. Together they
+have 16,536 distinct images at 53 and 20,532 at 59.
 The question here is whether an affine map of the sites
 can send the $h$ positions of one majority letter to the $h$ positions of
 the other **in the same row**. The [cross-row test](off13.md) has different
@@ -194,9 +194,18 @@ Thus at 59 each row separately has three distinct affine orbits of
 color masks. The deficient size again separates the third color.
 By the [stabilizer calculation](reflected59.md) all three orbits are
 free, giving $3\cdot59\cdot58=10{,}266$ distinct images per row.
-Counting the two rows together additionally requires excluding
-[cross-row matches of different labels](off13.md#period-59) and
-[corresponding labels](mirror-colors.md#period-59).
+Across the rows, [different labels](off13.md#period-59) and
+corresponding labels under [reflection](mirror-colors.md#period-59)
+or [other multipliers](color-norms59.md#other-affine-multipliers)
+are both excluded.
+Hence the six color masks have $6\cdot59\cdot58=20{,}532$ distinct
+images. The [archive comparison](affine13-check.py) checks all 142,829
+cross-row and 106,468 within-row balanced entries. No entry gives a
+simultaneous reflection, in agreement with the empty skew lists.
+
+~~~sh
+python3 -IB affine13-check.py 59
+~~~
 
 ## Checks and reproduction
 
