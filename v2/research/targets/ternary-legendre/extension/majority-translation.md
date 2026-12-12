@@ -87,5 +87,64 @@ $11\sqrt3(4+\log 3)<31\pi$. The logarithm estimate follows already
 from the degree-five Taylor sum for $\exp(11/10)$, which is
 $36015101/12000000>3$.
 
+## Near translations
+
+There is also a uniform bound on the number of mismatches. For the
+two majority masks of a pair and any shift $t$ of odd order, put
+\[
+ r=h-|F\cap(E+t)|.
+\]
+Then **$r>h/800$**, so the symmetric difference has more than $h/400$
+sites. At 53 and 59 integrality still only gives at least two sites.
+The quantitative improvement applies to longer words.
+
+Let $D=E-F$, $R=F-(E+t)$ in indicator notation and $c=e^{i\pi/3}$.
+Thus $\sum_j |D(j)|^2=2h$ and $\sum_j |R(j)|^2=2r$. For each
+frequency, choose the sign of $k$ so that $w=e^{2\pi i kt/n}$ gives
+\[
+ |1+cw|^2=A(\theta_k),\qquad
+ A(\theta)=2+\cos\theta+\sqrt3\sin\theta.
+\]
+The magnitudes for $D,R$ are unchanged by this choice since both
+are real. Suppressing hats at the selected frequency,
+\[
+ (1+cw)D=(1-w)(E+cF)-(1+c)R.
+\]
+For $k\ne0$ the pair ceiling gives $|E+cF|\le\sqrt{2h}$.
+Using $|1+c|=\sqrt3$ gives the following inequality, which also
+holds at zero since both differences vanish there.
+\[
+ |\widehat D(k)|\le
+ 2\sqrt{h f(\theta_k)}+\sqrt{3/A(\theta_k)}\,|\widehat R(k)|.
+\]
+
+Let bars denote averages over all $n$ frequencies and put $g=f/A$.
+The same midpoint argument as above gives
+\[
+ \overline f<5/11,\qquad
+ \overline g<\frac1\pi\int_0^\pi g(\theta)\,d\theta
+ =\frac{4\sqrt3}{9\pi}<\frac14 .
+\]
+To see the second estimate, write $y=1+\sqrt3 z$ using the previous
+substitution. Then $y$ increases from 0 to 4,
+$y'=(y^2-2y+4)/(2\sqrt3)$ and $g=y^2(y^2-2y+4)/96$.
+This gives the stated integral by cancellation. Also $g(0)=0$
+as a function of the angle, and $g''$ has the sign of
+\[
+ y^2(5y^2-14y+10)+(17y^2-20y+8)>0 .
+\]
+Both quadratics have negative discriminant.
+
+Square the Fourier inequality and average, using Cauchy–Schwarz
+on the cross term and $A\ge1$ on the last term. Parseval gives
+$\overline{|\widehat D|^2}=2h$ and
+$\overline{|\widehat R|^2}=2r$. Thus with $x=r/h$,
+\[
+ 1\le 2\overline f+2\sqrt{6x\,\overline g}+3x
+   <10/11+\sqrt{6x}+3x .
+\]
+For $x\le1/800$ the right side is below one, since
+$6/800<(1/11-3/800)^2$. This proves the bound.
+
 This leaves [affine maps with other multipliers](inside13.md)
 and [translations between rows](translate13.md) as separate questions.
