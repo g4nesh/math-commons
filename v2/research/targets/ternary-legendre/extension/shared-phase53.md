@@ -8,7 +8,7 @@ the first row $X$ to the conjugate reversal of the second. The rows
 in this new pair are $X,UX$ and their letter 1 occupies $E,E^*$.
 The order $d$ of $U$ modulo shifts divides $5\cdot157\cdot1613$.
 
-**The order must be divisible by 1613.** The searches below exclude every remaining class with order dividing 785. The larger orders remain open.
+**The order must be divisible by 1613.** The searches below exclude every remaining class with order dividing 785. The [order-1613 calculation](shared-phase1613.md) tracks the next case.
 
 ## Fifteen remaining operators when 1613 does not divide the order
 

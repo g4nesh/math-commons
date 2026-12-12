@@ -1,0 +1,66 @@
+# Shared colors at 53 with phase order 1613
+
+**Partial coverage.** The first 1 of 31 operators have been checked without a pair. The remaining 30 operators are open.
+
+Align the shared color in the two words and write $E$ for its
+mask. After the [order-785 exclusion](shared-phase53.md), the
+order of $U=E^*/E$ modulo shifts must be divisible by 1613.
+Here we test **exact order 1613** in that quotient. Orders
+$5\cdot1613$, $157\cdot1613$ and $785\cdot1613$ are outside this
+calculation.
+
+## The 31 operators
+
+Use the odd binary lift of $U$. Translating both rows by $t$
+scales it by $Z^{-2t}$, so for this order there is a unique
+translation with $U^{1613}=1$. The [checker](shared-phase1613.py)
+verifies that
+\[
+       g=(1+Z+Z^3)^{(2^{52}-1)/1613}
+\]
+has order 1613. It encodes $Z^i$ by bit $i$, giving
+$g=1489129381058730$. Its 1,612 nontrivial powers give all
+normalized operators. Doubling the sites squares the operator.
+All orbits have length 52. In each choose the smallest integer
+mask, then sort the representatives by weight and mask. There
+are 3 of weight 21, 9 of weight 25, 16 of weight 29, 2 of weight
+33 and 1 of weight 37.
+
+## What a completed operator covers
+
+Use the [fixed-color search](shared-phase53.md#searching-a-class)
+with no further restriction on the shared color. For each $U$
+the solver enumerates all $2^{26}$ even solutions to $E^*=UE$
+and their complements. It keeps the masks of sizes 17 and 18.
+Each record contains 64 consecutive ranges of $2^{20}$ indices,
+the counts by dimension and the surviving lifts. The
+[checker for each lift](mirror-colors.py) reconstructs both rows,
+checks their balance, then tests vanishing of the skew and the
+actual directed counts. Exact skew alone is insufficient for
+a pair.
+
+| Index | Weight | Mask | Size 17 | Size 18 | Lifts | Balanced | Exact skew | Pairs |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [0](shared-phase1613-00.json.gz) | 21 | 24218566464883 | 481,148 | 963,232 | 15,608 | 1,674 | 8 | 0 |
+
+## Replay
+
+The first loop checks the stored records. The second recomputes
+the ranges in a fresh directory and checks them against the same
+records. The controls use literal enumeration at 5 and 11.
+
+~~~sh
+set -eu
+for i in $(seq 0 0)
+do
+    f=$(printf "shared-phase1613-%02d.json.gz" "$i")
+    python3 -IB shared-phase1613.py --begin "$i" --end "$((i+1))" --compare "$f"
+done
+D=$(mktemp -d)
+c++ -O3 -std=c++17 -mpopcnt mirror-colors.cpp -o "$D/solve"
+for i in $(seq 0 0)
+do
+    f=$(printf "shared-phase1613-%02d.json.gz" "$i")
+    python3 -IB shared-phase1613.py --begin "$i" --end "$((i+1))" --binary "$D/solve" --work "$D/work" --controls --compare "$f"
+done
+~~~
