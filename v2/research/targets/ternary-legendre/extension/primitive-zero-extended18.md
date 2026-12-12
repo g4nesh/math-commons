@@ -11,7 +11,9 @@ Append the deficient letter of each row as its 60th symbol. Then **the
 extended words agree on exactly 14 copies of each letter**. In the first
 case these are already the common sites on the original 59 positions.
 In the second case the original common counts are 13 for the deficient
-letter and 14 for each other letter.
+letter and 14 for each other letter. For 18 changes with different
+deficient letters, [extended weight 19](primitive-zero-extended19.md)
+gives common counts of 13, 13 and 15.
 
 ## Six projective orbits
 
