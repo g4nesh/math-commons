@@ -44,17 +44,17 @@ the [cyclotomic norm test](cyclotomic-norm.md) must exclude the
 entire target.
 
 Only the first arithmetic obstruction for each excluded orbit is
-counted. A row with no exclusions has had only its spectral count
-recorded here.
+counted. The open column counts orbits awaiting an exclusion or
+a construction.
 
 | $Q$ | Divisor | At 59 | At 3 | Quadratic lattice | Cyclotomic | Excluded | Open |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 6 | 0 | 0 | 0 | 0 | 0 | 0 | 15,435 |
+| [6](character-small59-6.json.gz) | 11,422 | 2,108 | 519 | 374 | 0 | 14,423 | 1,012 |
 | [8](character-small59-8.json.gz) | 10,341 | 1,894 | 460 | 383 | 0 | 13,078 | 896 |
 | [10](character-small59-10.json.gz) | 1,027 | 211 | 54 | 45 | 2 | 1,339 | 0 |
 
-**14,417 of the 30,748 orbits are excluded by arithmetic.**
-The remaining 16,331 are open in this calculation.
+**28,840 of the 30,748 orbits are excluded by arithmetic.**
+The remaining 1,908 are open in this calculation.
 
 ## Replay
 
@@ -72,6 +72,7 @@ set -eu
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mavx512bw -mpopcnt character-sites59.cpp -o "$D/scan"
 python3 -IB character-small59.py "$D/scan"
+python3 -IB character-small59.py "$D/scan" 6
 python3 -IB character-small59.py "$D/scan" 8
 python3 -IB character-small59.py "$D/scan" 10
 ~~~
