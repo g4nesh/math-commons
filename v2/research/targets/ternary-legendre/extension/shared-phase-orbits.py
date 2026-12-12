@@ -28,9 +28,14 @@ def classify(p,factors):
         need(all(q%j for j in range(2,isqrt(q)+1)))
     short=[q for q in factors if q!=p and order(2,q)!=p-1]
     need(short==[5 if p==53 else 3])
-    excluded=785 if p==53 else 3
-    need(excluded%short[0]==0 and size%(p*excluded)==0)
-    free=size-p*excluded
+    # At 53 remove the subgroup of order 785 and the disjoint
+    # set of elements of exact order 1613 in the quotient by shifts.
+    subgroup=785 if p==53 else 3
+    need(subgroup%short[0]==0 and size%(p*subgroup)==0)
+    if p==53:
+        need(1613 in factors and size==p*subgroup*1613)
+        need((1613-1)//(p-1)==31 and (1613-1)*p==85436)
+    free=size-p*(subgroup+(1613-1 if p==53 else 0))
     need(free%(p*(p-1))==0)
     print("counts",p,free,free//(p*(p-1)),2**(n+1)-2,(2**(n+1)-2)*p*(p-1))
 

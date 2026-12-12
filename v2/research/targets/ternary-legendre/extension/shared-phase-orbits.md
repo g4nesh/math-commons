@@ -58,7 +58,10 @@ $2^{29}+1=3\cdot59\cdot3033169$. So at 53 the order $d$ has
 a factor 157 or 1613, and at 59 it has a factor 3,033,169. In
 each case 2 has order $p-1$ modulo that factor. The [period-53 search](shared-phase53.md)
 excludes orders 157 and 785 as well. This removes a further 15 phase
-orbits or 41,340 phases. **The order must be divisible by 1613.** The [next test](shared-phase1613.md) concerns exact order 1613.
+orbits or 41,340 phases. The [order-1613 search](shared-phase1613.md)
+removes 31 more orbits or $53\cdot1612=85436$ phases. Thus at
+period 53 the order must be $5\cdot1613$, $157\cdot1613$ or
+$785\cdot1613$.
 
 ## Affine action and counts
 
@@ -78,7 +81,7 @@ images from one remaining phase.
 
 | Period | Phases left | Phase orbits | Masks per phase | Distinct images |
 |---:|---:|---:|---:|---:|
-| 53 | 67,067,260 | 24,335 | 134,217,726 | 369,904,052,856 |
+| 53 | 66,981,824 | 24,304 | 134,217,726 | 369,904,052,856 |
 | 59 | 536,870,736 | 156,888 | 1,073,741,822 | 3,674,344,514,884 |
 
 For the surviving orders these counts impose no composition or lag
