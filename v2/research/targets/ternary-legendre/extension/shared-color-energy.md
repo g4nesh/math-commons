@@ -10,7 +10,9 @@ Then **$\mathcal E\le584$ at 53 and $\mathcal E\le732$ at 59**.
 A reflected match gives the same bounds by conjugating and reversing
 the second word. Each row gives the same sum because their centered
 agreements and windings are opposite. No quotient weight restriction
-enters the argument.
+enters the argument. The [signed overlap calculation](shared-winding-bound.md)
+uses the same energy identity to sharpen the separate bounds on
+squared windings to 166 and 196.
 
 ## An exact identity
 
