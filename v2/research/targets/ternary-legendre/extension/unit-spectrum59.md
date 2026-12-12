@@ -103,7 +103,7 @@ lags 1 through 29. It verifies the odd parities and uses the
 [cosine formula](even-phase59.md#two-power-calculations) with
 absolute error at most $1711/2^{36}$ in power. It may stop on a
 frequency whose lower bound exceeds the smallest peak upper bound
-already seen. The smallest peak in the tested range lies between 129.3132896 and 129.3132898. The best upper bound came from $(i,j)=(580523,2262366)$ at frequency 43 with masks $A=162207200941057660$, $B=413945271523819600$.
+already seen. The smallest peak in the tested range lies between 129.3132896 and 129.3132898. The best upper bound came from $(i,j)=(580523,2262366)$ at frequency 43 with masks $A=162207200941057670$, $B=413945271523819576$.
 
 ## Verification
 
