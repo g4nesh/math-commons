@@ -3,8 +3,10 @@
 For pairs at 53 and 59 with quotient weight 13, the [six relative
 comparisons](relabel13.md) all have distance at least nine. Equality
 requires translation and a nonidentity alphabet rotation with both
-words read in the same direction. Here we test that case. The search
-is incomplete.
+words read in the same direction. At 53 all 323 operators are excluded. Thus
+**the distance is at least ten at 53** even with independent
+translations, reversals and permutations. The distance-nine case
+remains open at 59.
 
 ## Counting labelings
 
@@ -30,9 +32,9 @@ compares all counters and balanced lists.
 
 | Period | Operators | Supports | Labeled | Representatives | Fixed | Trace passes | Both nonzero | Balanced | Exact skew | Pairs |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [53](rotation9-53.json.gz) | 318 of 323 | 26,589,681,300 | 130,847,821,677,300 | 13,297,217,700 | 4,754,100 | 511,133,941,626 | 1,650,131 | 51,920 | 0 | 0 |
+| [53](rotation9-53.json.gz) | 323 of 323 | 27,007,758,050 | 132,905,177,364,050 | 13,506,293,450 | 4,828,850 | 519,170,811,750 | 1,675,960 | 52,754 | 0 | 0 |
 
-At 53 the 318 operators represent 366 shifts before quotienting by dilation. No period-59 operator is included yet.
+At 53 the 323 operators represent 371 shifts before quotienting by dilation. No period-59 operator is included yet.
 
 The operator list follows the [shift plan](translate13.md#the-shifted-operators).
 At 53 the support with five representative shifts comes first, then
@@ -57,10 +59,10 @@ totals are 8,140 jointly nonzero results, 1,700 balanced words and
 
 ~~~sh
 set -eu
-python3 -IB rotation9.py 53 --end 318 --compare rotation9-53.json.gz
+python3 -IB rotation9.py 53 --end 323 --compare rotation9-53.json.gz
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mavx512f -mavx512vpopcntdq -mbmi2 -mpopcnt rotation9.cpp -o "$D/check"
-python3 -IB rotation9.py 53 --end 318 --binary "$D/check" --controls --work "$D/work" --compare rotation9-53.json.gz
+python3 -IB rotation9.py 53 --end 323 --binary "$D/check" --controls --work "$D/work" --compare rotation9-53.json.gz
 ~~~
 
 The hardware flags are optional on machines without the corresponding
