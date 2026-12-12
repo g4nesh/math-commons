@@ -8,9 +8,10 @@ At length 53 or 59, suppose a color in each word occupies exactly the same sites
 
 The existing [three-change](three-mixed.md) and [two-letter four-change](four-frontier-shared.md) exclusions give the lower bound for \(S\). This note proves the lower bound for \(C\), which can count different positions. It also gives the reflection obstruction at every distance.
 
-At 59 the [single-lag trace bound](single-common59.md) also rules
-out a shared color if there is just one nonreal lag up to sign and its
-absolute winding is ten.
+At 59 a shared color and just one nonreal lag up to sign restrict
+the absolute winding to 2, 4 or 6. The [trace bound](single-common59.md)
+excludes ten and the [integer overlap test](single-common-eight59.md)
+excludes eight.
 
 ## The three blocks have the same binary phase
 

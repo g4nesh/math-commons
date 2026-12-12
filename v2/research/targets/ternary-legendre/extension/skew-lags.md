@@ -5,7 +5,8 @@ At length 53 a pair with just one nonreal lag up to sign is impossible. The [ful
 <!-- /digest -->
 
 At length 59 an [integral polynomial argument](single-common59.md)
-excludes a shared color at magnitude ten.
+excludes a shared color at magnitude ten. The [integer overlap
+test](single-common-eight59.md) excludes one at magnitude eight.
 
 ## The parity and spectral restrictions
 
