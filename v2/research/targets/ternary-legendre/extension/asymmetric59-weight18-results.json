@@ -266,6 +266,18 @@
     },
     {
       "counts": {
+        "balanced": 31368,
+        "consistent": 13564096607,
+        "exact": 0,
+        "nonzero": 409145,
+        "phases": 3472481065284
+      },
+      "index": 62,
+      "task_sha256": "748b9ee036db6637727c9a0c06219b00e800724cc6f9585807f032d905b93738",
+      "tasks": 6468
+    },
+    {
+      "counts": {
         "balanced": 31190,
         "consistent": 53452334413,
         "exact": 0,
