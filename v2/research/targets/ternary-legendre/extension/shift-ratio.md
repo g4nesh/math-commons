@@ -26,7 +26,7 @@ of $k$th powers with $X$ up to phase and shift. In particular the
 cannot occur in both orientations. Conjugating a single word need
 not preserve the pair condition.
 
-Without a shift the test characterizes convolution powers with at most two coefficient values. The [order calculation](shift-orders53.md) gives a stronger bound in that setting at 53.
+Without a shift the test characterizes convolution powers with at most two coefficient values. The [order calculation](shift-orders53.md) rules this out at 53 through exponent 8064 and at every prime-power exponent.
 
 ## Primitive evaluations
 
@@ -69,7 +69,7 @@ shifts has order
 \]
 For $1\le k<157$ it suffices to exclude $T^5$ in that subgroup.
 The only other possible order below 785 is 157. The
-[order-157 computation](shift-orders53.md#enumerating-orders-157-and-785)
+[order-157 computation](shift-orders53.md#enumerating-orders-157-785-and-1613)
 excludes both trivial and nontrivial shift in that case.
 
 For the orders dividing five, rotate the letters to remove the
