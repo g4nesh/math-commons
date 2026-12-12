@@ -13,7 +13,8 @@ case these are already the common sites on the original 59 positions.
 In the second case the original common counts are 13 for the deficient
 letter and 14 for each other letter. For 18 changes with different
 deficient letters, [extended weight 19](primitive-zero-extended19.md)
-gives common counts of 13, 13 and 15.
+gives common counts of 13, 13 and 15. The [physical completion](asymmetric59-weight18.md#the-rank-30-bound)
+excludes that last case.
 
 ## Six projective orbits
 

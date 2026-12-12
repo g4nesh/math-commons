@@ -93,6 +93,21 @@ reference executable on each of the 76 shapes. The [audit receipt](asymmetric59-
 records the packet digests, full counters and prefix digest. These tests
 check the worker. They do not exhaust any shape.
 
+## The rank 30 bound
+
+**At a primitive-zero alignment with different deficient letters,
+at least 19 positions must change.** The [lower weights](primitive-zero-alignments59.md#ranks-and-agreements)
+through 17 and the [reciprocal classes](reciprocal59-code.md#exact-completion-results)
+at weight 18 are already excluded. For different deficits, the
+[receipt](asymmetric59-weight18-results.json) covers every one of the
+78,872 surviving tasks on asymmetric shapes 0 through 17. They gave
+360,945 balanced fillings in 42,344,082,650,136 phases and no exact pair.
+
+Consequently an alignment with exactly 18 changes must have rank 29.
+Its deficient letters must agree, with 13 common copies of that
+letter and 14 of each other letter. The rank 30 calculation leaves
+the 58 asymmetric shapes with matching deficits for separate testing.
+
 ## Physical results
 
 The [frontier](asymmetric59-checkpoint18/frontier.json.gz) contains
@@ -101,9 +116,9 @@ The 76 full audit packets gave 4,844 nonzero fillings, including 371
 balanced ones and no pair.
 
 The [physical receipt](asymmetric59-weight18-results.json) covers
-**17 of 76 shapes** and **74,310 of 467,399 tasks**. It includes
-17 of 18 shapes with distinct deficits and 0 of 58 with matching
-deficits. Only completed shapes appear here. The other 393,089 tasks
+**18 of 76 shapes** and **78,872 of 467,399 tasks**. It includes
+18 of 18 shapes with distinct deficits and 0 of 58 with matching
+deficits. Only completed shapes appear here. The other 388,527 tasks
 are outside this receipt. The weight-18 search remains open.
 
 | Shape | Tasks | Phases | Consistent | Nonzero | Balanced | Pairs |
@@ -119,13 +134,14 @@ are outside this receipt. The weight-18 search remains open.
 | 8 | 4,315 | 2,316,597,989,595 | 18,098,540,498 | 273,054 | 19,725 | 0 |
 | 9 | 4,376 | 2,349,347,115,288 | 36,708,338,053 | 276,413 | 19,921 | 0 |
 | 10 | 4,328 | 2,323,577,311,464 | 36,305,951,512 | 273,163 | 19,788 | 0 |
+| 11 | 4,562 | 2,449,205,105,106 | 38,268,864,975 | 288,709 | 21,032 | 0 |
 | 12 | 4,324 | 2,321,429,827,812 | 36,272,234,597 | 273,690 | 20,001 | 0 |
 | 13 | 4,462 | 2,395,518,013,806 | 37,429,859,250 | 280,730 | 20,187 | 0 |
 | 14 | 4,374 | 2,348,273,373,462 | 36,691,823,075 | 276,834 | 19,929 | 0 |
 | 15 | 4,379 | 2,350,957,728,027 | 36,733,627,465 | 277,499 | 20,307 | 0 |
 | 16 | 4,329 | 2,324,114,182,377 | 36,314,432,651 | 274,072 | 19,546 | 0 |
 | 17 | 4,394 | 2,359,010,791,722 | 18,429,912,670 | 277,770 | 20,160 | 0 |
-| Total | 74,310 | 39,894,877,545,030 | 586,828,990,518 | 4,701,681 | 339,913 | 0 |
+| Total | 78,872 | 42,344,082,650,136 | 625,097,855,493 | 4,990,390 | 360,945 | 0 |
 
 ## Reproduction
 

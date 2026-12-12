@@ -6,6 +6,8 @@ Append the deficient letter of each row at infinity. In either of
 the following cases the extended difference has weight 19.
 
 * The rows differ at 18 finite sites and their deficient letters differ.
+  The [physical completion](asymmetric59-weight18.md#the-rank-30-bound)
+  now excludes this case.
 * They differ at 19 finite sites and their deficient letters agree.
 
 In both cases **the three missing-letter counts at the 19 changes
