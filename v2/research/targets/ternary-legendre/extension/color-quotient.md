@@ -23,6 +23,8 @@ At **59**, the reduced equations also allow a two-valued quotient with full supp
 \]
 The nine sparse weights are from the [binary group enumeration](binary-unitary-census59.md), including weight 29 for the two additional nonmonomial classes of low order. Monomials have weight one and are [excluded](affine59-search.md). Existence of physical Legendre pairs remains open at both lengths.
 
+For ratios of two colors **in the same word**, the [subfield calculation](color-ratio53.md) forces full binary degree at 53 and also at 59 when a winding is odd.
+
 ## Recovering the coefficient values
 
 For any polynomial $Q$, use $\overline Q$ for coefficient conjugation and put $T_Q=QQ^*$. The pair equations give $H=XX^\dagger=YY^\dagger$. The [two-root argument](color-norms59.md#two-roots-determine-the-possibilities) applies without change at a chosen primitive root $z$ at either length. The compared roots for the first color are $\lambda T_X(z)$ and $\lambda^{-1}\overline{T_X}(z)$. For the second they are $\mu T_Y(z)$ and $\mu^{-1}\overline{T_Y}(z)$. Both products are $H(z)\overline H(z)\ne0$ and equality of color norms makes the two sums equal.
