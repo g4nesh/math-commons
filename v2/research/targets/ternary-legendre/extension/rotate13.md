@@ -1,12 +1,13 @@
 # Relative alphabet rotations at quotient weight 13
 
-**At periods 53 and 59, a pair with quotient weight 13 differs at seven
-or more sites under any relative translation and alphabet rotation.**
+**A pair with quotient weight 13 differs at eight or more sites at period
+53 and seven or more at 59 under any relative translation and alphabet
+rotation.**
 After removing the quotient scalar the [corresponding-label bound](close13.md)
 is nine. Here we cover the two remaining rotations. Independent shifts
 and phase rotations preserve the pair equations, so the earlier
 [exclusion through four changes](four-frontier-coverage.md) applies.
-We check distances five and six.
+We check distances five and six at both periods and seven at 53.
 
 ## A sparse sum determines the pair
 
@@ -65,6 +66,7 @@ passes of the successive checks on $X$ and $P$.
 |---:|:---:|---:|---:|---:|---:|---:|---:|---:|
 | 53 | [5](rotate13-53-5.json) | 17,488,835 | 1,066,818,935 | 397 | 182 | 34 | 0 | 0 |
 | 53 | [6](rotate13-53-6.json) | 139,910,680 | 25,463,743,760 | 7,091 | 2,079 | 252 | 0 | 0 |
+| 53 | [7](rotate13-53-7.json) | 939,400,280 | 513,851,953,160 | 125,479 | 16,291 | 818 | 0 | 0 |
 | 59 | [5](rotate13-59-5.json) | 20,025,544 | 1,221,558,184 | 117 | 70 | 13 | 0 | 0 |
 | 59 | [6](rotate13-59-6.json) | 180,229,896 | 32,801,841,072 | 1,743 | 608 | 70 | 0 | 0 |
 
@@ -73,7 +75,7 @@ seven counters above. The balanced lists give the shift and both
 binary coefficients of $Z$ followed by both coefficients of $X$.
 The [receipt checker](rotate13-check.py) recovers traversal order
 from the sites, the first group's sum and the labels. It reconstructs
-the output digests and checks each rejection. All 286 balanced cases
+the output digests and checks each rejection. All 1,104 balanced cases
 at 53 fail skew by lag 5, and all 83 at 59 by lag 2.
 
 The controls start directly from every word $X$ with nonzero letters
@@ -92,13 +94,14 @@ operator and distance. Repeating the command reuses completed outputs.
 
 ~~~sh
 set -eu
-python3 -IB rotate13-check.py rotate13-53-5.json rotate13-53-6.json rotate13-59-5.json rotate13-59-6.json
+python3 -IB rotate13-check.py rotate13-*-*.json
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mpopcnt rotate13.cpp -o "$D/solve"
 for p in 53 59
 do
-    for d in 5 6
+    for d in 5 6 7
     do
+        if [ "$p" = 59 ] && [ "$d" = 7 ]; then continue; fi
         python3 -IB rotate13.py "$D/work" "$p" "$d" --binary "$D/solve" --controls \
             --compare "rotate13-$p-$d.json"
     done
