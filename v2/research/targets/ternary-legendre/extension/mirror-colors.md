@@ -12,8 +12,8 @@ traversal that includes the earlier short blocks.
 color in the other row when the quotient has weight 13.** The [multiplier
 exclusion](binary-unitary-affine-color53.md) leaves only a reflection, and
 the [seven full searches](#period-53) exclude it. This concerns corresponding
-labels after removing the quotient scalar. It does not exclude a match
-between the two differently labeled majority colors.
+labels after removing the quotient scalar. The [translation search](translate13.md) separately excludes a
+translation between differently labeled majority colors at 53.
 
 ## Eliminating the preimage condition
 
