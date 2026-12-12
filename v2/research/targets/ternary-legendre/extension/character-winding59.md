@@ -6,13 +6,17 @@ restrictions on the agreements in each row. For $s\ne0$ let
 \[
      a_s=(M_s-19)/2,\qquad a_0=0,\qquad Q=\sum_{s=1}^{29}a_s^2 .
 \]
-Then **$6\le Q\le16$ and $Q$ is even**. Also, some $a_s$ is odd.
-Every $|a_s|\le2$, so all nonzero-lag agreements lie in
-**$\{15,17,19,21,23\}$**.
-At least five sites differ from the mean up to reversal.
-The [sparse tests](character-sparse59.md) and
-[four-lag test](character-four59.md) exclude all smaller supports.
-At $Q=6$, three sites have 17 agreements and three have 21.
+Then **$6\le Q\le16$ and $Q$ is even**. All nonzero-lag
+agreements lie in **$\{17,19,21\}$**. Of the 29 lag pairs
+exactly $Q/2$ have 17 agreements, $Q/2$ have 21 and the rest
+have 19.
+
+The fourth moment and large-deviation test below first give
+$Q\le20$ and $|a_s|\le2$. The [frequency signs](character-signs59.md)
+give $Q\le16$, then the [doubled-deviation test](character-double59.md)
+including the [sparse tests](character-sparse59.md) gives $|a_s|\le1$.
+The tests at [two](#the-fourteen-cases-at-q2) and
+[four](character-four59.md) exceptional sites yield the lower bound.
 These conditions do not settle the rank-30 case.
 
 ## Power and fourth moment

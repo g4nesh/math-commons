@@ -5,7 +5,9 @@ For $s=1,\dots,29$ put $a_s=(M_s-19)/2$ and call $s$ exceptional
 if $a_s\ne0$. Each nonzero entry is $\pm1$ or $\pm2$, at least
 one is odd and their sum is zero.
 
-**There are at least five exceptional sites.**
+**There are at least five exceptional sites by these tests.** The
+[full test for a doubled deviation](character-double59.md) raises
+the minimum to six.
 For $Q=6$, exactly three sites must have 17 agreements and three
 must have 21.
 
