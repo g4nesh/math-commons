@@ -2,9 +2,11 @@
 
 Suppose a ternary Legendre pair at 53 or 59 has quotient weight 13.
 Allow independent translations, alphabet permutations and choices of
-reading direction. **The distance is at least eight at both periods.** This statement
-does not allow different decimations of the two rows beyond reversing
-direction.
+reading direction. **The distance is at least eight at both periods.**
+The [distance-eight calculation](distance-eight.md) shows that equality
+requires a nontrivial alphabet rotation with both rows read in the same
+direction after normalization. Other relative decimations lie outside
+this comparison.
 
 ## Reducing to six comparisons
 
@@ -22,9 +24,9 @@ unless restricted.
 |---|---:|---:|---|
 | $Y$ | 12 | 12 | [Corresponding translations](translated-distance.md) |
 | $\alpha Y$, $\alpha\ne1$ | 8 | 8 | [Rotations](rotate13.md) |
-| $\alpha\overline Y$ | 8 | 8 | [Transposition](#transposition-without-reversing-positions) |
+| $\alpha\overline Y$ | 9 | 9 | [Transposition](distance-eight.md#transposition-without-reversal) |
 | $Y^*$ | 16 | 16 | [Plain reversal](mirror-distance.md) |
-| $\alpha Y^*$, $\alpha\ne1$ | 8 | 8 | [Rotated reversal](#rotated-reversal) |
+| $\alpha Y^*$, $\alpha\ne1$ | 9 | 9 | [Rotated reversal](distance-eight.md#rotated-reversal) |
 | $\alpha Y^\dagger$ | 14 | 14 | [Conjugate reversal](conjugate13.md) |
 
 The two comparisons treated below change the sign of the second row's
