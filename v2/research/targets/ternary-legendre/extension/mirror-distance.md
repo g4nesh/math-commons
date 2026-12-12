@@ -9,7 +9,7 @@ this comparison. The distance $d$ counts unequal letters.
 and at least 14.** Equality at 14 requires a corresponding color match
 under this reflection. At 53 the [full search for a matched color](mirror-colors.md#period-53)
 excludes that kind of match entirely. At 59 it is also excluded for
-[the first two representatives](mirror-colors.md#period-59), where $d\ge16$.
+[the first three representatives](mirror-colors.md#period-59), where $d\ge16$.
 
 ## Differences of the color masks
 

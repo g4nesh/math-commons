@@ -131,13 +131,14 @@ The dimension records list $e,a,b,d$ followed by the number of masks.
 
 ### Period 59
 
-The [verified groups](mirror-colors-59.json) cover 15,617,560 matched color masks in the first two of the four support classes. The other two classes remain open. The [direct controls](mirror-colors-59-audit.json) cover both sizes for each listed support.
+The [verified groups](mirror-colors-59.json) cover 23,422,255 matched color masks in the first three of the four support classes. The last class remains open. The [direct controls](mirror-colors-59-audit.json) cover both sizes for each listed support.
 
 | Support | Triples | With preimage | Soluble | Lifts | Balanced | Exact skew | Pairs |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 42147678219 | 10,661,465,897 | 7,989,676,056 | 10,021 | 40,928 | 3,980 | 24 | 0 |
 | 152950555145 | 10,655,364,225 | 7,988,315,030 | 10,036 | 40,664 | 3,928 | 18 | 0 |
-| Total | 21,316,830,122 | 15,977,991,086 | 20,057 | 81,592 | 7,908 | 42 | 0 |
+| 558568772617 | 10,651,051,826 | 7,984,535,980 | 9,757 | 39,652 | 3,598 | 8 | 0 |
+| Total | 31,967,881,948 | 23,962,527,066 | 29,814 | 121,244 | 11,506 | 50 | 0 |
 
 ## Independent checks
 
@@ -178,8 +179,8 @@ python3 -IB mirror-colors.py "$D/work" 53 \
 python3 -IB mirror-colors-audit.py "$D/work" 53 \
     --compare mirror-colors-53-audit.json
 python3 -IB mirror-colors-summary.py mirror-colors-59.json --audit mirror-colors-59-audit.json --replay
-python3 -IB mirror-colors.py "$D/work" 59 --supports 42147678219 152950555145 \
+python3 -IB mirror-colors.py "$D/work" 59 --supports 42147678219 152950555145 558568772617 \
     --binary "$D/solve" --compare mirror-colors-59.json
-python3 -IB mirror-colors-audit.py "$D/work" 59 --supports 42147678219 152950555145 \
+python3 -IB mirror-colors-audit.py "$D/work" 59 --supports 42147678219 152950555145 558568772617 \
     --compare mirror-colors-59-audit.json
 ~~~
