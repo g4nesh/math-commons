@@ -7,6 +7,9 @@ winding**. The assertion also holds if the two sets coincide after
 reflection. In particular at 59 a pair with all windings even,
 including any pair with a single nonreal lag up to sign, cannot have
 such a color match. This uses no quotient weight restriction.
+At 53 the [sum over representative lags](shared-color-sum.md) also
+forces different deficient letters once a shared majority color is
+aligned and given the same name.
 
 ## The identity
 

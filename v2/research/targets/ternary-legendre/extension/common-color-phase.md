@@ -2,7 +2,7 @@
 
 At length 53 or 59, suppose a color in each word occupies exactly the same sites \(E\). After separate phase rotations name this color 1 in both words. On the other sites the remaining two letters either agree (set \(C\)) or are interchanged (set \(S\)). Then:
 
-* Both \(C\) and \(S\) contain **at least six positions**. The [five-site exclusions](common-color-five.md) give the last step when \(E\) has majority size.
+* Both \(C\) and \(S\) contain **at least six positions**. The [five-site exclusions](common-color-five.md) give the last step when \(E\) has majority size. At 53 a shared majority gives [an odd number of switches](shared-color-sum.md#consequences), hence at least seven.
 * None of \(E,S,C\) admits an ordinary reflection about any center. In fact the common color \(E\) has trivial affine stabilizer.
 * After fixing \(E\), the Hamming distances from the first row to the second row and to its entrywise conjugate are \(|S|\) and \(|C|\). The bounds hold simultaneously at any alignment preserving the original pair equations.
 
