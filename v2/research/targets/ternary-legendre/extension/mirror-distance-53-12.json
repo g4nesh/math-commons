@@ -1,0 +1,151 @@
+{
+  "config": {
+    "schema": 1,
+    "sources": {
+      "mirror-distance-inventory.json": "ef3f98447966b6e5a9b49e3890a71944cdf35d818957d7a689dc1107c19c043f",
+      "mirror-distance.cpp": "2a66371bb5841974330f89abc2926f260bae0ffb27e86a8c45e20594b4e45282",
+      "mirror-distance.py": "a5da64e340889da936f5ee7ebe7817b467c561b24781e4a71db36b3bee370575"
+    }
+  },
+  "distance": 12,
+  "period": 53,
+  "rows": [
+    {
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dimensions": {},
+      "planes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "support": 738835574146,
+      "survivors": []
+    },
+    {
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dimensions": {},
+      "planes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "support": 8976818252114,
+      "survivors": []
+    },
+    {
+      "counts": [
+        4096,
+        346,
+        128,
+        16777216,
+        403848,
+        404072,
+        156,
+        178,
+        0,
+        0
+      ],
+      "dimensions": {
+        "17": 1
+      },
+      "planes": 1,
+      "raw_sha256": "132302e6bd47404b3ee6df3ae06974beb58fc2fdaaa503f5cc513aa80163f198",
+      "support": 81536280954894,
+      "survivors": []
+    },
+    {
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dimensions": {},
+      "planes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "support": 97001837431075,
+      "survivors": []
+    },
+    {
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dimensions": {},
+      "planes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "support": 140808433329410,
+      "survivors": []
+    },
+    {
+      "counts": [
+        57344,
+        5052,
+        3056,
+        400556032,
+        17250460,
+        10707544,
+        3064,
+        2590,
+        0,
+        0
+      ],
+      "dimensions": {
+        "17": 14
+      },
+      "planes": 14,
+      "raw_sha256": "ba8dcc2188718b398e77ce128f782c274aa1d261526b95cee8b9569d46b9e045",
+      "support": 175925667430658,
+      "survivors": []
+    },
+    {
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dimensions": {},
+      "planes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "support": 796115423306754,
+      "survivors": []
+    }
+  ]
+}
