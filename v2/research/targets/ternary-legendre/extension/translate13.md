@@ -93,6 +93,22 @@ first failures by moment degree.
 | 796115423306754 | 5 | 82 | 82 | 0 | 0 |
 | Total | 323 | 5,339 | 5,253 | 83 | 3 |
 
+## Period 59
+
+The first two classes are complete. The other two classes remain
+open for the different-label test.
+
+The [receipt](translate13-59.json) covers 118 shifted operators and 3,767 canonical balanced
+triples. The [compressed masks](translate13-59-masks.json.gz) give one $E$
+per triple. No triple passes all skew tests. The final columns count
+first failures by moment degree.
+
+| Support | Operators | Balanced | Degree 1 | Degree 3 |
+|---:|---:|---:|---:|---:|
+| 42147678219 | 59 | 1,843 | 1,826 | 17 |
+| 152950555145 | 59 | 1,924 | 1,892 | 32 |
+| Total | 118 | 3,767 | 3,718 | 49 |
+
 ## Reproduction
 
 The eight counters per case count recursion nodes, terminal spaces,
@@ -112,4 +128,9 @@ D=$(mktemp -d)
 c++ -O3 -std=c++17 -mpopcnt translate13.cpp -o "$D/solve"
 python3 -IB translate13.py 53 --work "$D/work" --binary "$D/solve" --controls \
     --compare translate13-53.json --archive translate13-53-masks.json.gz
+python3 -IB translate13.py 59 --supports 42147678219 152950555145 \
+    --compare translate13-59.json --archive translate13-59-masks.json.gz
+python3 -IB translate13.py 59 --supports 42147678219 152950555145 \
+    --work "$D/work" --binary "$D/solve" \
+    --compare translate13-59.json --archive translate13-59-masks.json.gz
 ~~~
