@@ -7,7 +7,7 @@ As the 29 entries sum to zero, the only possibility has two $+1$
 and two $-1$. This means two pairs of lags with 21 agreements, two
 with 17, and all others with 19. The other row exchanges 17 and 21.
 
-**All 2,457 orbits are excluded.** At rank 30 we now have $6\le Q\le16$.
+**All 2,457 orbits are excluded.** This gives $Q\ge6$ at rank 30.
 
 ## Counting patterns
 

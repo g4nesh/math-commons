@@ -86,7 +86,7 @@ to be separated by $6\sqrt{177}$ at every frequency.
 
 In rank 30 all the [nonzero-lag agreements](character-winding59.md)
 must lie in $\{17,19,21\}$. The sum of their squared
-deviations from 19 over the 29 lags up to sign is between 24 and 64.
+deviations from 19 over the 29 lags up to sign is between 24 and 56.
 
 ## Both rows and controls
 
