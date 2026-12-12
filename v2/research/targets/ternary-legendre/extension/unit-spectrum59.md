@@ -1,6 +1,6 @@
 # Identity autocorrelation modulo two at 59
 
-**Partial search.** The first 655,360 of 771,540 eligible indices have been checked, with no row meeting the power bound. The other 116,180 indices remain open.
+**No such word can occur in a Legendre pair.** This completes the norm-one multiplier restriction at 59. The two words can match up to a common norm-one scale and color permutation only at multipliers $1$ and $-1$.
 
 The test is on individual ternary words with multiplicities $19,20,20$
 and autocorrelation $H=1$ in the cyclic ring over $\mathbb F_4$.
@@ -92,7 +92,7 @@ We scan $0\le j\le (Q-1)/2$, including the fixed index, a total of
 
 | Eligible indices in order | Last $i$ | Trials | First even weight 20 or 40 | Balanced | Fixed by reversal up to shift | Peak at most 120 |
 |---:|---:|---:|---:|---:|---:|---:|
-| 655,360 | 8,946,585 | 2,981,726,781,440 | 86,728,826,472 | 165,087 | 0 | 0 |
+| 771,540 | 29,826,161 | 3,510,317,201,160 | 102,103,786,360 | 194,631 | 0 | 0 |
 
 The [receipt](unit-spectrum59.json.gz) records each balanced
 $(i,j)$, block counts and SHA-256 digests, both for the raw stream
@@ -103,9 +103,16 @@ lags 1 through 29. It verifies the odd parities and uses the
 [cosine formula](even-phase59.md#two-power-calculations) with
 absolute error at most $1711/2^{36}$ in power. It may stop on a
 frequency whose lower bound exceeds the smallest peak upper bound
-already seen. The smallest peak in the tested range lies between 129.3132896 and 129.3132898. The best upper bound came from $(i,j)=(580523,2262366)$ at frequency 43 with masks $A=162207200941057670$, $B=413945271523819576$.
+already seen. The minimum over the full search lies between 129.3132896 and 129.3132898. The best upper bound came from $(i,j)=(580523,2262366)$ at frequency 43 with masks $A=162207200941057670$, $B=413945271523819576$.
 
 ## Verification
+
+Both plan generators gave the same ordered list of 771,540 indices.
+As a separate check of the stored blocks, the scalar and vector
+searches reproduced the raw records at 68 indices byte for byte.
+Use the zero-based positions $\lfloor j\cdot771539/63\rfloor$ for
+$0\le j\le63$, positions $1,771071,771072$, and the position of
+$i=580523$. This includes the transition into the final short block.
 
 The [scanner](unit-spectrum59.cpp) builds the plan by marking
 orbits while updating the powers successively. It also checks
@@ -122,10 +129,10 @@ execution add `-mavx512f -mavx512vpopcntdq -mvpclmulqdq -mavx512vbmi2` on a supp
 
 ~~~sh
 set -eu
-python3 -IB unit-spectrum59.py --end 655360 --compare unit-spectrum59.json.gz
+python3 -IB unit-spectrum59.py --end 771540 --compare unit-spectrum59.json.gz
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mpclmul -mpopcnt unit-spectrum59.cpp -o "$D/scan"
 python3 -IB unit-spectrum59.py --binary "$D/scan" --controls
-python3 -IB unit-spectrum59.py --binary "$D/scan" --end 655360 \
+python3 -IB unit-spectrum59.py --binary "$D/scan" --end 771540 \
     --work "$D/work" --compare unit-spectrum59.json.gz
 ~~~

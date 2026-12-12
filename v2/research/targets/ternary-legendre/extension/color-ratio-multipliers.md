@@ -29,10 +29,10 @@ when the transformation on the masks is a binary unitary cyclic
 convolution. A comparison of ratios alone permits arbitrary nonzero
 scale.
 
-At 59 without the odd-winding assumption, a norm-one comparison
-at any other multiplier requires [identity autocorrelation modulo
-two](unit-spectrum59.md#why-this-case-matters). The search there
-is partial.
+**At 59 the restriction to $1,-1$ for norm-one scales holds for
+every pair.** If all windings are even, any other multiplier
+would require [identity autocorrelation modulo two](unit-spectrum59.md#why-this-case-matters),
+excluded by the full enumeration there.
 
 ## A common field element
 

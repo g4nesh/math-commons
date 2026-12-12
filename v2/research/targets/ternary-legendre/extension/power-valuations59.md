@@ -1,8 +1,8 @@
 # Powers of two in the Fourier discriminants at 59
 
-Assume a period-59 ternary Legendre pair has **all windings even**
-and its autocorrelation $H$ modulo two is **not the constant 1**.
-The [identity test](unit-spectrum59.md) addresses this last hypothesis.
+Assume a period-59 ternary Legendre pair has **all windings even**.
+Its autocorrelation $H$ modulo two is different from 1 by the
+[identity exclusion](unit-spectrum59.md).
 Use the [power polynomials](power-conjugates.md#conjugacy) $F_X,F_Y$
 of degree 58. Both reduce to the square of the same irreducible
 polynomial of degree 29 modulo two.
