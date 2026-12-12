@@ -6,7 +6,7 @@ for the switches. At **period 53 at least ten sites outside $E$
 must agree**. The [six-site exclusions](common-color-six.md) and
 [agreement congruence](shared-color-sum.md#consequences) already give
 an even number of at least eight. Here we exclude eight for either
-size of $E$. The period-59 eight-site case remains open.
+size of $E$. At **period 59** an even number of extra agreements must likewise be **at least ten**. This covers every shared deficient color. The odd counts for a shared majority require separate tests.
 
 ## Which signed blocks must be tested?
 
@@ -41,6 +41,7 @@ also takes the quotient by dilations and exchange.
 | Period | Ordered pairs | Reflected pairs | Classes | Binary masks | Quadratic zeros |
 |---:|---:|---:|---:|---:|---:|
 | [53](common-agree-eight-53.json.gz) | 22,091,316 | 94,484 | 211,508 | 221,847,224,320 | 1,256,815 |
+| [59](common-agree-eight-59.json.gz) | 44,597,592 | 149,292 | 383,175 | 3,214,875,295,744 | 4,000,746 |
 
 ## A quadratic test for all lags at once
 
@@ -92,6 +93,8 @@ stops the search for review.
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 53 | 17 | 57,409 | 57,135 | 33,828 | 443,248 | 122,495 | 0 |
 | 53 | 18 | 113,773 | 113,391 | 72,757 | 1,276,124 | 343,990 | 0 |
+| 59 | 19 | 156,735 | 156,194 | 98,644 | 3,014,560 | 751,281 | 0 |
+| 59 | 20 | 233,740 | 232,978 | 153,295 | 4,777,256 | 1,155,486 | 0 |
 
 ## Reproduction
 
@@ -107,13 +110,13 @@ path and can be omitted.
 
 ~~~sh
 set -eu
-for p in 53
+for p in 53 59
 do
     python3 -IB common-agree-eight.py "$p" --compare "common-agree-eight-$p.json.gz"
 done
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mavx512f -mpopcnt common-agree-eight.cpp -o "$D/agree"
-for p in 53
+for p in 53 59
 do
     python3 -IB common-agree-eight.py "$p" --work "$D/work" --binary "$D/agree" \
         --controls --compare "common-agree-eight-$p.json.gz"

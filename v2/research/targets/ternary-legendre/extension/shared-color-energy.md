@@ -80,9 +80,8 @@ so $TV=UD$ at every primitive root and also at 1 by skewness.
 Each term in $\mathcal E$ is divisible by four since $U_j,D_j$ have
 the same parity. There are at least two odd windings up to sign and
 their number is even. Thus $\sum U_j^2\ge2$ and $\sum D_j^2$ is even.
-The [agreement bounds at 53](common-agree-eight.md) and
-[at 59](common-color-six.md) give $s\le p-e-c_{\min}$
-with $c_{\min}=10$ at 53 and $c_{\min}=7$ at 59.
+The [six-site exclusions](common-color-six.md) give $c\ge7$.
+An [even number of agreements](common-agree-eight.md) gives $c\ge10$.
 At 53 the [agreement congruence](shared-color-sum.md) forces $c$ even.
 A deficient shared color forces both $c,s$ even at either period.
 
@@ -90,9 +89,9 @@ A deficient shared color forces both $c,s$ even at either period.
 |---:|---:|:---|---:|---:|---:|
 | 53 | 17 | Even | 26 | 568 | 188 |
 | 53 | 18 | Odd | 25 | 552 | 182 |
-| 59 | 19 | Even | 32 | 732 | 242 |
+| 59 | 19 | Even | 30 | 716 | 238 |
 | 59 | 20 | Even | 32 | 732 | 242 |
-| 59 | 20 | Odd | 31 | 720 | 238 |
+| 59 | 20 | Odd | 29 | 700 | 232 |
 
 The [checker](shared-color-energy.py) maximizes the bounds directly
 over switch sizes. It also uses the [four relaxed controls](shared-color-sum.md#checking-the-hypotheses-separately)

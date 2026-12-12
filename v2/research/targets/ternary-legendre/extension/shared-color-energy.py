@@ -67,7 +67,7 @@ def bounds(p):
                 continue
             values=[]
             for s in range(1,p-e-least+1):
-                if s%2!=parity:
+                if s%2!=parity or p-e-s==8:
                     continue
                 cost=p//2+e if parity else s+4
                 upper=(4*h*s-s*s+(2*e-h-1)*parity)//2-cost
