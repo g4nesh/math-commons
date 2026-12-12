@@ -15,13 +15,13 @@ partial.** Only completed shapes appear in the physical results.
 
 ## Completed shapes
 
-The [physical receipt](asymmetric59-weight17-results.json) covers 38,357
-of the 71,198 tasks. The other 32,841 tasks lie outside this receipt.
+The [physical receipt](asymmetric59-weight17-results.json) covers 41,117
+of the 71,198 tasks. The other 30,081 tasks lie outside this receipt.
 Each completed orbit has zero exact pairs. Orbit numbers follow the
 catalog order and start at zero.
 
 The [vector worker](asymmetric59-vector17.md) produced the results for
-orbits 0, 1, 2, 7, 10, 19, 23. The remaining rows used the reference worker.
+orbits 0, 1, 2, 7, 10, 19, 23, 24. The remaining rows used the reference worker.
 The two builds ran with separate plans and the same input catalog.
 For each vector orbit the original driver verified all transferred
 checkpoints and gave the same receipt as the vector run. This checks
@@ -43,6 +43,7 @@ also repeats the first task of every shape with both executables.
 | 19 | 2,843 | 1,526,324,005,659 | 47,697,912,379 | 539,081 | 41,819 | 0 |
 | 21 | 2,709 | 1,454,383,303,317 | 45,449,607,533 | 514,866 | 39,862 | 0 |
 | 23 | 2,773 | 1,488,743,041,749 | 46,523,299,997 | 525,897 | 40,721 | 0 |
+| 24 | 2,760 | 1,481,763,719,880 | 46,305,089,625 | 523,944 | 40,712 | 0 |
 | 25 | 2,717 | 1,458,678,270,621 | 45,583,433,102 | 515,345 | 39,511 | 0 |
 
 For orbit 18, the masks are 314682385512 and 9324137784848480.
@@ -119,8 +120,8 @@ lags. A witness pauses the run. Verification rebuilds every packet
 and checks exact coverage and all recorded counters.
 
 ~~~sh
-python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 0 1 2 3 7 8 10 14 16 18 19 21 23 25 --run "$D/phase"
-python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 0 1 2 3 7 8 10 14 16 18 19 21 23 25 --verify "$D/verified.json"
+python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 0 1 2 3 7 8 10 14 16 18 19 21 23 24 25 --run "$D/phase"
+python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 0 1 2 3 7 8 10 14 16 18 19 21 23 24 25 --verify "$D/verified.json"
 python3 -IB asymmetric59-results17.py "$D/verified.json" --compare asymmetric59-weight17-results.json
 ~~~
 
