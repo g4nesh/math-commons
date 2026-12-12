@@ -15,6 +15,8 @@ For a binary color mask $A$, compare its overlap parities using $AA^*$ modulo $J
 
 Every qualifying quotient gives three matches. The two permutations have opposite parity and coincide at exactly one letter. Thus there are zero, three or five matches among the nine comparisons.
 
+Any match forces the [same first exponent](power-orders.md) at which a convolution power uses at most two values in each row. There are five matches exactly when this common exponent is also the first binary power of the reduced autocorrelation.
+
 At **53**, a single match anywhere forces the deficient masks to have the same overlap parities at every lag. Equivalently, at least one of $U,W$ is binary. Every two-valued quotient in the table is binary in this normalization.
 
 At **59**, the reduced equations also allow a two-valued quotient with full support. In that case the rule for that quotient pairs the deficient letter with a majority letter. A single common primitive norm therefore forces at least one of the two orientations to have quotient weight in

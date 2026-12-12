@@ -14,6 +14,8 @@ value if it occurs.
 
 With a shift allowed, no primitive match of the word and its coefficient conjugate is possible for $1\le k<785$ at 53. The only orders below 785 modulo phase and shift are $1,5,157$, now excluded.
 
+A [comparison across the rows](power-orders.md) relates the first such exponents to the number of color masks with equal overlap parities. If the fifth power of the reduced autocorrelation is binary at 53, the lower bound on the first exponent rises to 13,655.
+
 ## Testing the number of values
 
 Use the two [primitive evaluations](shift-ratio.md#primitive-evaluations)
