@@ -8,7 +8,11 @@ gives eight as a starting point. A shared majority makes the number
 of switches odd by the [agreement congruence](shared-color-sum.md#consequences).
 For a shared deficient color the number is even. This leaves only
 $|E|=17$ to check when $|B|=8$.
-This receipt covers period 53 only.
+
+At **period 59 at least nine sites switch**. We check both possible
+shared sizes, 19 and 20. If the shared color occurs 19 times,
+the remaining letters have equal multiplicities in each row, so
+the switches in each direction balance. Again the minimum rises to **ten switches**.
 
 ## Supports
 
@@ -95,12 +99,19 @@ pairs. The worker stops on a physical witness.
 | Period | Supports | $e$ | Binary masks | Required weight | Parity | Systems | Solutions | Balanced | Pairs |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [53](common-switch-eight-53.json.gz) | 321,310 | 17 | 168,485,715,968 | 10,564,474,179 | 11,013 | 4,824 | 22,052 | 6,518 | 0 |
+| [59](common-switch-eight-59.json.gz) | 647,595 | 19 | 2,716,449,374,208 | 116,924,168,002 | 14,984 | 6,973 | 60,016 | 16,881 | 0 |
+| [59](common-switch-eight-59.json.gz) | 647,595 | 20 | 2,716,449,374,208 | 187,098,778,307 | 24,746 | 11,639 | 100,440 | 28,186 | 0 |
 
 The first two counts after the size refer to shared masks, counted
 separately for each switch support. The parity column counts choices
 of $E,N$ passing every $F_N$ test. Subsequent columns count consistent
 linear systems, their solutions, solutions of the required weight and
 verified pairs.
+
+At 59 exactly 57 supports have binary dimension 23 and the other
+647,538 have dimension 22. The binary system is consistent for
+every support at both sizes. Thus each size gives $647{,}538\cdot 2^{22}+57\cdot 2^{23}$ binary masks.
+The two sizes give 45,067 balanced solutions in total, none an exact pair.
 
 ## Reproduction
 
@@ -122,7 +133,7 @@ for the vector path.
 set -eu
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mpopcnt common-switch-eight.cpp -o "$D/solve"
-for p in 53
+for p in 53 59
 do
     f=common-switch-eight-$p.json.gz
     python3 -IB common-switch-eight.py "$p" --compare "$f"
