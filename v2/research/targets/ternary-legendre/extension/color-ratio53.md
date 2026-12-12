@@ -8,6 +8,8 @@ residues modulo $p$. At **53 every such ratio in either row has
 degree 52 over $\mathbb F_2$**. At **59 it has degree 58 exactly
 when some winding is odd**. No quotient weight hypothesis is needed.
 
+The [comparison with coefficient conjugation](shift-ratio.md) uses the degree restriction at 53 to bound the order of the ratio of the two primitive evaluations of a single word.
+
 ## Proper subfields
 
 The three masks in a row are $A,B,A+B$ in $K$. Changing the two

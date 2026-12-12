@@ -8,6 +8,8 @@ Let $X,Y$ be the two words of a ternary Legendre pair of period 59. Reduce their
 \]
 Among the 177 alignments, the number for which $D_{\lambda,a}$ vanishes at a primitive 59th root belongs to $\{0,1,2,177\}$. Each such difference vanishes on exactly one of the two primitive factors. These are necessary restrictions on a putative pair. The argument uses no orbit search. After the singular-row exclusion, the quotient has weight at least [25 in the one-alignment case](one-alignment59.md) and [29 in the two-alignment case](primitive-zero-quotients59.md).
 
+Even if the coefficient conjugate of $Y$ is tested as well, [at most one orientation](shift-ratio.md) can give any primitive match against the fixed word $X$. This comparison uses no reversal. Conjugate reversal can be applied independently as a symmetry of the pair.
+
 ## The test at each factor
 
 The order of 4 modulo 59 is 29, since $2^{29}\equiv-1\pmod{59}$ and 29 is prime. The primitive roots thus split into two Frobenius orbits of size 29. At either representative $z$, the residue field $K$ has $4^{29}=2^{58}$ elements. The involution $W^\dagger(Z)=\overline W(Z^{-1})$ acts on $W(z)$ by $u\mapsto u^{2^{29}}$, since this power inverts $z$ and squares the coefficients in $\mathbb F_4$. The [pair identity modulo two](two-changes.md#from-a-sparse-difference-to-a-reflection) gives
