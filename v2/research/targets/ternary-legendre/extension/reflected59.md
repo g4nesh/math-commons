@@ -2,7 +2,7 @@
 
 The [minimum quotient calculation](hermitian59.md) supplies four binary masks up to shifts, dilations and scalar multiplication. Here a reflection means a symmetry **within a single color of one row**. A [reflection taking a color to the other row](color-norms59.md) is a separate condition.
 
-**If the quotient has weight 13, neither row can have a reflection-symmetric deficient color.** The [19-site inventory](reflected59-inventory-19.json) gives 197,336 cases after the input and output checks. All have been tested. The [20-site inventory](reflected59-inventory-20.json) gives 1,551,823 majority-color cases. The [majority-color results](#majority-color-results) exclude two of the four quotient classes.
+**If the quotient has weight 13, neither row can have a reflection-symmetric deficient color.** The [19-site inventory](reflected59-inventory-19.json) gives 197,336 cases after the input and output checks. All have been tested. The [20-site inventory](reflected59-inventory-20.json) gives 1,551,823 majority-color cases. The [majority-color results](#majority-color-results) exclude three of the four quotient classes.
 
 ## Marking a color
 
@@ -45,12 +45,13 @@ The [finalist checker](reflected59-finalists.py) reads each ordered stream, chec
 
 ## Majority-color results
 
-The [majority receipt](reflected59-20.json) covers 775,288 of 1,551,823 systems. The independent join checks all [45 masks](reflected59-20-finalists.json) with a filling through lag 8. The three fillings reaching lag 9 fail at lag 10. This excludes a reflected majority color for the first two representatives. The other two classes remain open for this test.
+The [majority receipt](reflected59-20.json) covers 1,162,835 of 1,551,823 systems. The independent join checks all [75 masks](reflected59-20-finalists.json) with a filling through lag 8. The seven fillings reaching lag 9 fail at lag 10. This excludes a reflected majority color for the first three representatives. The 388,988 systems for the fourth representative remain outside this receipt.
 
 | Support | Assignments | Correct sizes in both rows | Through lag 8 | Through lag 9 | Through lag 10 |
 |---:|---:|---:|---:|---:|---:|
 | 42147678219 | 203,119,132,672 | 25,539,051,964 | 22 | 2 | 0 |
 | 152950555145 | 203,359,780,864 | 25,570,578,356 | 23 | 1 | 0 |
+| 558568772617 | 203,189,911,552 | 25,547,754,044 | 30 | 4 | 0 |
 
 ## Checks and reproduction
 
@@ -85,7 +86,7 @@ To replay the covered majority-color systems, use the same directory and the fol
 
 ~~~sh
 python3 -IB reflected59-check.py reflected59-19.json reflected59-20.json
-python3 -IB reflected59.py "$D/cases" 20 --supports 42147678219 152950555145 \
+python3 -IB reflected59.py "$D/cases" 20 --supports 42147678219 152950555145 558568772617 \
     --solver "$D/solve" --audit "$D/check" --compare reflected59-20.json
 python3 -IB reflected59-finalists.py reflected59-20.json "$D/check" --work "$D/cases" --compare reflected59-20-finalists.json
 ~~~
