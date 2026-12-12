@@ -1,0 +1,99 @@
+# Shared colors at period 53 with phase order dividing 785 modulo shifts
+
+Suppose a pair shares a color after translation, or after a reflection
+followed by conjugation. Align that color and name it 1. Write $E$ for
+its positions. The [phase calculation](shared-phase-orbits.md#the-quotient-after-conjugate-reversal)
+identifies the odd binary lift $U$ of $E^*/E$ as the operator taking
+the first row $X$ to the conjugate reversal of the second. The rows
+in this new pair are $X,UX$ and their letter 1 occupies $E,E^*$.
+The order $d$ of $U$ modulo shifts divides $5\cdot157\cdot1613$.
+
+The search here covers **1 of three classes of order 157**. No pair occurs in the checked classes. Both orders 157 and 785 remain open.
+
+## Fifteen remaining operators when 1613 does not divide the order
+
+Assume $d\mid785$. Translating both aligned rows by $t$ multiplies
+$U$ by $Z^{-2t}$. There is a unique translation making $U^{785}=1$
+because 1570 is invertible modulo 53. The odd binary units form a
+cyclic group of order $2^{52}-1$ by evaluation at a primitive root.
+The element
+\[
+ g=(1+Z+Z^3)^{(2^{52}-1)/785}
+\]
+has order 785. The [checker](shared-phase53.py) tests both maximal
+proper divisors of 785 and generates all 785 powers.
+A simultaneous dilation by 2 squares the operator. The resulting
+orbits break down as follows.
+
+| Order | Number of elements | Orbit size | Classes |
+|---:|---:|---:|---:|
+| 1 | 1 | 1 | 1 |
+| 5 | 4 | 4 | 1 |
+| 157 | 156 | 52 | 3 |
+| 785 | 624 | 52 | 12 |
+
+The [small-order exclusions](shared-phase-orbits.md#small-orders-modulo-shifts)
+handle the first two rows. Choose the least integer bit mask in each
+remaining class and sort by order, weight and mask. Bit $i$ marks $Z^i$.
+
+## Searching a class
+
+Use the [fixed-color search](mirror-colors.md) with this operator.
+Its elimination needs only the identities $UU^*=1$ and $U(1)=1$
+for a binary mask. For $L(A)=(UA)^*$ the fixed equation $L(A)=A$
+is $A^*=UA$. Its solutions on the primitive factor form a line
+over the subfield of order $2^{26}$ by the
+[phase count](shared-phase-orbits.md#affine-action-and-counts),
+including zero. The principal bit is free. Hence $K=1+L$ squares
+to zero and has rank 26. Its image is the even fixed subspace,
+since every output is even and the dimensions agree. Enumerate all
+fixed masks $E$ of weight 17 or 18 via the $2^{26}$ even solutions
+and their complements. For $F$ the first row's mask of $\omega$, the
+second mask is $UF$. Both must avoid the corresponding positions of
+1. If $|E|=18$, conjugating both rows simultaneously allows choosing
+$\omega$ deficient in both, so the test requires $|F|=|UF|=35-|E|$.
+
+The other agreements in the original aligned rows
+have mask $C=KF$. Empty agreement and switch blocks are excluded
+by the affine-copy results. The [quadratic residual](mirror-colors.md#the-skew-residual-is-quadratic)
+gives a linear system in the preimages of each reachable $C$.
+The solver lists all lifts with skew divisible by four. The checker
+reconstructs both rows of every lift, tests composition, requires
+zero integer skew and checks the actual directed transitions.
+
+## Coverage
+
+| Index | Order | Weight | Mask | Size 17 | Size 18 | Lifts | Balanced | Exact skew | Pairs |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [0](shared-phase53-00.json.gz) | 157 | 21 | 27441673511224 | 481,168 | 963,136 | 15,056 | 1,542 | 18 | 0 |
+
+Each receipt stores 64 consecutive ranges of $2^{20}$ indices,
+including the weight histograms, restricted dimensions, counts and
+the individual lifts. Its seven totals count the disjoint candidate
+blocks, reachable blocks, soluble systems, lifts, balanced lifts,
+lifts with exact skew and pairs, in that order.
+
+## Reproduction
+
+The first loop checks the orbit inventory, coverage and all listed
+lifts. The second regenerates the ranges with the [solver](mirror-colors.cpp).
+A stored range can be reused with the same executable and sources.
+The literal controls compare the solver with direct choices for 5
+operators at length 5 and 33 at length 11, covering 20 and 2,860
+triples respectively.
+
+~~~sh
+set -eu
+for i in $(seq 0 0)
+do
+    f=$(printf "shared-phase53-%02d.json.gz" "$i")
+    python3 -IB shared-phase53.py --begin "$i" --end "$((i+1))" --compare "$f"
+done
+D=$(mktemp -d)
+c++ -O3 -std=c++17 -mpopcnt mirror-colors.cpp -o "$D/solve"
+for i in $(seq 0 0)
+do
+    f=$(printf "shared-phase53-%02d.json.gz" "$i")
+    python3 -IB shared-phase53.py --begin "$i" --end "$((i+1))" --binary "$D/solve" --work "$D/work" --controls --compare "$f"
+done
+~~~
