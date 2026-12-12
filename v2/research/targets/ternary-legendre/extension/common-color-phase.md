@@ -2,11 +2,11 @@
 
 At length 53 or 59, suppose a color in each word occupies exactly the same sites \(E\). After separate phase rotations name this color 1 in both words. On the other sites the remaining two letters either agree (set \(C\)) or are interchanged (set \(S\)). Then:
 
-* Both \(C\) and \(S\) contain **at least five positions**. If \(E\) has the deficient size, both lower bounds improve to six.
+* Both \(C\) and \(S\) contain **at least six positions**. The [five-site exclusions](common-color-five.md) give the last step when \(E\) has majority size.
 * None of \(E,S,C\) admits an ordinary reflection about any center. In fact the common color \(E\) has trivial affine stabilizer.
 * After fixing \(E\), the Hamming distances from the first row to the second row and to its entrywise conjugate are \(|S|\) and \(|C|\). The bounds hold simultaneously at any alignment preserving the original pair equations.
 
-The existing [three-change](three-mixed.md) and [two-letter four-change](four-frontier-shared.md) exclusions give the lower bound for \(S\). This note proves the lower bound for \(C\), which can count different positions. It also gives the reflection obstruction at every distance.
+The existing [three-change](three-mixed.md) and [two-letter four-change](four-frontier-shared.md) exclusions give the initial lower bound of five for \(S\). This note proves the initial bound of five for \(C\), which can count different positions. It also gives the reflection obstruction at every distance.
 
 At both periods the [winding parity identity](common-color-parity.md)
 requires at least two odd windings up to sign and determines the
