@@ -8,6 +8,8 @@ Take a ternary Legendre pair of period 53 or 59 whose quotient has weight
   set must be lost and three gained.
 * Hence the two words have **distance at least nine** after any translation
   with this choice of names. Each changed site is counted by two colors.
+  [Completing the six-site differences](translated-distance.md) improves
+  this distance bound to **twelve**.
 
 This comparison uses neither a further relative alphabet rotation nor a
 reversal. The [plain reversal bound](mirror-distance.md) is separate.
