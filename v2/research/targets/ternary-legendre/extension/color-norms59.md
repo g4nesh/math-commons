@@ -4,7 +4,7 @@ Let $A$ be a binary color indicator in one row. Its **primitive norm** is the im
 
 In a period-59 ternary Legendre pair, **exactly 0, 3 or 5 of the nine cross-row comparisons can have equal primitive norms**. A single match forces equality of the two multisets of three norms.
 
-* With exactly one [exceptional alignment](primitive-zero-alignments59.md), no reflection of a color set in the first row can be a color set in the second. The same holds for two exceptional alignments with different shifts. This covers 522 of the [528 normalized two-alignment operators](primitive-zero-quotients59.md).
+* With exactly one [exceptional alignment](primitive-zero-alignments59.md), no reflection of a color set in the first row can be a color set in the second. The same holds for two exceptional alignments with different shifts. This argument covers 522 of the [528 normalized two-alignment operators](primitive-zero-quotients59.md). A [separate check for the remaining six](aligned59.md) extends the reflection exclusion to every pair with an exceptional alignment.
 * If the corresponding condition holds after replacing the second row by its conjugate reversal, no translation can match a color across the rows.
 * If both conditions hold, all nine comparisons fail. This conclusion compares one row to the other. It leaves open whether two norms within a row can coincide.
 
