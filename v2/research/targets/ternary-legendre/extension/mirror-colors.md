@@ -1,0 +1,144 @@
+# Reflected corresponding colors with no restriction on block sizes
+
+Suppose a ternary Legendre pair at 53 or 59 has a quotient of weight 13.
+As in the [short-block argument](mirror-blocks.md), choose a binary
+representative $U$ and ask if the positions of one letter in the first
+row reflect onto the positions of the same letter in the second. The
+deficient letters already correspond after the scalar normalization.
+We use the matched color as the first variable. This gives a separate
+traversal that includes the earlier short blocks.
+
+## Eliminating the preimage condition
+
+Write $p=2m+1=3h-1$, and set $K(H)=H+(UH)^*$ over the binary cyclic
+ring. Translate so that the matching reflection is $i\mapsto-i$.
+The mask $E$ of letter 1 in the first row is fixed, meaning $KE=0$.
+It has size $e=h-1$ or $h$. With $F$ the mask of $\omega$ in that row,
+the masks in the second row are $E^*$ and $G=UF$. The agreements outside
+$E$ with the **conjugate** reversal of the second row have mask $C=KF$.
+The complementary block is $S=J+E+C$. Empty $C$ or $S$ would make
+the rows affine copies and are excluded at [53](affine53-words.md)
+and [59](affine59-search.md).
+
+Let $B$ be the complement of $E$, and $V_B$ the words supported on $B$.
+Define
+\[
+ Q=\ker K\cap V_B,\qquad Q_0=Q\cap\operatorname{im}K,\qquad
+ R=Q_0\cap K(V_B).
+\]
+Thus $Q_0$ is the even part of $Q$. The only admissible $C$ belong to
+$R$. Conversely, every $C\in R$ has a preimage $F$ supported on $B$,
+and $G^*=C+F$ is then disjoint from $E$. To find $R$, reduce the basis
+vectors of $Q_0$ against the columns of $K$ at sites in $B$. Take all
+dependencies of the remainders, without assuming their span is zero.
+The column operations also give a linear section $\phi:R\to V_B$ with
+$K\phi(C)=C$. All preimages are $F=\phi(C)+z$ for $z\in Q$.
+
+Record dimensions $a,b,d$ of $Q,Q_0,R$ respectively. Put $a_0=|B|-m$.
+The restricted map has rank $|B|-a$, so $K(V_B)$ has codimension
+$a-a_0$ inside the full image. In particular $b-(a-a_0)\le d\le b$.
+When $e$ is odd the even mask $B$ is in the dual of the fixed code,
+forcing all words in $Q$ to have even weight. Then $b=a$. When $e$ is
+even, $B$ is odd, so $b=a-1$. Also $E$ itself is then in the dual,
+giving a nonzero dependency of the coordinate conditions on $E$ and
+$a\ge a_0+1$. Each $E$ has $2^b-1$ nonzero candidate blocks before
+excluding $B$ itself if it is even. These checks include cases where
+the restricted ranks drop.
+
+## The skew residual is quadratic
+
+Write $\circ$ for pointwise product and use the maps from the
+[modulo-four test](mirror-blocks.md#a-linear-test-on-either-short-block)
+\[
+ A_E(H)=HE^*+EH^*,\qquad b_E(C)=(CE^*-EC^*)/2\bmod 2.
+\]
+The products with stars are cyclic convolutions. The second expression
+uses integer lifts of masks before halving. For binary addition of fixed
+masks $C,C'$ we have
+\[
+ b_E(C+C')=b_E(C)+b_E(C')+A_E(C\circ C').
+\]
+Indeed the indicator of symmetric difference over the integers is the
+sum minus twice the intersection. Thus the skew equation for a preimage
+is the following **linear system in $z$** for each $C$,
+\[
+ A_E(C\circ z)=T(C),\qquad
+ T(C)=b_E(C)+A_E(C\circ\phi(C)).
+\]
+The cross term $T(C+C')+T(C)+T(C')$ is
+\[
+ A_E(C\circ C'+C\circ\phi(C')+C'\circ\phi(C)).
+\]
+These expressions are symmetric in opposite lags with zero constant
+term, so $m$ bits suffice. Precompute the cross terms on basis pairs in
+$R$, and the left columns on basis pairs in $R\times Q$. A Gray traversal
+of $R$ then updates the entire system by XOR. The [solver](mirror-colors.cpp)
+eliminates all columns at each step, enumerating every solution. Both
+$C$ and $S$ give independent homogeneous changes to $z$, so a soluble
+system gives at least four lifts.
+
+The [driver](mirror-colors.py) checks the integer skew residue of each lift
+directly and checks its index in the outer traversal. For balanced lifts
+it checks the exact integer skew identity and, if that holds, all digit
+transition counts. The size test requires $|F|=|G|=2h-1-e$, since the
+two other letters may be conjugated together to make $\omega$ deficient
+when $e=h$.
+
+## Coverage
+
+### Period 53
+
+The [completed groups](mirror-colors-53.json) cover 2,888,456 matched color masks
+in 2 of the 7 support classes. No claim about the other 5 classes follows from these groups.
+The [direct controls](mirror-colors-53-audit.json) include both sizes for each covered group.
+
+| Support | Triples | With preimage | Soluble | Lifts | Balanced | Exact skew | Pairs |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 738835574146 | 984,537,648 | 737,665,810 | 3,563 | 14,684 | 1,412 | 14 | 0 |
+| 8976818252114 | 984,539,584 | 737,775,258 | 3,687 | 15,044 | 1,630 | 12 | 0 |
+| Total | 1,969,077,232 | 1,475,441,068 | 7,250 | 29,728 | 3,042 | 26 | 0 |
+
+The seven counters in each size record count eligible triples $(E,C,S)$,
+triples with a preimage, triples with a solution modulo four, all lifts,
+balanced lifts, balanced lifts satisfying exact skew, and physical pairs.
+The dimension records list $e,a,b,d$ followed by the number of masks.
+
+## Independent checks
+
+* The fixed masks come from the $2^m$ even words and their complements.
+  Rebuild the full weight histogram and require equality with the earlier
+  one for each support. Check the two color-size counts against that
+  histogram and the number of eligible triples against the dimensions.
+* At 5 and 11, independently enumerate all binary units, all fixed masks
+  and all subsets $F$ of their complements. The full counters, dimensions
+  and lift sets agree for 20 triples on 5 units and 2,860 triples on
+  33 units respectively.
+* For every block size through 12, compare the number of triples, lifts,
+  balanced lifts, exact skew passes and pairs against the first traversal.
+  With its saved batches, compare the entire set of $(E,C,F)$ lifts after
+  checking the original batch digests.
+* The [direct check](mirror-colors-audit.py) takes, for each support and
+  each size, the first matched color in traversal order having a lift
+  with both blocks larger than 12. It enumerates fixed $C$ by ordinary
+  row reduction and solves $KF=C$ together with the individual lag
+  equations directly in the site variables of $F$. This checks all lifts
+  for that color without using a section or a quadratic table.
+
+The [summary checker](mirror-colors-summary.py) validates the sources,
+size and dimension identities, and short-block comparison. Its replay option
+reconstructs the selected direct systems. To repeat the entire search
+for the listed groups, follow it with the compiled solver and audit below.
+Appending `--short-work` with the previous short-block work directory to
+the main search also compares the actual lift sets. Batches contain
+$2^{20}$ consecutive indices of the outer traversal and can be resumed.
+Without a binary the main search rereads completed batches only.
+
+~~~sh
+python3 -IB mirror-colors-summary.py mirror-colors-53.json --audit mirror-colors-53-audit.json --replay
+D=$(mktemp -d)
+c++ -O3 -std=c++17 -mpopcnt mirror-colors.cpp -o "$D/solve"
+python3 -IB mirror-colors.py "$D/work" 53 --supports 738835574146 8976818252114 \
+    --binary "$D/solve" --compare mirror-colors-53.json
+python3 -IB mirror-colors-audit.py "$D/work" 53 --supports 738835574146 8976818252114 \
+    --compare mirror-colors-53-audit.json
+~~~

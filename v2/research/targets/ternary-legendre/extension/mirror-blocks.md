@@ -10,7 +10,7 @@ reversal $Y^\dagger$. Outside the matched color $E$,
 
 These are restrictions on reflections **between** rows. A reflection
 stabilizing one mask **within** a row is a [different test](reflected59.md).
-The bounds here do not decide whether any of these cross-row matches exist.
+A [separate traversal](mirror-colors.md) checks all block sizes for selected quotient classes.
 
 ## Three fixed masks
 
