@@ -72,7 +72,7 @@ def roots(a,q):
 shortest=runpy.run_path(str(HERE/"quadratic-norm.py"))["shortest"]
 
 
-def split(a,n,factors):
+def split(a,n,factors,orientations=None):
     from flint import fmpz
     need(prod(q for q,x,y in factors)==n)
     need(all(q%177==1 and q>1 and fmpz(q).is_prime() for q,x,y in factors))
@@ -100,7 +100,10 @@ def split(a,n,factors):
                 continue
             passes[1]+=1
             r=sum(u*(n//q)*pow(n//q,-1,q) for (_,_,u),(q,_,_) in zip(pick,factors))%n
-            passes[2]+=shortest(59,n,r)==1
+            if shortest(59,n,r)==1:
+                passes[2]+=1
+                if orientations is not None:
+                    orientations.add(r)
     return passes
 
 

@@ -11,6 +11,24 @@ sites = runpy.run_path(str(HERE/"character-sites59.py"))
 four, core, sparse, S, need = (sites[k] for k in ("four", "core", "sparse", "S", "need"))
 
 
+def compatible_roots(cy, target, value, factors, orientations):
+    # The prime over q fixes both the Gauss sum and the zero of W.
+    # The cyclotomic test takes only one of u and its global inverse.
+    primes = [p for p, x, y in factors]
+    covered = set()
+    keep = []
+    for u in cy["roots"](target, value, primes):
+        tau = sum(core["chi"](j)*pow(u, j, value) for j in range(1, 59)) % value
+        need((tau*tau+59) % value == 0)
+        surviving = orientations.intersection((tau, (-tau) % value))
+        if surviving:
+            need(covered.isdisjoint(surviving))
+            covered.update(surviving)
+            keep.append(u)
+    need(keep and covered == orientations)
+    return keep
+
+
 def certificate(s, sign, proof, tables, control):
     need(sign in (-1, 1))
     a = [0]*59
@@ -23,13 +41,17 @@ def certificate(s, sign, proof, tables, control):
         need(four["crt"]["impossibility"](value, proof))
         return "divisor"
     factors, steps = proof
-    need(core["split"](a, value, factors) == steps)
+    orientations = set()
+    need(core["split"](a, value, factors, orientations) == steps)
+    need(len(orientations) == steps[-1])
     if not steps[-1]:
         return ("at59", "at3", "lattice")[steps.index(0)]
     target = [sum(a[i]*a[(j-i) % 59] for i in range(59))+40*a[j]+223*(j == 0)
               for j in range(59)]
     cy = runpy.run_path(str(HERE/"cyclotomic-norm.py"))
-    need(cy["excludes"](target, value, [p for p, x, y in factors]))
+    for u in compatible_roots(cy, target, value, factors, orientations):
+        gram, _ = cy["lattice"](target, value, u)
+        need(not cy["units"](gram))
     return "cyclotomic"
 
 

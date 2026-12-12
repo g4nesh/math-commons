@@ -40,8 +40,8 @@ by CRT. It cross-checks one result for each sign used by the
 Newton identities. It verifies the coprime divisor or applies
 the [joint relative norm tests](character-winding59.md#keeping-the-same-prime-choices-in-two-fields)
 to the supplied split primes. If those tests leave an orientation,
-the [cyclotomic norm test](cyclotomic-norm.md) must exclude the
-entire target.
+the [cyclotomic norm test](cyclotomic-norm.md) must exclude all
+compatible choices.
 
 Only the first arithmetic obstruction for each excluded orbit is
 counted. The open column counts orbits awaiting an exclusion or
@@ -49,12 +49,41 @@ a construction.
 
 | $Q$ | Divisor | At 59 | At 3 | Quadratic lattice | Cyclotomic | Excluded | Open |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| [6](character-small59-6.json.gz) | 11,422 | 2,108 | 519 | 374 | 0 | 14,423 | 1,012 |
-| [8](character-small59-8.json.gz) | 10,341 | 1,894 | 460 | 383 | 0 | 13,078 | 896 |
+| [6](character-small59-6.json.gz) | 11,437 | 2,110 | 519 | 378 | 2 | 14,446 | 989 |
+| [8](character-small59-8.json.gz) | 10,406 | 1,901 | 465 | 395 | 3 | 13,170 | 804 |
 | [10](character-small59-10.json.gz) | 1,027 | 211 | 54 | 45 | 2 | 1,339 | 0 |
 
-**28,840 of the 30,748 orbits are excluded by arithmetic.**
-The remaining 1,908 are open in this calculation.
+**28,955 of the 30,748 orbits are excluded by arithmetic.**
+The remaining 1,793 are open in this calculation.
+
+## Reusing the prime choices
+
+The [two relative norms](character-winding59.md#keeping-the-same-prime-choices-in-two-fields)
+and the [cyclotomic norm](cyclotomic-norm.md) must come from the
+same $V$. This lets us skip lattice tests for incompatible choices.
+
+Write $\sigma$ for conjugation of $\omega$ alone, $W=VV^\sigma$ and
+$\tau(u)=\sum_{j=1}^{58}\chi(j)u^j$. If the chosen prime of $V$ above
+$q$ evaluates $(\omega,\zeta)$ at $(w,u)$, then $W(u)=0\bmod q$.
+The same choice contributes $\tau(u)$ to the CRT residue used in
+the quadratic lattice. The opposite prime gives the inverse root
+$u^{-1}$ and $\tau(u^{-1})=-\tau(u)$ since $\chi(-1)=-1$.
+
+For each split prime the checker verifies that the cyclotomic
+target has just two reciprocal primitive roots. Their Gauss sums
+are distinct since their squares are $-59$ modulo $q$ and
+$q\nmid118$. Thus the combined residue fixes the root at every
+prime. Write $R$ for the set of residues modulo the norm $n$
+that passed both relative norm tests. For a CRT root $u$ we keep
+its cyclotomic lattice exactly when
+\[
+            R\cap\{\tau(u),-\tau(u)\}\ne\varnothing\pmod n .
+\]
+The second sign accounts for simultaneous inversion. Conjugating
+$W$ inverts every root and preserves the cyclotomic norm equation
+and the required residue at $\zeta=1$. The checker verifies that
+these intersections partition $R$ and that no retained lattice
+contains a unit vector.
 
 ## Replay
 
