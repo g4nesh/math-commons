@@ -148,5 +148,58 @@ $\overline{|\widehat R|^2}=2r$. Thus with $x=r/h$,
 For $x\le1/800$ the right side is below one, since
 $6/800<(1/11-3/800)^2$. This proves the bound.
 
+## Containment of the deficient color
+
+At every odd period $n=3h-1\ge335$, no color in a row of a pair can
+be translated **into** a different color, even allowing containment.
+Only the deficient-to-majority case remains after the equal-size
+argument. This result gives a sufficient threshold. It leaves smaller
+periods to be checked separately.
+
+Suppose $|E|=h-1$, $|F|=h$ and $F=(E+t)\cup\{0\}$, translating the
+extra site to zero. Write $Z^t$ for translation of masks and $\delta_j$
+for the indicator at $j$. The shift is nonzero. Consider the real
+function
+\[
+ M=\tfrac12(E+Z^{-t}F)=E+\tfrac12\delta_{-t}.
+\]
+Here $0,-t\notin E$, and $E$ is disjoint from $E+t$. Consequently
+$\|M\|_2^2=h-3/4$ and $\langle M,Z^tM\rangle=[-2t\in E]/2$.
+In the frequency average this gives
+\[
+ \overline{(1-\cos\theta_k)|\widehat M(k)|^2}
+   =\|M\|_2^2-\langle M,Z^tM\rangle \ \ge\ h-5/4 .
+\]
+
+Choose the sign of each frequency as in the preceding section. Again
+suppress hats. The power bound applies to $E+cF$ since the alphabet
+may be renamed. Now
+\[
+ E+cF=(1+cw)M+\tfrac12(c-\bar w).
+\]
+Multiply by $\sqrt f$, use $fA=1-\cos\theta_k$, and apply the triangle
+inequality for the root mean square. With $\mu=\overline f$ this gives
+\[
+ \sqrt{h-5/4}\le\sqrt{2h\mu}+\sqrt{\mu-1/4}.
+\]
+Indeed $|c-\bar w|^2=4-A$ and the average of $\cos\theta_k$ is zero.
+The zero frequency has $f=0$, and the choice of sign preserves the
+magnitude of the transform of $M$.
+
+The integral above gives $\mu<q=4529/10000$. For example use
+$\sqrt3<1.7321$, $\log3<1.0987$ and $\pi>3.1415$. The degree-seven
+exponential sum at $1.0987$ exceeds 3. The bound on $\pi$ follows
+from $\pi=16\arctan(1/5)-4\arctan(1/239)$ using six and five terms
+of the alternating series, respectively.
+
+Squaring and dividing by $\sqrt h$ now gives
+\[
+ (1-2q)\sqrt h-(1+q)/\sqrt h
+   <\sqrt{8q(q-1/4)}.
+\]
+The left side is increasing. At $h=112$, the quantity
+$112(1-2q)-1-q$ is positive and its square exceeds
+$8\cdot112q(q-1/4)$ by $0.42801089$. This proves the contradiction.
+
 This leaves [affine maps with other multipliers](inside13.md)
 and [translations between rows](translate13.md) as separate questions.
