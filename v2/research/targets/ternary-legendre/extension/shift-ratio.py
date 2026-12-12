@@ -237,6 +237,20 @@ def eisen(data):
     return len(states)
 
 
+def quadratic(data):
+    need(P==53)
+    shortest=runpy.run_path(str(HERE/"quadratic-norm.py"))["shortest"]
+    n=1
+    roots=[0]
+    for q,t in data["quadratic"]:
+        check_prime(q,data["cert"])
+        need(q%159==1 and gcd(q,n)==1 and (t*t+159)%q==0)
+        roots=[r+n*((u-r)*pow(n,-1,q)%q) for r in roots for u in (t,-t)]
+        n*=q
+    need(n==data["n"] and len(set(roots))==len(roots))
+    return [shortest(159,n,r) for r in roots]
+
+
 def exclusion(mode,a,b,certs):
     n,real=complement_norm(a,b)
     if n not in certs:
@@ -245,6 +259,8 @@ def exclusion(mode,a,b,certs):
     if "divisor" in record:
         d=record["divisor"]
         need(d>1 and n%d==0 and gcd(n//d,d)==gcd(d,3*P)==1 and d%(3*P)!=1)
+    elif "quadratic" in record:
+        need(min(quadratic(record))>1)
     elif "inert" in record:
         q=record["inert"]
         need(real and q>1 and q%(3*P)==3*P-1)

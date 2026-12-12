@@ -80,10 +80,10 @@ rows meeting the necessary power ceiling of 108.
 | $d$ | $s$ | Cases | Disjoint | Balanced | At most 120 | At most 108 |
 |---:|---:|---:|---:|---:|---:|---:|
 | 157 | 0 | 3 of 3 | 27,930,313 | 7,389,643 | 104 | 0 |
-| 785 | 0 | 5 of 12 | 46,523,407 | 12,309,089 | 214 | 6 |
+| 785 | 0 | 7 of 12 | 65,142,137 | 17,239,489 | 306 | 12 |
 | 157 | 1 | 0 of 156 | — | — | — | — |
 
-For every row at or below 108 the checker computes the required norm of a mate. The [norm certificates](shift-ratio.md#excluding-the-rows-below-the-ceiling) exclude all of these rows. Counting distinct norms gives 3 by the coprime divisor test.
+For every row at or below 108 the checker computes the required norm of a mate. The [norm certificates](shift-ratio.md#excluding-the-rows-below-the-ceiling) exclude all of these rows. Counting distinct norms gives 5 by the coprime divisor test, 1 by the quadratic norm test.
 
 For example $d=785,s=0,j=3$ gives the balanced masks
 $637785749784243$ and $5639572514965580$ with peak between
@@ -93,6 +93,27 @@ modulo 159. Its coprimality to the complementary factor and its
 residue suffice for exclusion, so the checker needs no primality
 assumption.
 
+For $d=785,s=0,j=19$, one of the norms has the factorization
+\[
+  n=4642483\cdot133690823683050197569684041581986814493109833860653.
+\]
+Both primes are 1 modulo 159. The [quadratic projection](fixed-row-mates.md)
+of the normalized mate to $\mathbb Q(\sqrt{-159})$ would be an integer
+of norm $n$, since this is the relative norm of an algebraic integer
+of absolute norm $n$. Thus $x^2+159y^2=4n$ for integers $x,y$ of
+equal parity. Modulo each prime $q\mid n$ we need $x+ry=0$ for one
+of the two roots $r$ of $-159$.
+
+The [lattice check](quadratic-norm.py) combines the roots by CRT,
+takes an odd representative $r$ and uses the basis $(2n,0),(-r,1)$.
+It checks determinant $2n$, parity and the congruences after reduction
+for the inner product weighted by $1,159$. The reduced basis $u,v$
+satisfies $\|u\|^2\le\|v\|^2$ and $2|\langle u,v\rangle|\le\|u\|^2$.
+Thus $\|iu+jv\|^2\ge(i^2-|ij|+j^2)\|u\|^2$, so $u$ is shortest.
+All four choices here give $\|u\|^2/(4n)=6$, excluding a mate.
+The checker verifies primality recursively using the supplied
+factorizations of $q-1$ and elements of order $q-1$.
+
 ## Replay
 
 The first command checks the stored records. The second run
@@ -101,9 +122,9 @@ records. Add `-mbmi2 -mpopcnt -mavx512f` to compile the vector path on a support
 
 ~~~sh
 set -eu
-python3 -IB shift-orders53.py --end 8 --compare shift-orders53.json.gz
+python3 -IB shift-orders53.py --end 10 --compare shift-orders53.json.gz
 D=$(mktemp -d)
 c++ -std=c++17 -O3 -DPERIOD53 -DORDER_LIST shift-ratio.cpp -o "$D/scan"
-python3 -IB shift-orders53.py --binary "$D/scan" --controls --end 8 \
+python3 -IB shift-orders53.py --binary "$D/scan" --controls --end 10 \
     --work "$D/records" --compare shift-orders53.json.gz
 ~~~
