@@ -105,6 +105,12 @@ $M(us)-19=-(M(s)-19)$ for nonzero $s$. But $u^{29}=\pm1$,
 so iterating gives the same impossible constant agreement.
 This argument works even if all windings are zero.
 
+When all windings are even and the common autocorrelation modulo two
+is not 1, [the power polynomials at 59](power-valuations59.md) both
+reduce to the square of one irreducible polynomial of degree 29. Two
+lag minima determine the powers of two in their discriminants and
+resultant.
+
 ## Rational affine relations
 
 Every power in either row has mean over its conjugates equal to
