@@ -3,8 +3,8 @@
 **A pair with quotient weight 13 differs at eight or more sites at period
 53 and seven or more at 59 under any relative translation and alphabet
 rotation.**
-After removing the quotient scalar the [corresponding-label bound](close13.md)
-is nine. Here we cover the two remaining rotations. Independent shifts
+After removing the quotient scalar the [corresponding-label bound](translated-distance.md)
+is twelve. Here we cover the two remaining rotations. Independent shifts
 and phase rotations preserve the pair equations, so the earlier
 [exclusion through four changes](four-frontier-coverage.md) applies.
 We check distances five and six at both periods and seven at 53.
