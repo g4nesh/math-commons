@@ -1,0 +1,671 @@
+{
+  "config": {
+    "schema": 1,
+    "sources": {
+      "translated59.cpp": "3c3e736f98515aadec787f9d06a503d3f92511a24f8afa7e939da7304c38b558",
+      "translated59.py": "d9cd8826fede837c67f26060bc1d9e52fb02f9e5de585fdd462ec7076a5185a8"
+    }
+  },
+  "rows": [
+    {
+      "balanced": 1,
+      "cuts": [
+        {
+          "cutoff": 2,
+          "disjoint": 3,
+          "leaves": 3,
+          "nodes": 9,
+          "scanned": 12,
+          "sha256": "bc4f71a2bf7add8bb500980b8fab1b6bf575e266025780703fd15734200bb03f",
+          "sizes": 2
+        },
+        {
+          "cutoff": 6,
+          "disjoint": 4,
+          "leaves": 2,
+          "nodes": 4,
+          "scanned": 80,
+          "sha256": "5f021a0b9e904beb7cc20973218385c458074420d4c7ffd135b2940630f9dc3e",
+          "sizes": 3
+        }
+      ],
+      "key": [
+        11,
+        1,
+        3,
+        1,
+        1
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "b1dd5d8c2d9f62ed93ac924b81b4dbd00deca898f4b2b879e8a2283317059e2e"
+    },
+    {
+      "balanced": 1,
+      "cuts": [
+        {
+          "cutoff": 2,
+          "disjoint": 2,
+          "leaves": 4,
+          "nodes": 11,
+          "scanned": 12,
+          "sha256": "84be5a69f97e164211dbe477cfc73cf26e715faf9cc3a59267471c924e947a85",
+          "sizes": 2
+        },
+        {
+          "cutoff": 6,
+          "disjoint": 6,
+          "leaves": 2,
+          "nodes": 4,
+          "scanned": 80,
+          "sha256": "ea25343c12322d6cb1457a18885b941784a5854d605659936072071d784d7384",
+          "sizes": 4
+        }
+      ],
+      "key": [
+        11,
+        1,
+        4,
+        0,
+        0
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "310a57b38dcf45cf6111020d4f85e16b48da3939f822dba2d9e7e0668f2bd6e3"
+    },
+    {
+      "balanced": 0,
+      "cuts": [
+        {
+          "cutoff": 2,
+          "disjoint": 0,
+          "leaves": 2,
+          "nodes": 7,
+          "scanned": 8,
+          "sha256": "7f9ff03f7fc716e0a27d1b640632f9623725845f8d06bb62b5a5fce013a64901",
+          "sizes": 0
+        },
+        {
+          "cutoff": 6,
+          "disjoint": 0,
+          "leaves": 2,
+          "nodes": 4,
+          "scanned": 80,
+          "sha256": "b4c1305bd50d5f3693d933f64a309aec3e00f0d6db2a81b014cc54107acb6766",
+          "sizes": 0
+        }
+      ],
+      "key": [
+        11,
+        1,
+        4,
+        0,
+        1
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "balanced": 0,
+      "cuts": [
+        {
+          "cutoff": 2,
+          "disjoint": 0,
+          "leaves": 2,
+          "nodes": 7,
+          "scanned": 8,
+          "sha256": "ea27963384c4eb730d3603f088e53b7e1a559704b556302b5ce636e1744d69a0",
+          "sizes": 0
+        },
+        {
+          "cutoff": 6,
+          "disjoint": 0,
+          "leaves": 2,
+          "nodes": 4,
+          "scanned": 80,
+          "sha256": "7932ffe3751aa07b0d36d70ee5599a98f72bf800ecebf3d26c07b26aaba561f7",
+          "sizes": 0
+        }
+      ],
+      "key": [
+        11,
+        1,
+        4,
+        1,
+        0
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "balanced": 1,
+      "cuts": [
+        {
+          "cutoff": 2,
+          "disjoint": 1,
+          "leaves": 4,
+          "nodes": 11,
+          "scanned": 12,
+          "sha256": "dcee54688220e0302d23ba5131be7becf6841d658dd2d8247e550be080c122fe",
+          "sizes": 1
+        },
+        {
+          "cutoff": 6,
+          "disjoint": 6,
+          "leaves": 2,
+          "nodes": 4,
+          "scanned": 80,
+          "sha256": "9cefe45121b9fad1ea9e9240dab0e8c69865b4024ac892b51a6a2d206f14756e",
+          "sizes": 4
+        }
+      ],
+      "key": [
+        11,
+        1,
+        4,
+        1,
+        1
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "a00ca910827fdce421d0725214c3ca79104198cfabf409bed981d05fb7eaec03"
+    },
+    {
+      "balanced": 1,
+      "cuts": [
+        {
+          "cutoff": 2,
+          "disjoint": 2,
+          "leaves": 3,
+          "nodes": 9,
+          "scanned": 12,
+          "sha256": "52e7f447287387aeb1d6b553d78a74c4a74df305e5df900b8401a2de25a78ba7",
+          "sizes": 1
+        },
+        {
+          "cutoff": 6,
+          "disjoint": 5,
+          "leaves": 2,
+          "nodes": 4,
+          "scanned": 80,
+          "sha256": "a9382846813205b00f7de76acefb78a67bd61efddd1dcfddc05b8d299bb85ece",
+          "sizes": 3
+        }
+      ],
+      "key": [
+        11,
+        -1,
+        3,
+        1,
+        1
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "3c499c45fc605e8c0224d74fe479e06700ad14bd05c1c5ac3f20d13aa35d78e7"
+    },
+    {
+      "balanced": 0,
+      "cuts": [
+        {
+          "cutoff": 2,
+          "disjoint": 0,
+          "leaves": 5,
+          "nodes": 12,
+          "scanned": 14,
+          "sha256": "a7d40bb86beba00a81f3662481fcf67ed8f20523d803b573359b28a8260d50f6",
+          "sizes": 0
+        },
+        {
+          "cutoff": 6,
+          "disjoint": 2,
+          "leaves": 2,
+          "nodes": 4,
+          "scanned": 80,
+          "sha256": "7c29adc6ed76722d937edf3497f462145a58d258536dcfab7d51aa48f1917c35",
+          "sizes": 0
+        }
+      ],
+      "key": [
+        11,
+        -1,
+        4,
+        0,
+        0
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "balanced": 1,
+      "cuts": [
+        {
+          "cutoff": 2,
+          "disjoint": 2,
+          "leaves": 2,
+          "nodes": 7,
+          "scanned": 8,
+          "sha256": "6f211e351f55649fb65d0f7913eef61b3d5b3fd7e21c044b6d4c4490e367251f",
+          "sizes": 2
+        },
+        {
+          "cutoff": 6,
+          "disjoint": 4,
+          "leaves": 2,
+          "nodes": 4,
+          "scanned": 80,
+          "sha256": "683edd09bc178c999e006459c68925a702ff5711d81208cc6a2d31957f382363",
+          "sizes": 4
+        }
+      ],
+      "key": [
+        11,
+        -1,
+        4,
+        0,
+        1
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "a132b8d5a513979c66cbcf790a7de383e0ec360870abc473aeb51d7735eccad8"
+    },
+    {
+      "balanced": 1,
+      "cuts": [
+        {
+          "cutoff": 2,
+          "disjoint": 2,
+          "leaves": 2,
+          "nodes": 7,
+          "scanned": 8,
+          "sha256": "54c7e6850b08e0e79b0adabda9ef1c4dc2f4b860a446c7facef1c32a53efb6f2",
+          "sizes": 2
+        },
+        {
+          "cutoff": 6,
+          "disjoint": 4,
+          "leaves": 2,
+          "nodes": 4,
+          "scanned": 80,
+          "sha256": "a39df9f9f3f024b4e6076ed3a05c9263a8f6f71884fdb8230c70531eb99bd3ca",
+          "sizes": 4
+        }
+      ],
+      "key": [
+        11,
+        -1,
+        4,
+        1,
+        0
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "e51080e2fc84925c55ab38277ecf94d2dcf364cbd96d9a89fd33a641dcec16c5"
+    },
+    {
+      "balanced": 0,
+      "cuts": [
+        {
+          "cutoff": 2,
+          "disjoint": 1,
+          "leaves": 5,
+          "nodes": 12,
+          "scanned": 14,
+          "sha256": "f76e58bac59de69d61db4a552f28ab730eb788d6242469afa8c082efc7e2ac97",
+          "sizes": 0
+        },
+        {
+          "cutoff": 6,
+          "disjoint": 4,
+          "leaves": 2,
+          "nodes": 4,
+          "scanned": 80,
+          "sha256": "af7f560cfc19ce8d01858d24304181693ef05e1adb8cb7313349c62f457d8519",
+          "sizes": 0
+        }
+      ],
+      "key": [
+        11,
+        -1,
+        4,
+        1,
+        1
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "balanced": 13,
+      "cuts": [
+        {
+          "cutoff": 7,
+          "disjoint": 777,
+          "leaves": 3709107,
+          "nodes": 8731568,
+          "scanned": 338943136,
+          "sha256": "3466d80526ffa4c58d5eb607bf0c00ed7035e29bb27cbb14b795ba4b72a10379",
+          "sizes": 50
+        },
+        {
+          "cutoff": 9,
+          "disjoint": 826,
+          "leaves": 1925370,
+          "nodes": 4490199,
+          "scanned": 696552064,
+          "sha256": "b0e0f7b69c77929739a2350ee3c5819f4463f6087e6422a2a553f40ec583d6a1",
+          "sizes": 52
+        }
+      ],
+      "key": [
+        59,
+        1,
+        19,
+        1,
+        1
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "a3770492aba1fe72f7b1466c152953eb40ca0cf2b262cbe65e88f4da53c9d1b2"
+    },
+    {
+      "balanced": 255,
+      "cuts": [
+        {
+          "cutoff": 7,
+          "disjoint": 17092,
+          "leaves": 19987427,
+          "nodes": 43124499,
+          "scanned": 1789550624,
+          "sha256": "f743d4c408293d7f07bf17a796437c84707826968c032b0264aea4a86256ca0d",
+          "sizes": 815
+        },
+        {
+          "cutoff": 9,
+          "disjoint": 18835,
+          "leaves": 9602601,
+          "nodes": 20583683,
+          "scanned": 3441223936,
+          "sha256": "1b5174d22971fb9b6268ddec562eafb6f224820fe5deb6d3c92c51452252f7d4",
+          "sizes": 852
+        }
+      ],
+      "key": [
+        59,
+        1,
+        20,
+        0,
+        0
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "907bae1acc1c2f86bef1d6c6104496a8a0f321023ad3b6a73d30256a7699a17b"
+    },
+    {
+      "balanced": 2,
+      "cuts": [
+        {
+          "cutoff": 7,
+          "disjoint": 328,
+          "leaves": 2324544,
+          "nodes": 5513044,
+          "scanned": 212988960,
+          "sha256": "096391d5d39f93cad329738155609666b8eda181f6ba8fb18da52859fc8820e0",
+          "sizes": 3
+        },
+        {
+          "cutoff": 9,
+          "disjoint": 365,
+          "leaves": 1201577,
+          "nodes": 2836693,
+          "scanned": 436538624,
+          "sha256": "95f8da812d191b40eb08386016f0ea27efb7b5641064c5046ea3e713cc39261d",
+          "sizes": 4
+        }
+      ],
+      "key": [
+        59,
+        1,
+        20,
+        0,
+        1
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "d65e18c8cc9679efd950bd19af046f73fe3631c5eb2e52772d0ff90ae744536c"
+    },
+    {
+      "balanced": 2,
+      "cuts": [
+        {
+          "cutoff": 7,
+          "disjoint": 342,
+          "leaves": 2324456,
+          "nodes": 5512993,
+          "scanned": 212982944,
+          "sha256": "0dd4515b2b4be1fedfd739238d3990a1202dd2052b0d66317335ea511d74c675",
+          "sizes": 7
+        },
+        {
+          "cutoff": 9,
+          "disjoint": 372,
+          "leaves": 1201590,
+          "nodes": 2836707,
+          "scanned": 436543360,
+          "sha256": "4c34e557f5c0ed55ce6582881a8163ba6186851a59f8ee6f846f29bdff93fc79",
+          "sizes": 7
+        }
+      ],
+      "key": [
+        59,
+        1,
+        20,
+        1,
+        0
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "f44f8f67e8932071b141e4631bd7e4a0566006b2b434f81b64c0bd939fd9cdde"
+    },
+    {
+      "balanced": 391,
+      "cuts": [
+        {
+          "cutoff": 7,
+          "disjoint": 18864,
+          "leaves": 19987684,
+          "nodes": 43124776,
+          "scanned": 1789579008,
+          "sha256": "7afe8b3dd5feabedeb9e96d11df3fbdfc2458f437780705a6e93ef719d4dcbed",
+          "sizes": 1197
+        },
+        {
+          "cutoff": 9,
+          "disjoint": 20705,
+          "leaves": 9602661,
+          "nodes": 20583701,
+          "scanned": 3441231232,
+          "sha256": "34533351e8f9180470444d789eb3c938957d7a152e3772dcd67bbc738e608c81",
+          "sizes": 1261
+        }
+      ],
+      "key": [
+        59,
+        1,
+        20,
+        1,
+        1
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "0c4df07faf2b70b81e2e53ae59979df4f9bf9b70aa951779c1956834cf7399a5"
+    },
+    {
+      "balanced": 15,
+      "cuts": [
+        {
+          "cutoff": 7,
+          "disjoint": 905,
+          "leaves": 3747185,
+          "nodes": 8765149,
+          "scanned": 340313792,
+          "sha256": "a1a589e0d21c30c87c1839fc6f54845c3ca05259a3b7429b915bb326dcbbe222",
+          "sizes": 46
+        },
+        {
+          "cutoff": 9,
+          "disjoint": 988,
+          "leaves": 1940005,
+          "nodes": 4503098,
+          "scanned": 697461376,
+          "sha256": "7070f3a76f5f443ab3aa6b8879dde09f7f251fdeecf01f95674aa46c2ab741fb",
+          "sizes": 48
+        }
+      ],
+      "key": [
+        59,
+        -1,
+        19,
+        1,
+        1
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "603805d8ed78e457a8e28f5b8843f66f3402efb3cc6dd62759a263e03dad213c"
+    },
+    {
+      "balanced": 232,
+      "cuts": [
+        {
+          "cutoff": 7,
+          "disjoint": 17226,
+          "leaves": 19787088,
+          "nodes": 42977219,
+          "scanned": 1784986944,
+          "sha256": "ce0c540516b691503e42c636d25c83e29bfd2795888c31c6faf8dde6afc13ef5",
+          "sizes": 773
+        },
+        {
+          "cutoff": 9,
+          "disjoint": 19032,
+          "leaves": 9606807,
+          "nodes": 20586421,
+          "scanned": 3442959872,
+          "sha256": "0c401ff4c285df4ee6ed0454527f22a9e067e6d03cc3e84efd9b73bed7c5166d",
+          "sizes": 811
+        }
+      ],
+      "key": [
+        59,
+        -1,
+        20,
+        0,
+        0
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "1c7c885df0f0d20378f2d2c61af7ac01d6e3884a08d7daf5a0b39c153ddbe92b"
+    },
+    {
+      "balanced": 7,
+      "cuts": [
+        {
+          "cutoff": 7,
+          "disjoint": 337,
+          "leaves": 2352212,
+          "nodes": 5537734,
+          "scanned": 213800256,
+          "sha256": "3bc9fcce5e3458ab7af3cf494e92313c3284ef2fc3fd748036d2292d29f89358",
+          "sizes": 22
+        },
+        {
+          "cutoff": 9,
+          "disjoint": 372,
+          "leaves": 1210400,
+          "nodes": 2844586,
+          "scanned": 437036800,
+          "sha256": "81131a6ca652d4f27018cfe9dc378c140881fd4bb3b7dccb6d645d325e96df60",
+          "sizes": 22
+        }
+      ],
+      "key": [
+        59,
+        -1,
+        20,
+        0,
+        1
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "e9cc5c4f21d6127ec7757417d6e3b959920a8a345284b5ccc02a035a9b214bd0"
+    },
+    {
+      "balanced": 7,
+      "cuts": [
+        {
+          "cutoff": 7,
+          "disjoint": 386,
+          "leaves": 2352264,
+          "nodes": 5537781,
+          "scanned": 213805312,
+          "sha256": "e683fe7fdbd53e9a01effd2c209f3f771050d0947ea30bb4c63af197ed674b5a",
+          "sizes": 22
+        },
+        {
+          "cutoff": 9,
+          "disjoint": 423,
+          "leaves": 1210384,
+          "nodes": 2844568,
+          "scanned": 437034496,
+          "sha256": "740734fc62c31b745e2fb9fa6e16d3eb6b0f08e6cb1382331bb012792c01699d",
+          "sizes": 24
+        }
+      ],
+      "key": [
+        59,
+        -1,
+        20,
+        1,
+        0
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "04f622392a1f92ae19c92b0759a9fc6bf19a147cd06d23812870947a98f6152c"
+    },
+    {
+      "balanced": 391,
+      "cuts": [
+        {
+          "cutoff": 7,
+          "disjoint": 17276,
+          "leaves": 19791982,
+          "nodes": 42987327,
+          "scanned": 1785423456,
+          "sha256": "e33ce19fc0cf253c32345c056d5c50fca466002e55f2dff30c7537bf48556ffd",
+          "sizes": 1263
+        },
+        {
+          "cutoff": 9,
+          "disjoint": 19021,
+          "leaves": 9606949,
+          "nodes": 20586805,
+          "scanned": 3443035136,
+          "sha256": "0425ed19fbc25e46bc402f7355ffa0c4b1ca61c30c374c1b231e6a3a9d23c18a",
+          "sizes": 1331
+        }
+      ],
+      "key": [
+        59,
+        -1,
+        20,
+        1,
+        1
+      ],
+      "pairs": 0,
+      "skew": 0,
+      "triples_sha256": "13b02e0ca308a2ffe9191d8a08f226c33d0db20c56afde2cc4aa0d023fbe5098"
+    }
+  ]
+}
