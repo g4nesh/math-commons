@@ -116,9 +116,9 @@ The 76 full audit packets gave 4,844 nonzero fillings, including 371
 balanced ones and no pair.
 
 The [physical receipt](asymmetric59-weight18-results.json) covers
-**22 of 76 shapes** and **104,519 of 467,399 tasks**. It includes
-18 of 18 shapes with distinct deficits and 4 of 58 with matching
-deficits. Only completed shapes appear here. The other 362,880 tasks
+**23 of 76 shapes** and **110,981 of 467,399 tasks**. It includes
+18 of 18 shapes with distinct deficits and 5 of 58 with matching
+deficits. Only completed shapes appear here. The other 356,418 tasks
 are outside this receipt. The weight-18 search remains open.
 
 | Shape | Tasks | Phases | Consistent | Nonzero | Balanced | Pairs |
@@ -141,11 +141,12 @@ are outside this receipt. The weight-18 search remains open.
 | 15 | 4,379 | 2,350,957,728,027 | 36,733,627,465 | 277,499 | 20,307 | 0 |
 | 16 | 4,329 | 2,324,114,182,377 | 36,314,432,651 | 274,072 | 19,546 | 0 |
 | 17 | 4,394 | 2,359,010,791,722 | 18,429,912,670 | 277,770 | 20,160 | 0 |
+| 32 | 6,462 | 3,469,259,839,806 | 54,206,976,296 | 408,586 | 31,642 | 0 |
 | 38 | 6,459 | 3,467,649,227,067 | 54,182,386,730 | 408,089 | 31,447 | 0 |
 | 56 | 6,363 | 3,416,109,619,419 | 53,376,824,159 | 401,718 | 31,113 | 0 |
 | 59 | 6,453 | 3,464,428,001,589 | 54,131,496,582 | 408,419 | 31,722 | 0 |
 | 69 | 6,372 | 3,420,941,457,636 | 53,452,334,413 | 402,169 | 31,190 | 0 |
-| Total | 104,519 | 56,113,210,955,847 | 840,240,897,377 | 6,610,785 | 486,417 | 0 |
+| Total | 110,981 | 59,582,470,795,653 | 894,447,873,673 | 7,019,371 | 518,059 | 0 |
 
 ## Reproduction
 
