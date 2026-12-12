@@ -5,7 +5,8 @@ deviations $a_j$ from the mean on the half scale are
 [unit deviations](character-double59.md). Write $Q=2h$ so that
 there are $h$ entries of each sign.
 
-**The case $Q=16$ is impossible.** Consequently $3\le h\le7$.
+**The case $Q=16$ is impossible.** This leaves $3\le h\le7$ before
+the [direct support test](character-sites59.md).
 This upper bound uses only the real spectra once the doubled
 deviations have been excluded.
 
