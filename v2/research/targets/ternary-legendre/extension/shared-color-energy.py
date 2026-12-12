@@ -58,7 +58,7 @@ def control(p,a,f,g):
 def bounds(p):
     h=(p+1)//3
     # Lower bounds on extra agreements, before using switch parity.
-    least=8 if p==53 else 6
+    least=8 if p==53 else 7
     for e in (h-1,h):
         for parity in (0,1):
             if parity and e==h-1:

@@ -10,7 +10,7 @@ six sites on either side and apply the
 agreements are even in number at 53, and the switches are even when
 the shared color is deficient.
 
-The period-59 six-site search is still open.
+At 59 **at least seven other positions agree and at least seven switch**. For a shared deficient color both numbers are even and hence at least eight.
 
 ## The two block sizes
 
@@ -56,6 +56,8 @@ of the weight and $E^*B=EB^*$.
 |---:|---:|---:|---:|---:|---:|---:|
 | [53](common-color-six-53.json.gz) | 8,380 | 100 | 8,280 | 17 | 17,364,418,560 | 676,087,998 |
 | [53](common-color-six-53.json.gz) | 8,380 | 100 | 8,280 | 18 | 17,364,418,560 | 1,128,456,422 |
+| [59](common-color-six-59.json.gz) | 13,230 | 126 | 13,104 | 19 | 219,848,638,464 | 5,809,111,152 |
+| [59](common-color-six-59.json.gz) | 13,230 | 126 | 13,104 | 20 | 219,848,638,464 | 9,889,151,462 |
 
 ## Sign tests
 
@@ -92,6 +94,10 @@ and stops the run for review.
 | 53 | 17 | $S$ | 186 | 186 | 87 | 1,600 | 440 | 0 |
 | 53 | 18 | $C$ | 14,691 | 14,160 | 11,767 | 616,448 | 155,597 | 0 |
 | 53 | 18 | $S$ | 0 | 0 | 0 | 0 | 0 | 0 |
+| 59 | 19 | $C$ | 19,199 | 18,568 | 16,091 | 1,473,888 | 341,627 | 0 |
+| 59 | 19 | $S$ | 209 | 209 | 107 | 3,616 | 975 | 0 |
+| 59 | 20 | $C$ | 29,456 | 28,490 | 24,218 | 2,270,432 | 519,620 | 0 |
+| 59 | 20 | $S$ | 359 | 359 | 171 | 5,824 | 1,611 | 0 |
 
 At $p=53,e=18$ no switch triple even passes the first sign test.
 The [congruence](shared-color-sum.md) gives a separate obstruction to
@@ -115,13 +121,13 @@ and two with $B=S$, with three and one balanced assignments respectively.
 
 ~~~sh
 set -eu
-for p in 53
+for p in 53 59
 do
     python3 -IB common-color-six.py "$p" --compare "common-color-six-$p.json.gz"
 done
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mpclmul -mpopcnt common-color-six.cpp -o "$D/six"
-for p in 53
+for p in 53 59
 do
     python3 -IB common-color-six.py "$p" --work "$D/work" --binary "$D/six" \
         --controls --compare "common-color-six-$p.json.gz"
