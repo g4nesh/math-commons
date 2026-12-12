@@ -12,8 +12,21 @@ traversal that includes the earlier short blocks.
 color in the other row when the quotient has weight 13.** The [multiplier
 exclusion](binary-unitary-affine-color53.md) leaves only a reflection, and
 the [seven full searches](#period-53) exclude it. This concerns corresponding
-labels after removing the quotient scalar. The [translation search](translate13.md) separately excludes a
-translation between differently labeled majority colors at 53.
+labels after removing the quotient scalar. The [translation search](translate13.md)
+excludes a translation between any two colors at both periods.
+
+## Different labels under a reflection
+
+At either period a reflection cannot match two differently named colors
+after the binary normalization. Indeed center the reflection at zero
+and put $L(A)=(UA)^*$. This operator is an involution since $UU^*=1$.
+If $A_i=LA_j$ for two distinct color masks in the first row, then also
+$A_j=LA_i$. The third color goes to itself since $LJ=J$. Thus the
+reflection together with a transposition of the letters matches the
+entire rows, excluded at [53](affine53-words.md) and
+[59](affine59-search.md). This argument uses only a binary unitary
+quotient. In particular, wherever the full search below excludes a
+corresponding match it excludes every reflected color match.
 
 ## Eliminating the preimage condition
 

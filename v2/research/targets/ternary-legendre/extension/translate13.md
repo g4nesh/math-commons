@@ -1,7 +1,7 @@
 # Translated majority colors at quotient weight 13
 
-**At period 53 and quotient weight 13, no color of one row is a translate
-of any color of the other row.** The statement includes translation by
+**At periods 53 and 59 with quotient weight 13, no color of one row
+is a translate of any color of the other row.** The statement includes translation by
 zero. The search below covers both differently named majority colors.
 The corresponding labels have a direct obstruction at 53 and 59.
 
@@ -95,10 +95,7 @@ first failures by moment degree.
 
 ## Period 59
 
-The first two classes are complete. The other two classes remain
-open for the different-label test.
-
-The [receipt](translate13-59.json) covers 118 shifted operators and 3,767 canonical balanced
+The [receipt](translate13-59.json) covers 236 shifted operators and 7,362 canonical balanced
 triples. The [compressed masks](translate13-59-masks.json.gz) give one $E$
 per triple. No triple passes all skew tests. The final columns count
 first failures by moment degree.
@@ -107,7 +104,9 @@ first failures by moment degree.
 |---:|---:|---:|---:|---:|
 | 42147678219 | 59 | 1,843 | 1,826 | 17 |
 | 152950555145 | 59 | 1,924 | 1,892 | 32 |
-| Total | 118 | 3,767 | 3,718 | 49 |
+| 558568772617 | 59 | 1,750 | 1,729 | 21 |
+| 562658353245 | 59 | 1,845 | 1,815 | 30 |
+| Total | 236 | 7,362 | 7,262 | 100 |
 
 ## Reproduction
 
@@ -118,19 +117,17 @@ representative and cyclic reading. The controls at 5 and 11 use direct
 subset enumeration for all 5 and 33 binary units, obtaining 4 and 60
 canonical triples respectively. The sets agree at cutoffs 2 and 7.
 
-The first command checks the archived masks. Use the remaining commands
-for a new enumeration. The solver saves one file per operator and stops
+The first two commands check the archived masks. Use the remaining
+commands for a new enumeration. The solver saves one file per operator and stops
 for a physical witness. Repeating a command reuses finished operators.
 
 ~~~sh
 python3 -IB translate13.py 53 --compare translate13-53.json --archive translate13-53-masks.json.gz
+python3 -IB translate13.py 59 --compare translate13-59.json --archive translate13-59-masks.json.gz
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mpopcnt translate13.cpp -o "$D/solve"
 python3 -IB translate13.py 53 --work "$D/work" --binary "$D/solve" --controls \
     --compare translate13-53.json --archive translate13-53-masks.json.gz
-python3 -IB translate13.py 59 --supports 42147678219 152950555145 \
-    --compare translate13-59.json --archive translate13-59-masks.json.gz
-python3 -IB translate13.py 59 --supports 42147678219 152950555145 \
-    --work "$D/work" --binary "$D/solve" \
+python3 -IB translate13.py 59 --work "$D/work" --binary "$D/solve" --controls \
     --compare translate13-59.json --archive translate13-59-masks.json.gz
 ~~~
