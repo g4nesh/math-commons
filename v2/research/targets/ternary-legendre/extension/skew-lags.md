@@ -4,9 +4,10 @@
 At length 53 a pair with just one nonreal lag up to sign is impossible. The [full census](skew-lags53-result.json) contains 60,602 distinct normalized single-lag profiles and zero matches. At length 59 the necessary absolute winding magnitudes are **2, 4, 6, 8 or 10**. Each word's three color transforms must be pairwise coprime in the cyclotomic integer ring, and each must be coprime to its own conjugate. The length-59 case remains open.
 <!-- /digest -->
 
-At length 59 an [integral polynomial argument](single-common59.md)
-excludes a shared color at magnitude ten. The [integer overlap
-test](single-common-eight59.md) excludes one at magnitude eight.
+At length 59 the [winding parity identity](common-color-parity.md)
+excludes any color match across rows by translation or reflection in
+this single-lag case. Independent arguments exclude shared colors at
+magnitudes [ten](single-common59.md) and [eight](single-common-eight59.md).
 
 ## The parity and spectral restrictions
 

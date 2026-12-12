@@ -4,7 +4,8 @@ At period 59, suppose the autocorrelation has just one nonreal lag
 up to sign and some color in one row translates to a color in the
 other row. Then **the absolute winding is 2, 4 or 6**. We exclude
 eight below. The [short integral polynomial argument](single-common59.md)
-excludes ten. This conclusion requires a shared color.
+excludes ten. The [parity argument](common-color-parity.md) independently rules out
+a shared color at every magnitude under the single-lag hypothesis.
 
 ## Enumerating the short polynomials
 
