@@ -6,7 +6,7 @@ $D_j$ be its winding. Write $p=3h-1$ and $n=(p-1)/2$. Put
 \[
  \mathcal E=\sum_{j=1}^n \big((M_j-h+1)^2+3D_j^2\big).
 \]
-Then **$\mathcal E\le584$ at 53 and $\mathcal E\le732$ at 59**.
+Then **$\mathcal E\le568$ at 53 and $\mathcal E\le732$ at 59**.
 A reflected match gives the same bounds by conjugating and reversing
 the second word. Each row gives the same sum because their centered
 agreements and windings are opposite. No quotient weight restriction
@@ -80,15 +80,16 @@ so $TV=UD$ at every primitive root and also at 1 by skewness.
 Each term in $\mathcal E$ is divisible by four since $U_j,D_j$ have
 the same parity. There are at least two odd windings up to sign and
 their number is even. Thus $\sum U_j^2\ge2$ and $\sum D_j^2$ is even.
-The [agreement bounds](common-color-six.md) give $s\le p-e-c_{\min}$
-with $c_{\min}=8$ at 53 and $c_{\min}=7$ at 59.
+The [agreement bounds at 53](common-agree-eight.md) and
+[at 59](common-color-six.md) give $s\le p-e-c_{\min}$
+with $c_{\min}=10$ at 53 and $c_{\min}=7$ at 59.
 At 53 the [agreement congruence](shared-color-sum.md) forces $c$ even.
 A deficient shared color forces both $c,s$ even at either period.
 
 | Period | $e$ | Switch parity | Largest $s$ allowed here | Upper bound on $\mathcal E$ | Upper bound on $\sum D_j^2$ |
 |---:|---:|:---|---:|---:|---:|
-| 53 | 17 | Even | 28 | 584 | 194 |
-| 53 | 18 | Odd | 27 | 572 | 190 |
+| 53 | 17 | Even | 26 | 568 | 188 |
+| 53 | 18 | Odd | 25 | 552 | 182 |
 | 59 | 19 | Even | 32 | 732 | 242 |
 | 59 | 20 | Even | 32 | 732 | 242 |
 | 59 | 20 | Odd | 31 | 720 | 238 |
