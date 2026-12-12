@@ -1,0 +1,71 @@
+# The three short supports at period 59
+
+In the [quadratic-character case](character-winding59.md), the
+number $h$ of lag pairs with 21 agreements equals the number with
+17. The other $29-2h$ pairs have 19. Only $Q=2h$ in $\{6,8,10\}$
+survives the [larger support exclusions](character-sites59.md).
+
+## Complete spectral enumeration
+
+Apply the [direct support scan](character-sites59.cpp) separately
+at $h=3,4,5$. Columns below count the ordered placements after
+dilation, those passing the 512 grid and the exact power test,
+then the orbits left after exchanging rows.
+
+| $Q$ | Ordered | Scale 512 | Exact power bound | Unordered |
+|---:|---:|---:|---:|---:|
+| 6 | 327,600 | 31,390 | 30,870 | 15,435 |
+| 8 | 10,360,350 | 29,194 | 27,948 | 13,974 |
+| 10 | 174,053,880 | 2,966 | 2,678 | 1,339 |
+
+All **30,748** surviving orbits meet a necessary spectral bound.
+No row or pair is inferred from a pass. They are distinct under
+the stated equivalences since the checker tests normalization and
+pairs off the entire list by row exchange. The finer grid certifies
+both sides of each comparison strictly.
+
+## Arithmetic coverage
+
+For each unordered orbit take the lesser of the two normalized
+ordered representatives $(P,N)$ lexicographically. As in the
+[larger support calculation](character-sites59.md#row-exchange-and-norm-obstructions),
+both signs must occur. For the recorded sign the
+[checker](character-small59.py) forms the required integer norm
+by CRT. It cross-checks one result for each sign used by the
+Newton identities. It verifies the coprime divisor or applies
+the [joint relative norm tests](character-winding59.md#keeping-the-same-prime-choices-in-two-fields)
+to the supplied split primes. If those tests leave an orientation,
+the [cyclotomic norm test](cyclotomic-norm.md) must exclude the
+entire target.
+
+Only the first arithmetic obstruction for each excluded orbit is
+counted. A row with no exclusions has had only its spectral count
+recorded here.
+
+| $Q$ | Divisor | At 59 | At 3 | Quadratic lattice | Cyclotomic | Excluded | Open |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 6 | 0 | 0 | 0 | 0 | 0 | 0 | 15,435 |
+| 8 | 0 | 0 | 0 | 0 | 0 | 0 | 13,974 |
+| [10](character-small59-10.json.gz) | 855 | 174 | 39 | 21 | 0 | 1,089 | 250 |
+
+**1,089 of the 30,748 orbits are excluded by arithmetic.**
+The remaining 29,659 are open in this calculation.
+
+## Replay
+
+Each linked file contains the five search counts including the
+number of positive masks, rows $(P,N,\epsilon,\text{proof})$,
+counts by reason and the sorted list of all remaining mask pairs.
+Bit $i$ represents $2^i$ modulo sign. The proof is an integer
+divisor or the split factors and surviving choice counts. The
+checker removes every certified row once and recomputes the
+remaining list. Run without the final argument for the spectral
+counts alone. Use AVX-512BW, POPCNT, Python 3.12 and `python-flint==0.9.0`.
+
+~~~sh
+set -eu
+D=$(mktemp -d)
+c++ -O3 -std=c++17 -mavx512bw -mpopcnt character-sites59.cpp -o "$D/scan"
+python3 -IB character-small59.py "$D/scan"
+python3 -IB character-small59.py "$D/scan" 10
+~~~

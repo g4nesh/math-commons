@@ -20,7 +20,8 @@ The tests at [two](#the-fourteen-cases-at-q2) and
 The [unit-deviation test](character-unit59.md) excludes $Q=16$,
 and [direct support enumeration](character-sites59.md) excludes
 $Q=12$ and $Q=14$.
-These conditions do not settle the rank-30 case.
+The [short support census](character-small59.md) records the
+remaining cases and arithmetic exclusions. The rank-30 case is open.
 
 ## Power and fourth moment
 
