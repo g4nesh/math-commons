@@ -89,19 +89,21 @@ $36015101/12000000>3$.
 
 ## Near translations
 
-There is also a uniform bound on the number of mismatches. For the
-two majority masks of a pair and any shift $t$ of odd order, put
+For any two **different** color masks $E,F$ of one row and any shift
+$t$ of odd order, put
 \[
  r=h-|F\cap(E+t)|.
 \]
-Then **$r>h/800$**, so the symmetric difference has more than $h/400$
-sites. At 53 and 59 integrality still only gives at least two sites.
+Then **$r>h/750$**, so two majority masks have symmetric difference
+greater than $h/375$. At 53 and 59 this inequality and integrality
+alone give at least two sites for the two majority masks.
 The quantitative improvement applies to longer words. At 53 the
 [one-replacement calculation](majority-one.md) raises the lower
 bound on the symmetric difference to four.
 
 Let $D=E-F$, $R=F-(E+t)$ in indicator notation and $c=e^{i\pi/3}$.
-Thus $\sum_j |D(j)|^2=2h$ and $\sum_j |R(j)|^2=2r$. For each
+Write $s=|F\mathbin{\triangle}(E+t)|$. Then $s\le2r$,
+$\sum_j|R(j)|^2=s$ and $\sum_j|D(j)|^2=2(h-r)+s$. For each
 frequency, choose the sign of $k$ so that $w=e^{2\pi i kt/n}$ gives
 \[
  |1+cw|^2=A(\theta_k),\qquad
@@ -114,19 +116,26 @@ are real. Suppressing hats at the selected frequency,
 \]
 For $k\ne0$ the pair ceiling gives $|E+cF|\le\sqrt{2h}$.
 Using $|1+c|=\sqrt3$ gives the following inequality, which also
-holds at zero since both differences vanish there.
+holds at zero since $A(0)=3$ and $|\widehat D(0)|=|\widehat R(0)|$.
 \[
  |\widehat D(k)|\le
  2\sqrt{h f(\theta_k)}+\sqrt{3/A(\theta_k)}\,|\widehat R(k)|.
 \]
 
 Let bars denote averages over all $n$ frequencies and put $g=f/A$.
-The same midpoint argument as above gives
+The same midpoint argument as above gives the following estimates.
+For $t=0$ both averages vanish.
 \[
- \overline f<5/11,\qquad
+ \overline f<0.4529,\qquad
  \overline g<\frac1\pi\int_0^\pi g(\theta)\,d\theta
  =\frac{4\sqrt3}{9\pi}<\frac14 .
 \]
+For the first estimate in this display use the integral for $f$ above
+with $\sqrt3<1.7321$, $\log3<1.0987$ and $\pi>3.1415$. The degree-seven
+exponential sum at $1.0987$ exceeds 3. The bound on $\pi$ follows
+from $\pi=16\arctan(1/5)-4\arctan(1/239)$ using six and five terms
+of the alternating series, respectively.
+
 To see the second estimate, write $y=1+\sqrt3 z$ using the previous
 substitution. Then $y$ increases from 0 to 4,
 $y'=(y^2-2y+4)/(2\sqrt3)$ and $g=y^2(y^2-2y+4)/96$.
@@ -139,14 +148,15 @@ Both quadratics have negative discriminant.
 
 Square the Fourier inequality and average, using Cauchy–Schwarz
 on the cross term and $A\ge1$ on the last term. Parseval gives
-$\overline{|\widehat D|^2}=2h$ and
-$\overline{|\widehat R|^2}=2r$. Thus with $x=r/h$,
+$\overline{|\widehat D|^2}=2(h-r)+s$ and
+$\overline{|\widehat R|^2}=s$. With $x=r/h$ and $b=s/(2h)\le x$,
 \[
- 1\le 2\overline f+2\sqrt{6x\,\overline g}+3x
-   <10/11+\sqrt{6x}+3x .
+ 1-x+b\le 2\overline f+2\sqrt{6b\,\overline g}+3b,
+ \qquad
+ 1<0.9058+\sqrt{6x}+3x .
 \]
-For $x\le1/800$ the right side is below one, since
-$6/800<(1/11-3/800)^2$. This proves the bound.
+For $x\le1/750$ the last right side is below one, since
+$6/750<0.09^2$. This proves the bound.
 
 ## Containment of the deficient color
 
@@ -186,11 +196,7 @@ Indeed $|c-\bar w|^2=4-A$ and the average of $\cos\theta_k$ is zero.
 The zero frequency has $f=0$, and the choice of sign preserves the
 magnitude of the transform of $M$.
 
-The integral above gives $\mu<q=4529/10000$. For example use
-$\sqrt3<1.7321$, $\log3<1.0987$ and $\pi>3.1415$. The degree-seven
-exponential sum at $1.0987$ exceeds 3. The bound on $\pi$ follows
-from $\pi=16\arctan(1/5)-4\arctan(1/239)$ using six and five terms
-of the alternating series, respectively.
+As above $\mu<q=4529/10000$.
 
 Squaring and dividing by $\sqrt h$ now gives
 \[
@@ -200,6 +206,61 @@ Squaring and dividing by $\sqrt h$ now gives
 The left side is increasing. At $h=112$, the quantity
 $112(1-2q)-1-q$ is positive and its square exceeds
 $8\cdot112q(q-1/4)$ by $0.42801089$. This proves the contradiction.
+
+## All transitions in one row
+
+Fix a nonzero shift $t$ at an odd period $n=3h-1$. For any ordered
+pair of letters, **fewer than $749h/750$** sites carry the first
+letter and have the second letter at distance $t$ ahead. In addition
+the count is **at most $h-2$ for $h\ge380$**.
+
+For different letters the first assertion is the near-translation
+bound. For the second, containment for a deficient mask has already
+been excluded in either direction, using $-t$ for the reverse case.
+It remains to exclude a single replacement between majority masks.
+
+Suppose that $E$ and $G=Z^{-t}F$ are each of size $h$ and differ by
+one deletion and one addition. Put $M=(E+G)/2$. Then
+$\|M\|_2^2=h-1/2$ and $\langle M,Z^tM\rangle\le1$. Indeed for any
+edge $j\to j+t$ in the support of $M$, either $j\in E\setminus G$
+or $j+t\in G\setminus E$, since $Z^tG$ and $E$ are disjoint.
+Each exception accounts for at most one edge of weight at most $1/2$.
+At the selected frequency
+\[
+ E+cF=(1+cw)M+(1-cw)(E-G)/2 .
+\]
+The transform of $E-G$ has magnitude at most two. Applying the same
+root mean square estimate as for containment yields
+\[
+ \sqrt{h-3/2}\le\sqrt{2h\mu}+2\sqrt{\mu-1/4}.
+\]
+In particular
+\[
+ (1-2q)\sqrt h-(1/2+4q)/\sqrt h < \sqrt{8q(4q-1)} .
+\]
+At $h=380$ the left side is positive and already exceeds the right
+side, since $[380(1-2q)-1/2-4q]^2-380\cdot8q(4q-1)=3.78117776$.
+It increases thereafter.
+
+For two equal letters let $H$ be the mask, $m$ its size and $r$ its
+number of exits along $t$. Then $|H\cap(H+jt)|\ge m-jr$ for $j\ge1$,
+by the union bound on exits. The order of $t$ is at least five since
+$n$ is odd and prime to three. Thus for $V=\sum_{i=0}^4 Z^{it}H$,
+\[
+ 25m-40r\le\|V\|_2^2\le\frac{25m^2}{n}
+              +\frac{8h}{3}\left(5-\frac{25}n\right).
+\]
+The lower bound adds all pairwise overlaps. For the upper bound,
+rotate the chosen letter to 1. Writing $J$ for the all-ones vector
+gives $3H=J+X+\overline X$ with termwise conjugation. The power
+ceiling at opposite frequencies bounds the nonprincipal power of
+$H$ by $8h/3$. Now apply Parseval to $V$, separating frequency zero
+and using the fact that the five shifts are distinct.
+
+Since $m(n-m)\ge2h(h-1)$, this gives
+$r\ge h(h+3)/(4n)>h/12$. The count for the chosen letter is $m-r$,
+proving both claims. For [53 and 59](winding-construction.md) a
+separate enumeration gives the stronger individual bound $r\ge4$.
 
 This leaves [affine maps with other multipliers](inside13.md)
 and [translations between rows](translate13.md) as separate questions.
