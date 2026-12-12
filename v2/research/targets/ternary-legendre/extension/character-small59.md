@@ -50,11 +50,11 @@ a construction.
 | $Q$ | Divisor | At 59 | At 3 | Quadratic lattice | Cyclotomic | Excluded | Open |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | [6](character-small59-6.json.gz) | 11,437 | 2,110 | 519 | 378 | 2 | 14,446 | 989 |
-| [8](character-small59-8.json.gz) | 10,406 | 1,901 | 465 | 395 | 3 | 13,170 | 804 |
+| [8](character-small59-8.json.gz) | 10,560 | 1,942 | 482 | 424 | 3 | 13,411 | 563 |
 | [10](character-small59-10.json.gz) | 1,027 | 211 | 54 | 45 | 2 | 1,339 | 0 |
 
-**28,955 of the 30,748 orbits are excluded by arithmetic.**
-The remaining 1,793 are open in this calculation.
+**29,196 of the 30,748 orbits are excluded by arithmetic.**
+The remaining 1,552 are open in this calculation.
 
 ## Reusing the prime choices
 
