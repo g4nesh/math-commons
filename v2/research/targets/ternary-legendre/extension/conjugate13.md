@@ -2,9 +2,7 @@
 
 Let $X,Y$ be a pair with quotient of weight 13 at period 53 or 59.
 Compare $X$ with any translate and phase rotation of the conjugate
-reversal $Y^\dagger$. **The distance is at least 14 at 53 and at least
-13 at 59.** Equality at 13 requires the fixed letter of the comparison
-to be a matched majority color at 59.
+reversal $Y^\dagger$. **The distance is at least 14 at both periods.**
 Conjugate reversal preserves the autocorrelation of a row. The
 [plain reversal comparison](mirror-distance.md) has a separate bound.
 
@@ -28,8 +26,7 @@ They sum to zero, so $KT=H$ and $KH=0$. The distance is
 $d=|H\cup T|$. If $H=0$, a reflection matches corresponding colors
 and the [short-block bound](mirror-blocks.md) gives $d\ge13$,
 increasing to 14 for a deficient letter. The [full matched-color
-search](mirror-colors.md) excludes this case at 53 and for each of the
-completed classes at 59. Assume henceforth $H\ne0$.
+search](mirror-colors.md) excludes this case for all classes at both periods. Assume henceforth $H\ne0$.
 
 ## Sparse preimages
 

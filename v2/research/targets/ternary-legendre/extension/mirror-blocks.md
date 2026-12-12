@@ -10,7 +10,7 @@ reversal $Y^\dagger$. Outside the matched color $E$,
 
 These are restrictions on reflections **between** rows. A reflection
 stabilizing one mask **within** a row is a [different test](reflected59.md).
-A [separate traversal](mirror-colors.md) now excludes all block sizes at 53.
+A [separate traversal](mirror-colors.md) now excludes all block sizes at both periods.
 The [distance bound](mirror-distance.md) also treats reflections for
 which no color matches.
 

@@ -5,11 +5,10 @@ colors have the same names. Compare the first row $X$ with the second
 row read backwards, starting at any site. There is **no conjugation** in
 this comparison. The distance $d$ counts unequal letters.
 
-**At period 53, $d$ is even and at least 16. At period 59, $d$ is even
-and at least 14.** Equality at 14 requires a corresponding color match
-under this reflection. At 53 the [full search for a matched color](mirror-colors.md#period-53)
-excludes that kind of match entirely. At 59 it is also excluded for
-[the first three representatives](mirror-colors.md#period-59), where $d\ge16$.
+**At both periods, $d$ is even and at least 16.** A smaller distance
+would require a corresponding color match under this reflection.
+The full searches at [53](mirror-colors.md#period-53) and
+[59](mirror-colors.md#period-59) exclude every such match.
 
 ## Differences of the color masks
 
@@ -37,7 +36,7 @@ If all differences vanish, the rows are affine copies, excluded at
 [53](affine53-words.md) and [59](affine59-search.md). If just one
 vanishes, the two nonzero differences coincide. Their support is the
 block called $C$ in the [short-block search](mirror-blocks.md), so
-$d\ge14$. This use of the earlier result concerns a matched color only.
+$d\ge14$. The [full matched-color search](mirror-colors.md) excludes this case entirely.
 
 Otherwise the three differences are the nonzero words of a plane
 (two-dimensional subspace) in $C$. We can order them by weight and

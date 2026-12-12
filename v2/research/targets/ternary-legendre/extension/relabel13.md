@@ -23,9 +23,9 @@ unless restricted.
 | $Y$ | 12 | 12 | [Corresponding translations](translated-distance.md) |
 | $\alpha Y$, $\alpha\ne1$ | 8 | 8 | [Rotations](rotate13.md) |
 | $\alpha\overline Y$ | 8 | 8 | [Transposition](#transposition-without-reversing-positions) |
-| $Y^*$ | 16 | 14 | [Plain reversal](mirror-distance.md) |
+| $Y^*$ | 16 | 16 | [Plain reversal](mirror-distance.md) |
 | $\alpha Y^*$, $\alpha\ne1$ | 8 | 8 | [Rotated reversal](#rotated-reversal) |
-| $\alpha Y^\dagger$ | 14 | 13 | [Conjugate reversal](conjugate13.md) |
+| $\alpha Y^\dagger$ | 14 | 14 | [Conjugate reversal](conjugate13.md) |
 
 The two comparisons treated below change the sign of the second row's
 lag skew. They preserve its agreement counts. The [driver](relabel13.py)

@@ -8,12 +8,15 @@ deficient letters already correspond after the scalar normalization.
 We use the matched color as the first variable. This gives a separate
 traversal that includes the earlier short blocks.
 
-**At 53 no affine map carries any color of one row to the corresponding
-color in the other row when the quotient has weight 13.** The [multiplier
-exclusion](binary-unitary-affine-color53.md) leaves only a reflection, and
-the [seven full searches](#period-53) exclude it. This concerns corresponding
-labels after removing the quotient scalar. The [translation search](translate13.md)
-excludes a translation between any two colors at both periods.
+**At both periods no affine map carries any color of one row to the
+corresponding color in the other row when the quotient has weight 13.**
+For these labels, the multiplier arguments at [53](binary-unitary-affine-color53.md)
+and [59](color-norms59.md#other-affine-multipliers) leave only a
+reflection. The full searches below exclude it in all [seven classes
+at 53](#period-53) and all [four at 59](#period-59). Correspondence is
+taken after removing the quotient scalar. For different labels the
+[translation](translate13.md) and [other multiplier](off13.md) searches
+are separate.
 
 ## Different labels under a reflection
 
@@ -131,14 +134,15 @@ The dimension records list $e,a,b,d$ followed by the number of masks.
 
 ### Period 59
 
-The [verified groups](mirror-colors-59.json) cover 23,422,255 matched color masks in the first three of the four support classes. The last class remains open. The [direct controls](mirror-colors-59-audit.json) cover both sizes for each listed support.
+The [verified groups](mirror-colors-59.json) cover 31,227,195 matched color masks in all four support classes. This excludes every corresponding color match under reflection at period 59 and quotient weight 13. The [direct controls](mirror-colors-59-audit.json) cover both sizes for each listed support.
 
 | Support | Triples | With preimage | Soluble | Lifts | Balanced | Exact skew | Pairs |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 42147678219 | 10,661,465,897 | 7,989,676,056 | 10,021 | 40,928 | 3,980 | 24 | 0 |
 | 152950555145 | 10,655,364,225 | 7,988,315,030 | 10,036 | 40,664 | 3,928 | 18 | 0 |
 | 558568772617 | 10,651,051,826 | 7,984,535,980 | 9,757 | 39,652 | 3,598 | 8 | 0 |
-| Total | 31,967,881,948 | 23,962,527,066 | 29,814 | 121,244 | 11,506 | 50 | 0 |
+| 562658353245 | 10,653,144,405 | 7,983,474,112 | 10,172 | 41,496 | 3,884 | 4 | 0 |
+| Total | 42,621,026,353 | 31,946,001,178 | 39,986 | 162,740 | 15,390 | 54 | 0 |
 
 ## Independent checks
 
@@ -179,8 +183,8 @@ python3 -IB mirror-colors.py "$D/work" 53 \
 python3 -IB mirror-colors-audit.py "$D/work" 53 \
     --compare mirror-colors-53-audit.json
 python3 -IB mirror-colors-summary.py mirror-colors-59.json --audit mirror-colors-59-audit.json --replay
-python3 -IB mirror-colors.py "$D/work" 59 --supports 42147678219 152950555145 558568772617 \
+python3 -IB mirror-colors.py "$D/work" 59 \
     --binary "$D/solve" --compare mirror-colors-59.json
-python3 -IB mirror-colors-audit.py "$D/work" 59 --supports 42147678219 152950555145 558568772617 \
+python3 -IB mirror-colors-audit.py "$D/work" 59 \
     --compare mirror-colors-59-audit.json
 ~~~
