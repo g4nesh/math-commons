@@ -1,6 +1,6 @@
 # Identity autocorrelation modulo two at 59
 
-**Partial search.** The first 131,072 of 771,540 eligible indices have been checked, with no row meeting the power bound. The other 640,468 indices remain open.
+**Partial search.** The first 262,144 of 771,540 eligible indices have been checked, with no row meeting the power bound. The other 509,396 indices remain open.
 
 The test is on individual ternary words with multiplicities $19,20,20$
 and autocorrelation $H=1$ in the cyclic ring over $\mathbb F_4$.
@@ -92,7 +92,7 @@ We scan $0\le j\le (Q-1)/2$, including the fixed index, a total of
 
 | Eligible indices in order | Last $i$ | Trials | First even weight 20 or 40 | Balanced | Fixed by reversal up to shift | Peak at most 120 |
 |---:|---:|---:|---:|---:|---:|---:|
-| 131,072 | 1,099,341 | 596,345,356,288 | 17,345,740,046 | 32,888 | 0 | 0 |
+| 262,144 | 2,348,037 | 1,192,690,712,576 | 34,691,372,969 | 65,940 | 0 | 0 |
 
 The [receipt](unit-spectrum59.json.gz) records each balanced
 $(i,j)$, block counts and SHA-256 digests, both for the raw stream
@@ -122,10 +122,10 @@ execution add `-mavx512f -mavx512vpopcntdq -mvpclmulqdq -mavx512vbmi2` on a supp
 
 ~~~sh
 set -eu
-python3 -IB unit-spectrum59.py --end 131072 --compare unit-spectrum59.json.gz
+python3 -IB unit-spectrum59.py --end 262144 --compare unit-spectrum59.json.gz
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mpclmul -mpopcnt unit-spectrum59.cpp -o "$D/scan"
 python3 -IB unit-spectrum59.py --binary "$D/scan" --controls
-python3 -IB unit-spectrum59.py --binary "$D/scan" --end 131072 \
+python3 -IB unit-spectrum59.py --binary "$D/scan" --end 262144 \
     --work "$D/work" --compare unit-spectrum59.json.gz
 ~~~
