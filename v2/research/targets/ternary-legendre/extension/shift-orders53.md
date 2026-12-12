@@ -80,10 +80,18 @@ rows meeting the necessary power ceiling of 108.
 | $d$ | $s$ | Cases | Disjoint | Balanced | At most 120 | At most 108 |
 |---:|---:|---:|---:|---:|---:|---:|
 | 157 | 0 | 3 of 3 | 27,930,313 | 7,389,643 | 104 | 0 |
-| 785 | 0 | 1 of 12 | 9,306,237 | 2,458,697 | 56 | 0 |
+| 785 | 0 | 5 of 12 | 46,523,407 | 12,309,089 | 214 | 6 |
 | 157 | 1 | 0 of 156 | — | — | — | — |
 
-No row in the checked cases meets the power ceiling.
+For every row at or below 108 the checker computes the required norm of a mate. The [norm certificates](shift-ratio.md#excluding-the-rows-below-the-ceiling) exclude all of these rows. Counting distinct norms gives 3 by the coprime divisor test.
+
+For example $d=785,s=0,j=3$ gives the balanced masks
+$637785749784243$ and $5639572514965580$ with peak between
+$106.5573974$ and $106.5573976$. The complementary norm is
+divisible by $14297998679$ exactly once. This prime is $-1$
+modulo 159. Its coprimality to the complementary factor and its
+residue suffice for exclusion, so the checker needs no primality
+assumption.
 
 ## Replay
 
@@ -93,9 +101,9 @@ records. Add `-mbmi2 -mpopcnt -mavx512f` to compile the vector path on a support
 
 ~~~sh
 set -eu
-python3 -IB shift-orders53.py --end 4 --compare shift-orders53.json.gz
+python3 -IB shift-orders53.py --end 8 --compare shift-orders53.json.gz
 D=$(mktemp -d)
 c++ -std=c++17 -O3 -DPERIOD53 -DORDER_LIST shift-ratio.cpp -o "$D/scan"
-python3 -IB shift-orders53.py --binary "$D/scan" --controls --end 4 \
+python3 -IB shift-orders53.py --binary "$D/scan" --controls --end 8 \
     --work "$D/records" --compare shift-orders53.json.gz
 ~~~
