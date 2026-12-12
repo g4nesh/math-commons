@@ -4,7 +4,7 @@
 shifts, no whole color class in one row is a translate of any color
 class in the other.** Together with the [reflection exclusion](aligned59.md),
 this gives the same conclusion for every translation or reflection of the
-sites in this branch. It leaves other multipliers to check.
+sites in this branch. The [multiplicative search](multiplier59.md) also excludes the nonidentity square multipliers.
 
 ## Determining two masks from one
 
