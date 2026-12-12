@@ -91,14 +91,15 @@ All skew survivors fail the agreement test by lag 5.
 ## Period 59
 
 The [receipt](off13-59.json) and [archived masks](off13-59-masks.json.gz)
-cover 2 of 4 support classes. The remaining 2 classes are open.
-All 71,107 balanced triples fail skew by lag 10.
+cover 3 of 4 support classes. The last class remains open.
+All 107,043 balanced triples fail skew by lag 10.
 
 | Support | Multipliers | Assignments | Disjoint | Sized | Balanced | Exact skew | Pairs |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 42147678219 | 28 | 1,513,061,401,600 | 1,438,636 | 40,507 | 35,354 | 0 | 0 |
 | 152950555145 | 28 | 1,513,016,468,992 | 1,438,974 | 40,876 | 35,753 | 0 | 0 |
-| Total | 56 | 3,026,077,870,592 | 2,877,610 | 81,383 | 71,107 | 0 | 0 |
+| 558568772617 | 28 | 1,513,067,733,376 | 1,440,382 | 41,137 | 35,936 | 0 | 0 |
+| Total | 84 | 4,539,145,603,968 | 4,317,992 | 122,520 | 107,043 | 0 | 0 |
 
 ## Checks and reproduction
 
@@ -144,10 +145,10 @@ python3 -IB off13-control.py "$D/solve" 53
 python3 -IB off13.py 53 \
     --work "$D/work" --binary "$D/solve" --controls \
     --compare off13-53.json --archive off13-53-masks.json.gz
-python3 -IB off13.py 59 --supports 42147678219 152950555145 \
+python3 -IB off13.py 59 --supports 42147678219 152950555145 558568772617 \
     --compare off13-59.json --archive off13-59-masks.json.gz
 python3 -IB off13-control.py "$D/solve" 59
-python3 -IB off13.py 59 --supports 42147678219 152950555145 \
+python3 -IB off13.py 59 --supports 42147678219 152950555145 558568772617 \
     --work "$D/work" --binary "$D/solve" --controls \
     --compare off13-59.json --archive off13-59-masks.json.gz
 ~~~
