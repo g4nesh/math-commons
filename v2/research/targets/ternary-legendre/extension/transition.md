@@ -6,7 +6,7 @@ The number of sites $i$ with $x_i=a$ and $x_{i+t}=b$ is **at most
 16 at 53 and 18 at 59**. These are upper bounds, with no assertion of
 attainment. No quotient assumption or restriction on the other row is
 needed. There is also a [general bound for odd
-periods](majority-translation.md#all-transitions-in-one-row).
+periods](transition-kernel.md) of strictly fewer than $61h/62$ transitions.
 
 For different letters the proof uses only the composition and the
 individual Fourier power ceiling. In particular the deficient color

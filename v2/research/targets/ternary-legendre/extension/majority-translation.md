@@ -89,6 +89,11 @@ $36015101/12000000>3$.
 
 ## Near translations
 
+The [polynomial estimate](transition-kernel.md) strengthens the next three
+sections for odd periods. It gives $r>h/62$, excludes containment for
+$h\ge38$, and bounds every directed transition at a nonzero shift by
+$h-2$ for $h\ge62$. The arguments here give independent elementary bounds.
+
 For any two **different** color masks $E,F$ of one row and any shift
 $t$ of odd order, put
 \[
