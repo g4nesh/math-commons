@@ -111,6 +111,10 @@ size containing $p-1$, tries every nonzero $v$ and checks disjointness,
 sizes and all powers directly. It requires equality of the full lists
 of survivors. A passing word need not have a mate.
 
+An [independent enumeration](transition.md) splits the compressed
+positions, uses rational trigonometric bounds and checks containment
+of the deficient color at the same time. It reproduces both exclusions.
+
 ## Reproduction
 
 The receipt records the two list lengths, block boundaries, counts,

@@ -4,6 +4,10 @@ In any generating step, each individual color of a ternary Legendre pair at peri
 
 These restrictions apply to asymmetric words and arbitrary mates. A further class at 53 can be excluded by solving the winding equations in both rows before filling the words. [Two-anchor winding search](winding-construction-quarter.md)
 
+For unequal letters the [directed transition calculation](transition.md)
+limits the number of occurrences of any specified ordered pair to 16 at
+53 and 18 at 59 for every nonzero shift.
+
 ## A four-term convolution bound for arbitrary length
 
 Let $n=3h-1\ge5$, $X,Y$ a ternary Legendre pair, and $A,C$ indicators of one chosen color in $X,Y$ respectively. Each row has counts $(h-1,h,h)$ in some order. Indeed the principal-frequency equation is $|\sum X|^2+|\sum Y|^2=2$. Each squared Eisenstein norm is positive since $3\nmid n$, so each equals one. Writing the row sum in the basis $1,\omega$ gives the stated counts.
