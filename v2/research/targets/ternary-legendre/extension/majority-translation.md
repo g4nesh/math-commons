@@ -96,7 +96,9 @@ two majority masks of a pair and any shift $t$ of odd order, put
 \]
 Then **$r>h/800$**, so the symmetric difference has more than $h/400$
 sites. At 53 and 59 integrality still only gives at least two sites.
-The quantitative improvement applies to longer words.
+The quantitative improvement applies to longer words. At 53 the
+[one-replacement calculation](majority-one.md) raises the lower
+bound on the symmetric difference to four.
 
 Let $D=E-F$, $R=F-(E+t)$ in indicator notation and $c=e^{i\pi/3}$.
 Thus $\sum_j |D(j)|^2=2h$ and $\sum_j |R(j)|^2=2r$. For each
