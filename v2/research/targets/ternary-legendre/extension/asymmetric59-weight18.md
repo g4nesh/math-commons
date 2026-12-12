@@ -1,0 +1,155 @@
+# Testing primitive-zero differences of weight 18 at period 59
+
+Consider an alignment whose difference vanishes at one primitive
+factor over the four-element field. The [code catalog](primitive-distance-audit.md)
+gives 88 classes at weight 18 for one such factor, up to affine
+equivalence and alphabet symmetries. The [reciprocal calculation](reciprocal59-code.md#exact-completion-results)
+already excludes the twelve reciprocal classes. Here we work on
+the 76 asymmetric classes. Conjugation handles the other factor.
+
+## Two types of input
+
+The [principal value](primitive-zero-alignments59.md#ranks-and-agreements)
+distinguishes two cases. In both cases append the deficient symbols at
+infinity, and mark the missing letter at each changed site.
+
+* **Distinct deficits, rank 30.** The [extended weight-19
+  calculation](primitive-zero-extended19.md) gives counts 5, 5 and 9.
+  The rows agree on 13, 13 and 15 copies of the respective letters.
+  Each shape has 14,736 orientations up to exchange. The change at
+  infinity fixes both deficits. There are 18 asymmetric shapes.
+* **Matching deficits, rank 29.** At [extended weight 18](primitive-zero-extended18.md)
+  each missing count is six. There are 7,592 orientations up to
+  exchange. Any of the three letters may be deficient, with 13 common
+  sites for that letter and 14 for each other letter. There are
+  58 asymmetric shapes.
+
+The [screen](asymmetric59-weight18.py) orders the distinct-deficit
+shapes first. Within each group it sorts the pairs of binary masks.
+Indices start at zero. For each shape the first finite change is
+positive. The program generates the sign lists twice. It takes all
+choices of negative sites by missing symbol with $2k_i-n_i$ independent
+of $i$, where $k_i$ counts negative changes among the $n_i$ changes
+missing $i$. It independently tests all $2^{17}$ finite sign patterns
+with the fixed first sign against both physical compositions. The lists
+and the possible first deficits must agree.
+
+## Arithmetic screen
+
+Apply the [power and norm tests](asymmetric59-lift.md#arithmetic-screen-for-every-sign)
+to each orientation before selecting a common deficit. The corresponding
+[receipt](asymmetric59-weight18-screen.json) records a digest per shape
+over all orientations. The ordered fields are the negative-site bitmap,
+the first excessive frequency or zero, the signed norm and an obstructing
+divisor when found. The last column counts tasks after expanding the
+allowed deficits. A surviving norm is a necessary condition only.
+
+| Circulant rank | Binary rank | Shapes | Orientations | Power exclusions | Further divisor exclusions | Retained signs | Tasks |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 30 | 81 | 2 | 29,472 | 14,680 | 6,083 | 8,709 | 8,709 |
+| 30 | 82 | 16 | 235,776 | 117,204 | 48,409 | 70,163 | 70,163 |
+| 29 | 80 | 4 | 30,368 | 15,196 | 6,275 | 8,897 | 26,691 |
+| 29 | 81 | 2 | 15,184 | 7,708 | 3,022 | 4,454 | 13,362 |
+| 29 | 82 | 52 | 394,784 | 199,241 | 79,385 | 116,158 | 348,474 |
+| Total |  | 76 | 705,584 | 354,029 | 143,174 | 208,381 | 467,399 |
+
+The [determinant check](asymmetric59-determinant18.py) recomputes three
+signed norms per shape without modular reconstruction. Write
+$y=\zeta_{177}+\zeta_{177}^{-1}$ and use the recurrence
+$P_0=2$, $P_1=y$, $P_{j+1}=yP_j-P_{j-1}$. Then
+$P_{59}(y)+1=0$, and the other root coming from order three is $-1$.
+Dividing the monic polynomial by $y+1$ gives the minimal polynomial,
+since the real field has degree 58. For the signed mask $\delta$ form
+$80-\delta\bar\delta$ by pairing opposite exponents. Multiply each
+power basis element by this polynomial and reduce. The determinant
+of this multiplication map is the desired norm. Fraction-free
+elimination checks every division. The samples use all signs positive
+and the first and last surviving signs. The all-positive test is
+arithmetic only, regardless of whether the signs admit the required
+compositions. The 228 tests agree, with 33 negative and 195 positive
+norms.
+
+## Binary lifts
+
+Use the [two primitive evaluations](asymmetric59-lift.md#from-the-actual-roots-to-two-finite-fields).
+The half-mask lies outside the binary span of all 18 supported terms
+on every shape. Thus no orientation gives a zero norm source. The 41
+unmarked sites supply 82 binary coordinates. The matrix ranks in the
+table allow at most four fillings per consistent phase. Each remaining
+task requires a sweep of $2^{29}+1$ phases.
+
+The [worker](asymmetric59-run18.py) generates a packet for each task,
+checks its expected common counts and verifies any reported pair on
+all original directed lags. The first task of each shape has an
+additional scalar control. A positive pair stops the run for review.
+
+The [vector implementation](asymmetric59-vector18.cpp) extends the
+[four-coset traversal](asymmetric59-vector17.md) to 41 common sites and
+one, two or four kernel choices. It tracks one bit set per choice,
+applies the syndrome conditions once and requires each free digit to
+be nonzero for that same choice. The [audit](asymmetric59-vector18.py)
+compares a full first packet and 14 prefixes of a last packet with the
+reference executable on each of the 76 shapes. The [audit receipt](asymmetric59-vector18-audit.json)
+records the packet digests, full counters and prefix digest. These tests
+check the worker. They do not exhaust any shape.
+
+## Physical results
+
+The [frontier](asymmetric59-checkpoint18/frontier.json.gz) contains
+78,872 tasks with different deficits and 388,527 with matching deficits.
+The 76 full audit packets gave 4,844 nonzero fillings, including 371
+balanced ones and no pair. No asymmetric shape is claimed complete
+in this receipt.
+
+## Reproduction
+
+Use Python with NumPy and a C++17 compiler. Start in a fresh directory
+for a new arithmetic replay. The screen command can resume a partially
+written work tree by loading its completed per-shape files.
+
+~~~sh
+set -eu
+D=$(mktemp -d)
+c++ -O3 -std=c++17 -mpopcnt primitive-distance-audit.cpp -o "$D/catalog"
+"$D/catalog" --orbit59 > "$D/c59"
+python3 -IB asymmetric59-weight18.py "$D/c59" "$D/work" \
+    --compare asymmetric59-weight18-screen.json
+python3 -IB asymmetric59-determinant18.py "$D/work"
+c++ -O3 -std=c++17 -mpopcnt -mpclmul asymmetric59-lift.cpp -o "$D/reference"
+python3 -IB asymmetric59-controls.py "$D/reference"
+~~~
+
+The reference build may omit the hardware flags. To repeat the vector
+audit on a machine supporting AVX-512 with vector carryless multiply
+and population count, use the following.
+
+~~~sh
+python3 -IB asymmetric59-vector18.py "$D/work" "$D/reference" "$D/vector" \
+    --build --compare asymmetric59-vector18-audit.json
+python3 -IB asymmetric59-controls.py "$D/vector"
+~~~
+
+For a fresh physical replay of orbit 0, continue with the work tree
+from the arithmetic replay. The vector executable can replace the
+reference executable on a supported machine.
+
+~~~sh
+python3 -IB asymmetric59-run18.py "$D/work" --orbits 0 --run "$D/reference"
+python3 -IB asymmetric59-run18.py "$D/work" --orbits 0 --verify "$D/v0"
+~~~
+
+The run command resumes from checked task records. For independent
+workers add `--shard j/n` with each $0\le j<n$ on the same tree. Keep
+the executable and shard count fixed. Run verification once after all
+shards finish. It regenerates every packet and checks its digest, task
+order and saved output. Only the run on fresh inputs repeats the phase
+traversal.
+
+The [checkpoint tool](asymmetric59-checkpoint18.py) checks the signed
+frontier against the arithmetic receipt and restores it without an
+executable or a machine-specific plan.
+
+~~~sh
+python3 -IB asymmetric59-checkpoint18.py check
+python3 -IB asymmetric59-checkpoint18.py restore --work "$D/restored"
+~~~
