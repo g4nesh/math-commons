@@ -110,6 +110,8 @@ reduce to the square of one irreducible polynomial of degree 29. Two
 lag minima determine the powers of two in their discriminants and
 resultant.
 
+At 59 the [rational rank calculation](power-relations59.md) also classifies all linear relations among the powers. With any odd winding, any 57 of the 58 powers of one word are independent.
+
 ## Rational affine relations
 
 Every power in either row has mean over its conjugates equal to
