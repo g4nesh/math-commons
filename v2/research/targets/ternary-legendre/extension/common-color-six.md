@@ -12,6 +12,8 @@ the shared color is deficient.
 
 At 59 **at least seven other positions agree and at least seven switch**. For a shared deficient color both numbers are even and hence at least eight.
 
+The [seven-site calculation](common-color-seven.md) raises the switch bound at 53.
+
 ## The two block sizes
 
 Put $p=3h-1$ and denote the common color by $E$, of size

@@ -2,7 +2,7 @@
 
 At length 53 or 59, suppose a color in each word occupies exactly the same sites \(E\). After separate phase rotations name this color 1 in both words. On the other sites the remaining two letters either agree (set \(C\)) or are interchanged (set \(S\)). Then:
 
-* Both \(C\) and \(S\) contain **at least seven positions** by the [five-site](common-color-five.md) and [six-site](common-color-six.md) exclusions. A shared deficient color forces both sizes to be even, hence at least eight. At 53 there are always at least eight additional agreements.
+* At 53 [both \(C\) and \(S\) contain at least eight sites](common-color-seven.md). A shared majority at 53 requires at least nine switches. At 59 [both have at least seven sites](common-color-six.md), or eight when the shared color is deficient.
 * None of \(E,S,C\) admits an ordinary reflection about any center. These three sets and their complements have [six distinct affine orbits of full size](shared-phase-orbits.md).
 * After fixing \(E\), the Hamming distances from the first row to the second row and to its entrywise conjugate are \(|S|\) and \(|C|\). The bounds hold simultaneously at any alignment preserving the original pair equations.
 

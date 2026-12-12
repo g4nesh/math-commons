@@ -52,7 +52,7 @@ product gives $e\sum_i i W_i-W(1)\sum_{i\in E}i$. Here $e$ is
 invertible modulo $p$.
 
 A shared majority at 53 leaves 35 other sites, so the number of
-switches is odd and [at least seven](common-color-five.md). To
+switches is odd and [at least nine](common-color-seven.md). To
 recover the opening claim, a translation matching like majority
 labels when both deficient letters are 1 would require the *same*
 rotation for the two rows to name their common majority 1. Their
