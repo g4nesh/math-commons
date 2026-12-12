@@ -36,7 +36,7 @@ The circulant rank over $\mathbb F_4$ is the rank of multiplication by $D_{\lamb
 | One | 29 | 30 |
 | Zero | 58 | 59 |
 
-In the 177-alignment case, exactly 59 differences have rank 29 and 118 have rank 30. The weight of each difference counts the disagreeing positions at that alignment, so the [short-difference bounds](asymmetric59-lift.md) apply individually to every alignment identified by the test. The [principal-sum calculation](primitive-zero-extension59.md) excludes 17 changes at rank 29. The [weight-17 completion](asymmetric59-weight17.md) excludes them at rank 30 as well. The [weight-18 completion for distinct deficits](asymmetric59-weight18.md#the-rank-30-bound) raises the minimum number of changes to 19 at rank 30. At rank 29 the bound is 18.
+In the 177-alignment case, exactly 59 differences have rank 29 and 118 have rank 30. The weight of each difference counts the disagreeing positions at that alignment, so the [short-difference bounds](asymmetric59-lift.md) apply individually to every alignment identified by the test. The [principal-sum calculation](primitive-zero-extension59.md) excludes 17 changes at rank 29. The [weight-17 completion](asymmetric59-weight17.md) excludes them at rank 30 as well. The weight-18 completion for [distinct](asymmetric59-weight18.md#the-rank-30-bound) and [matching](asymmetric59-weight18.md#the-rank-29-bound) deficits raises the minimum number of changes to 19 at both ranks.
 
 The [lift to cyclotomic integers](primitive-zero-valuations59.md) shows that at most one of these alignments can match modulo four at a primitive place. An alignment of valuation five must change at least 32 positions.
 
