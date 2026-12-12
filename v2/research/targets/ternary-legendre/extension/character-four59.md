@@ -2,12 +2,12 @@
 
 Suppose the winding is twice the quadratic character, up to sign.
 In the [notation of the agreement bound](character-winding59.md)
-consider $Q=4$, the smallest value left by that bound.
+consider $Q=4$.
 As the 29 entries sum to zero, the only possibility has two $+1$
 and two $-1$. This means two pairs of lags with 21 agreements, two
 with 17, and all others with 19. The other row exchanges 17 and 21.
 
-**Partial result.** Of 2,457 orbits, 2,292 are excluded and 165 remain open.
+**All 2,457 orbits are excluded.** At rank 30 we now have $6\le Q\le16$.
 
 ## Counting patterns
 
@@ -55,10 +55,10 @@ choices without using the quadratic-field restrictions.
 | Reason for exclusion | Orbits |
 |---|---:|
 | Power bound | 720 |
-| Coprime divisor | 1,322 |
-| Eisenstein residue at 59 | 154 |
-| Further residue at 3 | 47 |
-| Imaginary quadratic lattice | 47 |
+| Coprime divisor | 1,431 |
+| Eisenstein residue at 59 | 182 |
+| Further residue at 3 | 62 |
+| Imaginary quadratic lattice | 60 |
 | Cyclotomic norm | 2 |
 
 The checker recomputes the complement of these orbits and compares

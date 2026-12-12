@@ -5,15 +5,14 @@ For $s=1,\dots,29$ put $a_s=(M_s-19)/2$ and call $s$ exceptional
 if $a_s\ne0$. Each nonzero entry is $\pm1$ or $\pm2$, at least
 one is odd and their sum is zero.
 
-**There are at least four exceptional sites. If any agreement
-count is 15 or 23, there are at least five.** In fact if there are
-exactly four, two counts are 17 and two are 21. This remaining
-possibility is the [case $Q=4$](character-four59.md).
+**There are at least five exceptional sites.**
 For $Q=6$, exactly three sites must have 17 agreements and three
 must have 21.
 
 To see these consequences, if all exceptional entries have
-magnitude one then their number is $Q\ge4$ and half are positive.
+magnitude one then their number is $Q$ and half are positive.
+The tests at [two](character-winding59.md#the-fourteen-cases-at-q2)
+and [four](character-four59.md) sites leave at least six.
 Otherwise the tests below exclude every pattern on at most four
 sites. At $Q=6$ an entry of magnitude two would leave only two
 other nonzero entries, so that possibility is also excluded.

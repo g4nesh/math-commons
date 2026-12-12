@@ -6,12 +6,13 @@ restrictions on the agreements in each row. For $s\ne0$ let
 \[
      a_s=(M_s-19)/2,\qquad a_0=0,\qquad Q=\sum_{s=1}^{29}a_s^2 .
 \]
-Then **$4\le Q\le16$ and $Q$ is even**. Also, some $a_s$ is odd.
+Then **$6\le Q\le16$ and $Q$ is even**. Also, some $a_s$ is odd.
 Every $|a_s|\le2$, so all nonzero-lag agreements lie in
 **$\{15,17,19,21,23\}$**.
-At least [four sites differ from the mean](character-sparse59.md)
-up to reversal, rising to five if 15 or 23 occurs.
-The [four-lag test](character-four59.md) covers part of the case $Q=4$.
+At least five sites differ from the mean up to reversal.
+The [sparse tests](character-sparse59.md) and
+[four-lag test](character-four59.md) exclude all smaller supports.
+At $Q=6$, three sites have 17 agreements and three have 21.
 These conditions do not settle the rank-30 case.
 
 ## Power and fourth moment
