@@ -20,9 +20,9 @@ Then the following restrictions apply.
   In that case only squares are possible. If a multiplier other
   than $1,-1$ works, it is unique and none of the nine cross-row
   color comparisons has equal primitive norms.
-* If the common scale relating the two triples has norm one, a
-  multiplier other than $1,-1$ further requires **all 26 windings
-  at 53 to be odd** up to sign.
+* **At 53 only $1,-1$ are possible if the common scale has norm
+  one.** The [all-odd spectral exclusion](quartic-spectrum53.md)
+  rules out the remaining case.
 
 The scale restriction in the third statement holds, for example,
 when the transformation on the masks is a binary unitary cyclic
@@ -126,7 +126,9 @@ among the two unequal transitions and the agreement count is even.
 The parity pattern of the transitions is constant on fourth-power
 cosets. Indeed $H$ is fixed by these dilations on the primitive
 part and at 1, and the two possible nonprincipal coefficients are
-$\omega,\omega^2$. Opposite lags interchange them.
+$\omega,\omega^2$. Opposite lags interchange them. This is precisely the all-odd case
+with $H^5$ binary. The [single-word search](quartic-spectrum53.md)
+excludes it at the Fourier ceiling, completing the norm-one claim.
 
 ## A balanced example for the reduced equations
 
