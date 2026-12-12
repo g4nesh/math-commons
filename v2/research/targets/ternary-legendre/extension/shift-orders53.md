@@ -81,9 +81,9 @@ rows meeting the necessary power ceiling of 108.
 |---:|---:|---:|---:|---:|---:|---:|
 | 157 | 0 | 3 of 3 | 27,930,313 | 7,389,643 | 104 | 0 |
 | 785 | 0 | 12 of 12 | 111,699,655 | 29,562,501 | 486 | 12 |
-| 157 | 1 | 0 of 156 | — | — | — | — |
+| 157 | 1 | 8 of 156 | 74,420,315 | 19,684,389 | 374 | 4 |
 
-For every row at or below 108 the checker computes the required norm of a mate. The [norm certificates](shift-ratio.md#excluding-the-rows-below-the-ceiling) exclude all of these rows. Counting distinct norms gives 5 by the coprime divisor test, 1 by the quadratic norm test.
+For every row at or below 108 the checker computes the required norm of a mate. The [norm certificates](shift-ratio.md#excluding-the-rows-below-the-ceiling) exclude all of these rows. Counting distinct norms gives 6 by the coprime divisor test, 1 by the quadratic norm test, 1 by the simultaneous projections.
 
 For example $d=785,s=0,j=3$ gives the balanced masks
 $637785749784243$ and $5639572514965580$ with peak between
@@ -114,6 +114,35 @@ All four choices here give $\|u\|^2/(4n)=6$, excluding a mate.
 The checker verifies primality recursively using the supplied
 factorizations of $q-1$ and elements of order $q-1$.
 
+Some exclusions require keeping the **same choice above each prime**
+in both the [Eisenstein and quadratic projections](fixed-row-mates.md).
+For the joint records the norm is square-free with each prime
+$q\equiv1\bmod159$. Fix roots $w,z$ of orders 3 and 53 modulo $q$.
+The checker finds the unique $k$ where the power of the given row
+evaluated at $(\omega,\zeta)=(w,z^k)$ equals 108 modulo $q$.
+The normalized mate above $q$ has to vanish at this pair or its
+inverse. Its projections must use the corresponding Eisenstein
+prime at $w$ and the root
+\[
+         r=(1+2w)\sum_{i=1}^{52}(i/53) z^{ki}
+\]
+of $-159$ modulo $q$, where $(i/53)$ denotes the Legendre symbol.
+The inverse choice conjugates the Eisenstein prime and negates $r$.
+
+The checker multiplies the Eisenstein generators and tries all six
+units. A generator has to reduce to $-\omega$ modulo 53 and to the
+resultant of the signed digits of the given row against $\Phi_{53}$
+modulo $1-\omega$. For the second condition the opposite signed
+products for the two rows add to zero modulo 3. Taking all 26
+opposite pairs cancels the signs. Simultaneously, the roots must
+give a shortest squared length of $4n$ in the lattice above.
+
+For example, at $d=157,s=1,j=8$, take masks $2974806013995$
+and $2467351458874500$. The norm is the product of
+$335173$, $427646016158061073067953$ and $1556194642100904112139774191$.
+Of eight choices, two pass both Eisenstein residues. Two pass the
+quadratic test on its own. The two sets are disjoint.
+
 ## Replay
 
 The first command checks the stored records. The second run
@@ -122,9 +151,9 @@ records. Add `-mbmi2 -mpopcnt -mavx512f` to compile the vector path on a support
 
 ~~~sh
 set -eu
-python3 -IB shift-orders53.py --end 15 --compare shift-orders53.json.gz
+python3 -IB shift-orders53.py --end 23 --compare shift-orders53.json.gz
 D=$(mktemp -d)
 c++ -std=c++17 -O3 -DPERIOD53 -DORDER_LIST shift-ratio.cpp -o "$D/scan"
-python3 -IB shift-orders53.py --binary "$D/scan" --controls --end 15 \
+python3 -IB shift-orders53.py --binary "$D/scan" --controls --end 23 \
     --work "$D/records" --compare shift-orders53.json.gz
 ~~~

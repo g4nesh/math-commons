@@ -251,6 +251,76 @@ def quadratic(data):
     return [shortest(159,n,r) for r in roots]
 
 
+def joint53(a,b,data):
+    # Keep the same prime choice for the two imaginary quadratic norms.
+    need(P==53)
+    shortest=runpy.run_path(str(HERE/"quadratic-norm.py"))["shortest"]
+    digits=[0 if a>>i&1 else 1 if b>>i&1 else -1 for i in range(P)]
+
+    # Product of signed digits at all primitive roots, mod (3, Phi_53).
+    v=[1]+[0]*(P-1)
+    for k in range(1,P):
+        t=[0]*P
+        for j,d in enumerate(digits):
+            for i,c in enumerate(v):
+                t[(i+j*k)%P]+=c*d
+        v=[(c-t[-1])%3 for c in t]
+    need(not any(v[1:]) and v[0]!=0)
+
+    def prime_root(q,p):
+        for i in range(2,q):
+            z=pow(i,(q-1)//p,q)
+            if z!=1:
+                need(pow(z,p,q)==1)
+                return z
+        raise ArithmeticError("missing root")
+
+    n=1
+    states=[(1,0,0)]
+    for q,x,y in data["joint"]:
+        check_prime(q,data["cert"])
+        need(q%159==1 and gcd(n,q)==1 and q==x*x-x*y+y*y)
+        w=prime_root(q,3)
+        z=prime_root(q,53)
+        if (x+y*w)%q:
+            x,y=x-y,-y
+        need((x+y*w)%q==0)
+        f=[pow(w,d,q) for d in digits]
+        g=[pow(w,-d,q) for d in digits]
+        Z=[pow(z,i,q) for i in range(P)]
+        where=[]
+        for k in range(1,P):
+            r=sum(u*Z[j*k%P] for j,u in enumerate(f))%q
+            s=sum(u*Z[-j*k%P] for j,u in enumerate(g))%q
+            if (108-r*s)%q==0:
+                where.append(k)
+        need(len(where)==1)
+        k=where[0]
+        G=sum((1 if pow(i,26,P)==1 else -1)*Z[k*i%P] for i in range(1,P))%q
+        root=(1+2*w)*G%q
+        need((root*root+159)%q==0)
+        out=[]
+        for u,vv,r in states:
+            for h,j,t in ((x,y,root),(x-y,-y,-root)):
+                out.append(((u*h-vv*j)%159,(u*j+vv*h-vv*j)%159,
+                            r+n*((t-r)*pow(n,-1,q)%q)))
+        n*=q
+        states=out
+    need(n==data["n"])
+    passes=[0,0,0,0]
+    for x,y,r in states:
+        residues={(x,y),(-x,-y),(-y,x-y),(y,y-x),(y-x,-x),(x-y,x)}
+        valid=[(i,j) for i,j in residues if i%53==0 and j%53==52]
+        need(len(valid)<=1)
+        at_three=any((i+j)%3==v[0] for i,j in valid)
+        principal=shortest(159,n,r)==1
+        passes[0]+=bool(valid)
+        passes[1]+=at_three
+        passes[2]+=principal
+        passes[3]+=at_three and principal
+    return passes
+
+
 def exclusion(mode,a,b,certs):
     n,real=complement_norm(a,b)
     if n not in certs:
@@ -259,6 +329,9 @@ def exclusion(mode,a,b,certs):
     if "divisor" in record:
         d=record["divisor"]
         need(d>1 and n%d==0 and gcd(n//d,d)==gcd(d,3*P)==1 and d%(3*P)!=1)
+    elif "joint" in record:
+        passes=joint53(a,b,record)
+        need(passes[-1]==0 and passes==record["passes"])
     elif "quadratic" in record:
         need(min(quadratic(record))>1)
     elif "inert" in record:
