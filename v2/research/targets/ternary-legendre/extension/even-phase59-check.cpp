@@ -11,7 +11,9 @@ constexpr U J=(U(1)<<59)-1;
 constexpr I scale=I(1)<<36;
 I cap=120;
 U count=0,reps=0,assignments=0,balanced=0,hits=0,checksum=0,rank[30]={},rejected[59]={};
-U eq[60],opposite[29];
+U eq[60],opposite[29],inconsistent=0;
+int weight=19;
+bool adjoint=false;
 I coefficient[59][58],offset[59];
 void require(bool ok) {if(!ok) throw std::runtime_error("even-phase59 direct");}
 
@@ -46,28 +48,38 @@ void initialize() {
 }
 
 // Solve the 59 coefficient equations and even parity on the allowed sites.
-std::vector<U> kernel(U allowed) {
+bool solve(U allowed,U offset,U& start,std::vector<U>& out) {
     U piv[59]={},free=allowed;
-    for(auto row:eq) {
-        row&=allowed;
+    unsigned rhs[59]={};
+    for(int i=0;i<60;i++) {
+        // Parity of B is always even, including when the offset is odd.
+        unsigned v=i<59 ? __builtin_parityll(eq[i]&offset) : 0;
+        U row=eq[i]&allowed;
         while(row) {
             int k=63-__builtin_clzll(row);
             if(!piv[k]) {
                 piv[k]=row;
+                rhs[k]=v;
                 free^=U(1)<<k;
                 break;
             }
             row^=piv[k];
+            v^=rhs[k];
         }
+        if(!row && v) return false;
     }
-    std::vector<U> out;
+    start=0;
+    for(int i=0;i<59;i++)
+        if(rhs[i]^__builtin_parityll(piv[i]&start)) start|=U(1)<<i;
+    require(!(start&~allowed) && !__builtin_parityll(start));
+    for(int i=0;i<59;i++) require(!__builtin_parityll(eq[i]&(start^offset)));
     for(;free;free&=free-1) {
         U x=free&-free;
         for(int k=0;k<59;k++) if(__builtin_parityll(piv[k]&x)) x|=U(1)<<k;
         for(U row:eq) require(!__builtin_parityll(row&x));
         out.push_back(x);
     }
-    return out;
+    return true;
 }
 
 void check(U A,U B) {
@@ -81,7 +93,8 @@ void check(U A,U B) {
         U a=shift(A,j+1),b=shift(B,j+1),c=J^a^b;
         int n=__builtin_popcountll((a&A)|(b&B)|(c&C));
         int h=__builtin_popcountll((b&A)|(c&B)|(a&C));
-        require(n%2 && (2*h+n-59)%6==0);
+        require((2*h+n-59)%3==0);
+        if(!adjoint) require(n%2 && (2*h+n-59)%6==0);
         digits[2*j]=n;
         digits[2*j+1]=h;
     }
@@ -102,30 +115,37 @@ void visit(U A) {
         if((((word<<i)&((1u<<29)-1))|(word>>(29-i)))<word) return;
     ++reps;
     U available=J^A;
-    auto base=kernel(available&(available-1));
+    if(weight==19) available&=available-1;
+    U offset=0,B;
+    if(adjoint)
+        for(int j=0;j<59;j++) offset|=((A>>j)&1)<<((59-j)%59);
+    std::vector<U> base;
+    if(!solve(available,offset,B,base)) {++inconsistent; return;}
     ++rank[base.size()];
     assignments+=U(1)<<base.size();
-    U B=0;
-    for(unsigned i=1;i<(1u<<base.size());i++) {
-        B^=base[__builtin_ctz(i)];
+    for(unsigned i=0;i<(1u<<base.size());i++) {
+        if(i) B^=base[__builtin_ctz(i)];
         if(__builtin_popcountll(B)==20) check(A,B);
     }
 }
 
 int main(int argc,char** argv) {
-    if(argc==2) cap=std::stoi(argv[1]);
-    require(argc<=2 && 120<=cap && cap<=144);
+    if(argc>=2) cap=std::stoi(argv[1]);
+    if(argc==3) {adjoint=true; weight=std::stoi(argv[2]);}
+    require(argc<=3 && 120<=cap && cap<=144 && (weight==19 || weight==20));
     initialize();
-    auto basis=kernel(J);
-    require(basis.size()==29);
-    std::vector<U> left(1,J),right(1,0);
+    std::vector<U> basis;
+    U origin;
+    require(solve(J,0,origin,basis) && !origin && basis.size()==29);
+    std::vector<U> left(1,weight==19 ? J : 0),right(1,0);
     for(unsigned i=0;i<29;i++) {
         auto& list=i<14?left:right;
         int n=list.size();
         for(int j=0;j<n;j++) list.push_back(list[j]^basis[i]);
     }
-    for(U a:left) for(U b:right) if(__builtin_popcountll(a^b)==19) visit(a^b);
+    for(U a:left) for(U b:right) if(__builtin_popcountll(a^b)==weight) visit(a^b);
     require(count==29*reps);
+    if(adjoint) std::cout<<"I "<<inconsistent<<"\n";
     std::cout<<"D";
     for(auto x:rank) std::cout<<' '<<x;
     std::cout<<"\nR";

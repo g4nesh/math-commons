@@ -1,4 +1,4 @@
-// All even windings at 59, common phase of order three modulo shifts.
+// Common binary phase at 59, with an affine variant for the two adjoint alignments.
 #include <array>
 #include <cstdint>
 #include <iostream>
@@ -22,7 +22,9 @@ Pair a[59][59],b[59][59];
 U base[29];
 I cap=120;
 U count=0,reps=0,assignments=0,balanced=0,hits=0,rank[30]={},rejected[59]={};
-U checksum=0;
+U checksum=0,inconsistent=0;
+bool adjoint=false;
+int weight=19;
 
 void init() {
     Pair t[177];
@@ -46,9 +48,11 @@ inline Pair wave(Pair* w,U x) {
 
 void search(U A) {
     reps++;
+    const I error=2*(weight+20);
     Pair row[59];
     for(int k=1;k<59;k++) row[k]=wave(a[k],A);
-    U forbidden=A|(U(1)<<__builtin_ctzll(J^A));
+    U forbidden=A;
+    if(weight==19) forbidden|=U(1)<<__builtin_ctzll(J^A);
     U piv[59]={},ker[29];
     int dim=0;
     for(auto x:base) {
@@ -59,11 +63,21 @@ void search(U A) {
         }
         if(x) ker[dim++]=x;
     }
+    U B=0;
+    if(adjoint) {
+        // The even lift of A* gives the offset of the coset for B.
+        for(U x=A;x;x&=x-1) B|=U(1)<<((59-__builtin_ctzll(x))%59);
+        if(weight==19) B^=J;
+        while(B&forbidden) {
+            U v=piv[__builtin_ctzll(B&forbidden)];
+            if(!v) {++inconsistent; return;}
+            B^=v;
+        }
+    }
     rank[dim]++;
     assignments+=U(1)<<dim;
-    U B=0;
-    for(unsigned j=1;j<(1u<<dim);j++) {
-        B^=ker[__builtin_ctz(j)];
+    for(unsigned j=0;j<(1u<<dim);j++) {
+        if(j) B^=ker[__builtin_ctz(j)];
         if(__builtin_popcountll(B)!=20) continue;
         need(!(B&forbidden));
         balanced++;
@@ -73,7 +87,7 @@ void search(U A) {
             Pair z=row[k];
             z+=wave(b[k],B);
             Wide norm=Wide(z.x)*z.x+Wide(z.y)*z.y;
-            if(norm>Wide(cap)*scale*scale+2*78*12*scale+78*78) break;
+            if(norm>Wide(cap)*scale*scale+2*error*12*scale+error*error) break;
         }
         if(k<59) {rejected[k]++;continue;}
         hits++;
@@ -91,18 +105,20 @@ bool least(unsigned v) {
 }
 
 int main(int argc,char** argv) {
-    if(argc==2) cap=std::stoi(argv[1]);
-    need(argc<=2 && 120<=cap && cap<=144);
+    if(argc>=2) cap=std::stoi(argv[1]);
+    if(argc==3) {adjoint=true; weight=std::stoi(argv[2]);}
+    need(argc<=3 && 120<=cap && cap<=144 && (weight==19 || weight==20));
     init();
-    U A=J;
+    U A=weight==19 ? J : 0;
     for(unsigned i=1;i<N;i++) {
         A^=base[__builtin_ctz(i)];
-        if(__builtin_popcountll(A)!=19) continue;
+        if(__builtin_popcountll(A)!=weight) continue;
         count++;
         unsigned t=i^(i>>1);
         if(least(t)) search(A);
     }
     need(count==29*reps);
+    if(adjoint) std::cout<<"I "<<inconsistent<<"\n";
     std::cout<<"D";
     for(auto x:rank) std::cout<<' '<<x;
     std::cout<<"\nR";

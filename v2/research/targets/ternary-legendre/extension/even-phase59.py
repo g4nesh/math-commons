@@ -75,9 +75,13 @@ def constants():
     need(spec["SCALE"]==SCALE and len(roots())==177)
 
 
-def scan(binary,alt):
+def scan(binary,alt,weight=None):
     data=grid() if not alt else (" ".join(map(str,spec["physical_grid"](59)))+"\n").encode()
-    rows=subprocess.check_output([str(binary.resolve()),"132"],input=data).decode().splitlines()
+    cmd=[str(binary.resolve()),"132"]
+    if weight is not None:
+        need(weight in (19,20))
+        cmd.append(str(weight))
+    rows=subprocess.check_output(cmd,input=data).decode().splitlines()
     out={"hits":[]}
     for line in rows:
         tag,*parts=line.split()
@@ -85,7 +89,7 @@ def scan(binary,alt):
         if tag=="H":
             out["hits"].append(values)
         else:
-            need(tag in "DRS" and tag not in out)
+            need(tag in ("DRSI" if weight is not None else "DRS") and tag not in out)
             out[tag]=values
     out["hits"].sort()
     return out

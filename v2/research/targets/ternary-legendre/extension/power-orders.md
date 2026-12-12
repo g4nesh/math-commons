@@ -91,6 +91,8 @@ distinct nonzero letters. Now $t(P)=t(X)^2/t(H)$ since
 $X^*=\overline{X^\dagger}$. Its class is $g^2$, trivial exactly when
 $f_X=1$. This proves the internal test.
 
+At period 59 an internal repetition also [rules out a primitive match](adjoint59.md#repeated-color-norms) between that row and its conjugate reflection at either factor, even with a shift and phase.
+
 ## Consequences at the two periods
 
 * At 53, if $e\le8064$, then both $d(X)$ and $d(Y)$ are at least
