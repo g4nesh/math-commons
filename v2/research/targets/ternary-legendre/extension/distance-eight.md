@@ -7,7 +7,8 @@ the lower bounds improve from eight to nine.
 * If the rows are read in opposite directions, **at least nine sites
   differ** even after arbitrary shifts and alphabet permutations.
 * In the same direction a relative transposition of letters also
-  leaves at least nine differences.
+  leaves at least nine differences. A [further check](exchange9.md)
+  raises that bound to ten.
 
 Thus distance eight would require a nontrivial [phase rotation without
 reversal](rotate13.md). The [separate rotation check](rotation8.md#coverage)

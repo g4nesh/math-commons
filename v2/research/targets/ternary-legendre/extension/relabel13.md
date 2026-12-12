@@ -24,7 +24,7 @@ unless restricted.
 |---|---:|---:|---|
 | $Y$ | 12 | 12 | [Corresponding translations](translated-distance.md) |
 | $\alpha Y$, $\alpha\ne1$ | 9 | 8 | [Rotations through seven](rotate13.md) and [distance eight at 53](rotation8.md) |
-| $\alpha\overline Y$ | 9 | 9 | [Transposition](distance-eight.md#transposition-without-reversal) |
+| $\alpha\overline Y$ | 10 | 10 | [Transposition through eight](distance-eight.md#transposition-without-reversal) and [distance nine](exchange9.md) |
 | $Y^*$ | 16 | 16 | [Plain reversal](mirror-distance.md) |
 | $\alpha Y^*$, $\alpha\ne1$ | 9 | 9 | [Rotated reversal](distance-eight.md#rotated-reversal) |
 | $\alpha Y^\dagger$ | 14 | 14 | [Conjugate reversal](conjugate13.md) |
