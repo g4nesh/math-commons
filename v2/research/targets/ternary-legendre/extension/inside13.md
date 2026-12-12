@@ -9,6 +9,10 @@ constraints.
 
 ## Translations and reflections
 
+The [Fourier bound for one word](majority-translation.md) rules out
+translations at every odd period, independently of the quotient.
+Here is a second proof using the relation between the two rows.
+
 Use the [binary normalization](mirror-blocks.md#three-fixed-masks)
 $Y=UX$, with $UU^*=1$. Name the two majority masks of the first row
 $E,F$, so their mates are $B=UE,G=UF$. We may choose the row containing
