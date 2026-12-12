@@ -311,6 +311,18 @@
       "index": 69,
       "task_sha256": "72a01eee3821c761d60d64a2e33df5950a5954a61e0e90ae08398ebfde4f2bdf",
       "tasks": 6372
+    },
+    {
+      "counts": {
+        "balanced": 32060,
+        "consistent": 54584634099,
+        "exact": 0,
+        "nonzero": 411795,
+        "phases": 3493419030891
+      },
+      "index": 72,
+      "task_sha256": "9e09a23d17b5390eda5651afc07499ab34286d9538223e2c2da51704501f8849",
+      "tasks": 6507
     }
   ],
   "pins": {
