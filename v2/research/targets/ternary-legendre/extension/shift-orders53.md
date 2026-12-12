@@ -5,12 +5,12 @@ to the nonzero elements of $\mathbb F_4$ and raise $X$ to a positive
 integer power $k$ by cyclic convolution. Count zero as a coefficient
 value if it occurs.
 
-* **At 53 each power through $k=784$ uses at least three values.**
+* **At 53 each power through $k=1612$ uses at least three values.**
 * **At 59 each power through $k=232$ uses at least three values.**
   When the windings are all even, a power using fewer than three
   values requires $3033169\mid k$.
 
-With a shift allowed at 53, the [bound through 156](shift-ratio.md) still applies. The zero-shift result uses all three order-157 cases. Order 785 is still open.
+With a shift allowed at 53, the [bound through 156](shift-ratio.md) still applies. Both zero-shift rows of the table are complete. The nontrivial shift case of order 157 remains open.
 
 ## Testing the number of values
 
@@ -80,7 +80,7 @@ rows meeting the necessary power ceiling of 108.
 | $d$ | $s$ | Cases | Disjoint | Balanced | At most 120 | At most 108 |
 |---:|---:|---:|---:|---:|---:|---:|
 | 157 | 0 | 3 of 3 | 27,930,313 | 7,389,643 | 104 | 0 |
-| 785 | 0 | 7 of 12 | 65,142,137 | 17,239,489 | 306 | 12 |
+| 785 | 0 | 12 of 12 | 111,699,655 | 29,562,501 | 486 | 12 |
 | 157 | 1 | 0 of 156 | — | — | — | — |
 
 For every row at or below 108 the checker computes the required norm of a mate. The [norm certificates](shift-ratio.md#excluding-the-rows-below-the-ceiling) exclude all of these rows. Counting distinct norms gives 5 by the coprime divisor test, 1 by the quadratic norm test.
@@ -122,9 +122,9 @@ records. Add `-mbmi2 -mpopcnt -mavx512f` to compile the vector path on a support
 
 ~~~sh
 set -eu
-python3 -IB shift-orders53.py --end 10 --compare shift-orders53.json.gz
+python3 -IB shift-orders53.py --end 15 --compare shift-orders53.json.gz
 D=$(mktemp -d)
 c++ -std=c++17 -O3 -DPERIOD53 -DORDER_LIST shift-ratio.cpp -o "$D/scan"
-python3 -IB shift-orders53.py --binary "$D/scan" --controls --end 10 \
+python3 -IB shift-orders53.py --binary "$D/scan" --controls --end 15 \
     --work "$D/records" --compare shift-orders53.json.gz
 ~~~
