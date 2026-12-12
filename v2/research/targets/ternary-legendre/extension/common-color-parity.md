@@ -6,7 +6,9 @@ have the same name. Then **at least two undirected lags have odd
 winding**. The assertion also holds if the two sets coincide after
 reflection. In particular at 59 a pair with all windings even,
 including any pair with a single nonreal lag up to sign, cannot have
-such a color match. This uses no quotient weight restriction.
+such a color match. For all even windings at 59 there is also
+[at most one match under any affine map](even-phase59.md#affine-matches).
+This uses no quotient weight restriction.
 At 53 the [sum over representative lags](shared-color-sum.md) also
 forces different deficient letters once a shared majority color is
 aligned and given the same name.

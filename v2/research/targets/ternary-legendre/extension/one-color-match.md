@@ -6,7 +6,9 @@ orbits** under translations and reflections. Across all nine choices
 of one color from each row there is at most one match, including its
 map $i\mapsto \pm i+t$. This holds at every quotient weight. The
 [weight-13 results](../proof-map.md) give six orbits even under all
-affine maps in that special case.
+affine maps in that special case. At 59 with all windings even,
+[at least five orbits](even-phase59.md#affine-matches) are required
+even under arbitrary affine maps.
 
 ## Reductions
 
