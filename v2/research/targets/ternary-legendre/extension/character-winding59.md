@@ -9,6 +9,8 @@ restrictions on the agreements in each row. For $s\ne0$ let
 Then **$4\le Q\le20$ and $Q$ is even**. Also, some $a_s$ is odd.
 Every $|a_s|\le2$, so all nonzero-lag agreements lie in
 **$\{15,17,19,21,23\}$**.
+At least [four sites differ from the mean](character-sparse59.md)
+up to reversal, rising to five if 15 or 23 occurs.
 The [four-lag test](character-four59.md) covers part of the case $Q=4$.
 These conditions do not settle the rank-30 case.
 
