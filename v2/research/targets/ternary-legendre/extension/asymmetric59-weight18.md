@@ -98,8 +98,18 @@ check the worker. They do not exhaust any shape.
 The [frontier](asymmetric59-checkpoint18/frontier.json.gz) contains
 78,872 tasks with different deficits and 388,527 with matching deficits.
 The 76 full audit packets gave 4,844 nonzero fillings, including 371
-balanced ones and no pair. No asymmetric shape is claimed complete
-in this receipt.
+balanced ones and no pair.
+
+The [physical receipt](asymmetric59-weight18-results.json) covers
+**1 of 76 shapes** and **4,204 of 467,399 tasks**. It includes
+1 of 18 shapes with distinct deficits and 0 of 58 with matching
+deficits. Only completed shapes appear here. The other 463,195 tasks
+are outside this receipt. The weight-18 search remains open.
+
+| Shape | Tasks | Phases | Consistent | Nonzero | Balanced | Pairs |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 4,204 | 2,257,005,318,252 | 35,265,595,094 | 266,713 | 19,096 | 0 |
+| Total | 4,204 | 2,257,005,318,252 | 35,265,595,094 | 266,713 | 19,096 | 0 |
 
 ## Reproduction
 
@@ -145,11 +155,15 @@ shards finish. It regenerates every packet and checks its digest, task
 order and saved output. Only the run on fresh inputs repeats the phase
 traversal.
 
-The [checkpoint tool](asymmetric59-checkpoint18.py) checks the signed
-frontier against the arithmetic receipt and restores it without an
-executable or a machine-specific plan.
+The [checkpoint tool](asymmetric59-checkpoint18.py) checks the
+arithmetic frontier and all [compressed task arrays](asymmetric59-checkpoint18).
+The restore command regenerates each packet and installs the saved
+outputs in a fresh tree without a machine-specific plan. The final
+command verifies the restored records of shape 0.
 
 ~~~sh
-python3 -IB asymmetric59-checkpoint18.py check
-python3 -IB asymmetric59-checkpoint18.py restore --work "$D/restored"
+python3 -IB asymmetric59-checkpoint18.py check --compare asymmetric59-weight18-results.json
+python3 -IB asymmetric59-checkpoint18.py restore --work "$D/restored" --packets \
+    --compare asymmetric59-weight18-results.json
+python3 -IB asymmetric59-run18.py "$D/restored" --orbits 0 --verify "$D/v0"
 ~~~

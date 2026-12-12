@@ -1,0 +1,23 @@
+{
+  "orbits": [
+    {
+      "counts": {
+        "balanced": 19096,
+        "consistent": 35265595094,
+        "exact": 0,
+        "nonzero": 266713,
+        "phases": 2257005318252
+      },
+      "index": 0,
+      "task_sha256": "1c41fc3a0946e4a7a312e7469c58d70533531d6f268fd4b3c3f06535022ebf07",
+      "tasks": 4204
+    }
+  ],
+  "pins": {
+    "asymmetric59-lift.cpp": "f1d943d95099ebacdce268d5e421021b4e0dfbeabc022288d0a3bf383cf33acd",
+    "asymmetric59-run17.py": "5e5ad5cbffc817d531285d4bbc8921be2b9d254d129b2bb6b63f48a34cee7674",
+    "asymmetric59-run18.py": "e5733ee1b806727c6966d652c625e4ce256d1faad3dd128a71d68f6e78a5e13d",
+    "frontier": "8acd6b9bee3fb57ea1798b0cc44459cdaecd538f67ff73bef8fd911e7256a2d6",
+    "screen": "a533c581b503d024596ed59d85959c2039a56a156d83cf97941d4c4b63f78097"
+  }
+}
