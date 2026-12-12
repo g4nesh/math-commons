@@ -15,13 +15,13 @@ partial.** Only completed shapes appear in the physical results.
 
 ## Completed shapes
 
-The [physical receipt](asymmetric59-weight17-results.json) covers 24,454
-of the 71,198 tasks. The other 46,744 tasks lie outside this receipt.
+The [physical receipt](asymmetric59-weight17-results.json) covers 27,270
+of the 71,198 tasks. The other 43,928 tasks lie outside this receipt.
 Each completed orbit has zero exact pairs. Orbit numbers follow the
 catalog order and start at zero.
 
 The [vector worker](asymmetric59-vector17.md) produced the results for
-orbits 2, 19. The remaining rows used the reference worker.
+orbits 0, 2, 19. The remaining rows used the reference worker.
 The two builds ran with separate plans and the same input catalog.
 For each vector orbit the original driver verified all transferred
 checkpoints and gave the same receipt as the vector run. This checks
@@ -30,6 +30,7 @@ also repeats the first task of every shape with both executables.
 
 | Orbit | Tasks | Phases | Consistent | Nonzero fillings | Balanced fillings | Exact pairs |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 2,816 | 1,511,828,491,008 | 47,244,794,788 | 534,670 | 41,342 | 0 |
 | 2 | 2,828 | 1,518,270,941,964 | 47,445,756,650 | 536,321 | 41,594 | 0 |
 | 3 | 2,685 | 1,441,498,401,405 | 90,093,281,402 | 510,256 | 39,541 | 0 |
 | 8 | 2,660 | 1,428,076,628,580 | 89,255,103,704 | 504,732 | 39,315 | 0 |
@@ -114,8 +115,8 @@ lags. A witness pauses the run. Verification rebuilds every packet
 and checks exact coverage and all recorded counters.
 
 ~~~sh
-python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 2 3 8 14 16 18 19 21 25 --run "$D/phase"
-python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 2 3 8 14 16 18 19 21 25 --verify "$D/verified.json"
+python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 0 2 3 8 14 16 18 19 21 25 --run "$D/phase"
+python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 0 2 3 8 14 16 18 19 21 25 --verify "$D/verified.json"
 python3 -IB asymmetric59-results17.py "$D/verified.json" --compare asymmetric59-weight17-results.json
 ~~~
 
