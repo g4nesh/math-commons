@@ -8,7 +8,7 @@ the first row $X$ to the conjugate reversal of the second. The rows
 in this new pair are $X,UX$ and their letter 1 occupies $E,E^*$.
 The order $d$ of $U$ modulo shifts divides $5\cdot157\cdot1613$.
 
-The search here covers **1 of three classes of order 157**. No pair occurs in the checked classes. Both orders 157 and 785 remain open.
+**Order 157 is impossible.** The order must be divisible by 1613 or equal to 785. All 12 classes of order 785 remain open.
 
 ## Fifteen remaining operators when 1613 does not divide the order
 
@@ -66,6 +66,8 @@ zero integer skew and checks the actual directed transitions.
 | Index | Order | Weight | Mask | Size 17 | Size 18 | Lifts | Balanced | Exact skew | Pairs |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [0](shared-phase53-00.json.gz) | 157 | 21 | 27441673511224 | 481,168 | 963,136 | 15,056 | 1,542 | 18 | 0 |
+| [1](shared-phase53-01.json.gz) | 157 | 25 | 81208915762245 | 481,832 | 963,536 | 15,588 | 1,582 | 20 | 0 |
+| [2](shared-phase53-02.json.gz) | 157 | 33 | 914164432860149 | 481,748 | 962,556 | 15,396 | 1,444 | 0 | 0 |
 
 Each receipt stores 64 consecutive ranges of $2^{20}$ indices,
 including the weight histograms, restricted dimensions, counts and
@@ -84,14 +86,14 @@ triples respectively.
 
 ~~~sh
 set -eu
-for i in $(seq 0 0)
+for i in $(seq 0 2)
 do
     f=$(printf "shared-phase53-%02d.json.gz" "$i")
     python3 -IB shared-phase53.py --begin "$i" --end "$((i+1))" --compare "$f"
 done
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mpopcnt mirror-colors.cpp -o "$D/solve"
-for i in $(seq 0 0)
+for i in $(seq 0 2)
 do
     f=$(printf "shared-phase53-%02d.json.gz" "$i")
     python3 -IB shared-phase53.py --begin "$i" --end "$((i+1))" --binary "$D/solve" --work "$D/work" --controls --compare "$f"

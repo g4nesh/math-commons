@@ -57,7 +57,8 @@ Now $2^{26}+1=5\cdot53\cdot157\cdot1613$ and
 $2^{29}+1=3\cdot59\cdot3033169$. So at 53 the order $d$ has
 a factor 157 or 1613, and at 59 it has a factor 3,033,169. In
 each case 2 has order $p-1$ modulo that factor. The [period-53 search](shared-phase53.md)
-tests the remaining orders dividing 785.
+now excludes order 157 as well. This removes a further three phase
+orbits or 8,268 phases from the period-53 counts below.
 
 ## Affine action and counts
 
