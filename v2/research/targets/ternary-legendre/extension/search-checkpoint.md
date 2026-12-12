@@ -24,7 +24,7 @@ Use one writer per job. For the three searches below the optional `--shard 0/2` 
 
 1. **Four edits at 59.** [Build, resume, and merge the modulo-four receipts](four-frontier-mod4.md#continuing-the-period-59-search). The [completed union](four-frontier-coverage.md) now excludes all 5,264 templates. To regenerate the final 520, use their original baseline and solver revision.
 2. **Three conjugated edits on a progression.** [Rebuild the three controls](conjugate-three-ap.md). The mixed orientations and all 32 triangle shards are complete at both 53 and 59. Check the tracked receipt with `python3 -IB conjugate-three-ap.py --triangles conjugate-three-triangles.txt --require-complete`.
-3. **Primitive-zero differences at 59.** The archive contains 10,092 completed tasks, covering orbits 0 through 5 and 1,190 tasks in orbit 6. All eight orbits at weights 15 and 16 have since finished. The commands below regenerate the missing baseline records and compare the result to the [completed receipt](asymmetric59-results-through-7.json). For current work use the [weight-17 checkpoint](#portable-weight-17-tasks).
+3. **Primitive-zero differences at 59.** The archive contains 10,092 completed tasks, covering orbits 0 through 5 and 1,190 tasks in orbit 6. All eight orbits at weights 15 and 16 have since finished. The commands below regenerate the missing baseline records and compare the result to the [completed receipt](asymmetric59-results-through-7.json). The [complete weight-17 checkpoint](#portable-weight-17-tasks) covers the next 26 asymmetric shapes.
 
 ~~~sh
 python3 -IB asymmetric59-receipt.py "$R/asym59-frontier.json" "$R/asym59-exact" \
@@ -54,7 +54,7 @@ python3 -IB fixed-row-evidence.py replay "$R/physical59.json.gz" --complete
 
 ## Portable weight-17 tasks
 
-The [weight-17 archive](asymmetric59-checkpoint17) is separate from the earlier interrupted-search snapshot. It contains the arithmetic frontier and one compressed array for each included completed orbit. Check the printed orbit list against the [physical results](asymmetric59-weight17.md#completed-shapes). The summary in that note counts completed orbits only. A newly finished orbit can be verified before its archive is added.
+The [weight-17 archive](asymmetric59-checkpoint17) is separate from the earlier interrupted-search snapshot. It contains the arithmetic frontier and all 71,198 task records in 26 compressed arrays. Check the printed orbit list and task total against the [physical results](asymmetric59-weight17.md#completed-shapes).
 
 Each row stores the ordered key, packet SHA-256, scalar control flag and raw standard output. The [reader](asymmetric59-checkpoint17.py) checks the worker and frontier pins, regenerates the legal task keys, parses every counter and compares the ordered task digest of each included orbit. The worker screen uses just the arithmetic fields of the [published screen](asymmetric59-weight17-screen.json). The pilot records remain in the publication.
 
@@ -66,7 +66,7 @@ python3 -IB asymmetric59-checkpoint17.py restore --work "$R/weight17" --packets
 python3 -IB asymmetric59-check17.py "$R/weight17"
 ~~~
 
-The restored tree has no host-specific executable, plan or active locks. The first continuation chooses the executable and shard count. Keep those choices fixed within that tree. To archive another verified orbit, use the pack command with the orbit number after merging its receipt into the physical results.
+The restored tree has no host-specific executable, plan or active locks. To reproduce an archive from restored records, use the pack command with the orbit number. An existing archive must agree with the records.
 
 ~~~sh
 python3 -IB asymmetric59-checkpoint17.py pack --work "$R/weight17" --orbits 3

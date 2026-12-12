@@ -25,7 +25,8 @@ python3 -IB period59-progress.py
 The [screen](asymmetric59-weight17.py) and [worker](asymmetric59-run17.py)
 use the [26 asymmetric shapes](primitive-zero-extended18.md). At this
 checkpoint one packet per shape has passed the common-count and nonzero
-norm-source checks. No weight-17 shape is excluded by these pilot checks.
+norm-source checks. The pilot checks alone exclude no shapes. The [full
+search](asymmetric59-weight17.md#completed-shapes) subsequently excluded all 26.
 The commands below generate the full screen and run a first orbit with
 the existing phase solver. Rerun the worker on the same directory to
 resume. Use the same shard count for all workers sharing a directory.

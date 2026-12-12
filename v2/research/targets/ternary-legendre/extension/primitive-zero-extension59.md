@@ -1,13 +1,15 @@
 # When the deficient letters agree at period 59
 
 At any relative shift and phase for which the difference vanishes at a
-primitive root over the four-element field, the [general lower bound](asymmetric59-lift.md)
-is 17 changed positions. **If the two deficient letters agree after the
-alignment, the lower bound is 18.** In particular the
+primitive root over the four-element field, [completion through weight
+16](asymmetric59-lift.md) requires at least 17 changed positions.
+**If the two deficient letters agree after the alignment, the principal
+sum alone then rules out 17.** In particular the
 [rank-29 case](primitive-zero-alignments59.md) cannot attain weight 17.
 
 The extra step uses just the short-word counts and a transitive group
-on the extended code. It requires no completion test at weight 17.
+on the extended code. It requires no completion test at weight 17. The [full weight-17
+search](asymmetric59-weight17.md) also excludes 17 for distinct deficits.
 
 ## Coordinate sums in the extended code
 

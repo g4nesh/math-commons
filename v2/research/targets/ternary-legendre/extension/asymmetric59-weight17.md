@@ -4,8 +4,11 @@ The [extended-code calculation](primitive-zero-extended18.md) gives
 7,592 balanced orientations up to row exchange for each asymmetric
 shape. Every one fixes both deficient letters and requires exactly
 14 common copies of each letter. The [screen receipt](asymmetric59-weight17-screen.json)
-leaves 71,198 tasks across all 26 shapes. **Coverage of weight 17 is
-partial.** Only completed shapes appear in the physical results.
+leaves 71,198 tasks across all 26 shapes. **All 26 asymmetric shapes
+are excluded.** Together with the [two reciprocal shapes](reciprocal59-code.md#exact-completion-results)
+and [lower weights](asymmetric59-lift.md), this gives **at least 18
+changed positions** in any period-59 alignment whose difference over
+the four-element field vanishes at a primitive root.
 
 | Binary rank | Shapes | Balanced orientations | Power exclusions | Additional divisor exclusions | Tasks for completion |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -15,10 +18,11 @@ partial.** Only completed shapes appear in the physical results.
 
 ## Completed shapes
 
-The [physical receipt](asymmetric59-weight17-results.json) covers 68,477
-of the 71,198 tasks. The other 2,721 tasks lie outside this receipt.
-Each completed orbit has zero exact pairs. Orbit numbers follow the
-catalog order and start at zero.
+The [physical receipt](asymmetric59-weight17-results.json) covers all
+71,198 tasks, each with 536,870,913 phases. Across 38,224,135,263,774
+phases, 1,046,986 fillings had the required letter counts. Every one
+failed a directed lag equation. Orbit numbers follow the catalog order
+and start at zero.
 
 The [vector worker](asymmetric59-vector17.md) produced the results for
 orbits 0, 1, 2, 4, 5, 6, 7, 10, 11, 12, 13, 15, 17, 19, 20, 22, 23, 24. The remaining rows used the reference worker.
@@ -39,6 +43,7 @@ also repeats the first task of every shape with both executables.
 | 6 | 2,756 | 1,479,616,236,228 | 46,238,171,823 | 522,642 | 40,344 | 0 |
 | 7 | 2,777 | 1,490,890,525,401 | 46,590,499,011 | 528,429 | 41,027 | 0 |
 | 8 | 2,660 | 1,428,076,628,580 | 89,255,103,704 | 504,732 | 39,315 | 0 |
+| 9 | 2,721 | 1,460,825,754,273 | 91,301,492,024 | 517,053 | 39,796 | 0 |
 | 10 | 2,768 | 1,486,058,687,184 | 92,878,809,125 | 525,563 | 40,612 | 0 |
 | 11 | 2,734 | 1,467,805,076,142 | 45,868,991,859 | 518,748 | 40,281 | 0 |
 | 12 | 2,731 | 1,466,194,463,403 | 91,636,763,604 | 517,975 | 40,078 | 0 |
@@ -55,6 +60,7 @@ also repeats the first task of every shape with both executables.
 | 23 | 2,773 | 1,488,743,041,749 | 46,523,299,997 | 525,897 | 40,721 | 0 |
 | 24 | 2,760 | 1,481,763,719,880 | 46,305,089,625 | 523,944 | 40,712 | 0 |
 | 25 | 2,717 | 1,458,678,270,621 | 45,583,433,102 | 515,345 | 39,511 | 0 |
+| Total | 71,198 | 38,224,135,263,774 | 1,831,871,595,445 | 13,510,035 | 1,046,986 | 0 |
 
 For orbit 18, the masks are 314682385512 and 9324137784848480.
 The arithmetic tests remove 3,062 orientations by power and 1,885 more
@@ -130,8 +136,8 @@ lags. A witness pauses the run. Verification rebuilds every packet
 and checks exact coverage and all recorded counters.
 
 ~~~sh
-python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 0 1 2 3 4 5 6 7 8 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 --run "$D/phase"
-python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 0 1 2 3 4 5 6 7 8 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 --verify "$D/verified.json"
+python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 --run "$D/phase"
+python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 --verify "$D/verified.json"
 python3 -IB asymmetric59-results17.py "$D/verified.json" --compare asymmetric59-weight17-results.json
 ~~~
 
