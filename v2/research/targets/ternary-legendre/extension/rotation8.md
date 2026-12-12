@@ -80,9 +80,9 @@ and the two planes each of $Z$ and $X$.
 
 | Period | Classes | Operators | Supports | Labeled | Representatives | Fixed | Trace passes | Both nonzero | Balanced | Exact skew | Pairs |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [53](rotation8-53-8.json) | 6 of 7 | 270 | 4,515,228,900 | 7,404,975,396,000 | 2,259,632,700 | 4,036,500 | 57,855,759,009 | 146,806 | 5,925 | 0 | 0 |
+| [53](rotation8-53-8.json) | 7 of 7 | 323 | 5,401,551,610 | 8,858,544,640,400 | 2,703,190,230 | 4,828,850 | 69,213,907,140 | 175,443 | 7,120 | 0 | 0 |
 
-At 53 the last class is open. The table includes no distance-eight cases at 59.
+This excludes eight changes at 53. The table includes no distance-eight cases at 59.
 
 ## Controls
 
@@ -115,7 +115,7 @@ for p in 53 59
 do
     python3 -IB rotation8.py "$p" --distance 7 --compare "rotation8-$p-7.json"
 done
-python3 -IB rotation8.py 53 --supports 738835574146 8976818252114 81536280954894 97001837431075 140808433329410 796115423306754 --compare rotation8-53-8.json
+python3 -IB rotation8.py 53 --compare rotation8-53-8.json
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mpopcnt -mbmi2 -mavx512f rotation8.cpp -o "$D/solve"
 for p in 53 59
@@ -123,6 +123,6 @@ do
     python3 -IB rotation8.py "$p" --distance 7 --controls \
         --binary "$D/solve" --work "$D/work" --compare "rotation8-$p-7.json"
 done
-python3 -IB rotation8.py 53 --supports 738835574146 8976818252114 81536280954894 97001837431075 140808433329410 796115423306754 \
+python3 -IB rotation8.py 53 \
     --binary "$D/solve" --work "$D/work" --compare rotation8-53-8.json
 ~~~
