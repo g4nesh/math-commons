@@ -13,7 +13,7 @@ the lower bounds improve from eight to nine.
 
 Thus distance eight would require a nontrivial [phase rotation without
 reversal](rotate13.md). The [separate rotation check](rotation8.md#coverage)
-excludes this at 53. The remaining case at 59 is open. The counts below measure candidates in
+excludes this at both periods. The counts below measure candidates in
 the stated normalizations, before dividing by all symmetries.
 
 ## Rotated reversal

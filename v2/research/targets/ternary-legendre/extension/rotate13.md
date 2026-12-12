@@ -1,8 +1,8 @@
 # Relative alphabet rotations at quotient weight 13
 
 **A pair with quotient weight 13 differs in at least nine sites at 53
-and eight at 59 under any relative translation and alphabet rotation.**
-The [forward rotation test](rotation8.md) supplies the last step at 53.
+and 59 under any relative translation and alphabet rotation.**
+The [forward rotation test](rotation8.md) supplies the last step.
 After removing the quotient scalar the [corresponding-label bound](translated-distance.md)
 is twelve. Here we cover the two remaining rotations. Independent shifts
 and phase rotations preserve the pair equations, so the earlier

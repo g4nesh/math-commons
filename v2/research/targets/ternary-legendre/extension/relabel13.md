@@ -2,10 +2,11 @@
 
 Suppose a ternary Legendre pair at 53 or 59 has quotient weight 13.
 Allow independent translations, alphabet permutations and choices of
-reading direction. **The distance is at least nine at 53 and at least
-eight at 59.** For equality at 59, the [distance-eight tests](distance-eight.md)
-require a nontrivial alphabet rotation with both rows read in the same
-direction after normalization. Other relative decimations lie outside
+reading direction. **The distance is at least nine at both periods.**
+The [two distance-eight tests](distance-eight.md) and [forward rotation
+calculation](rotation8.md) supply the last step. Equality requires a nonidentity
+forward rotation, by the [reversal](reversal9.md) and [transposition](exchange9.md)
+exclusions at nine changes. Other relative decimations lie outside
 this comparison.
 
 ## Reducing to six comparisons
@@ -23,7 +24,7 @@ unless restricted.
 | Compare $X$ with | Bound at 53 | Bound at 59 | Reason |
 |---|---:|---:|---|
 | $Y$ | 12 | 12 | [Corresponding translations](translated-distance.md) |
-| $\alpha Y$, $\alpha\ne1$ | 9 | 8 | [Rotations through seven](rotate13.md) and [distance eight at 53](rotation8.md) |
+| $\alpha Y$, $\alpha\ne1$ | 9 | 9 | [Rotations through seven](rotate13.md) and [distance eight](rotation8.md) |
 | $\alpha\overline Y$ | 10 | 10 | [Transposition through eight](distance-eight.md#transposition-without-reversal) and [distance nine](exchange9.md) |
 | $Y^*$ | 16 | 16 | [Plain reversal](mirror-distance.md) |
 | $\alpha Y^*$, $\alpha\ne1$ | 10 | 10 | [Rotated reversal through eight](distance-eight.md#rotated-reversal) and [distance nine](reversal9.md) |
