@@ -6,6 +6,11 @@ correspond, so a match of differently named colors under an affine map
 must use both majority labels. [Translations](translate13.md) and
 [reflections](mirror-colors.md#different-labels-under-a-reflection) are
 excluded at both periods. The search below concerns the other multipliers.
+At period 53 this completes the exclusion for differently named
+majorities. Together with the [corresponding-label result](mirror-colors.md#period-53)
+it rules out **every affine color match between rows** there. The
+[within-row calculation](inside13.md#comparing-the-two-lists-at-53)
+checks the reflected survivors by a different enumeration.
 
 ## A reduction to one mask
 
@@ -69,14 +74,19 @@ Only its own half can emit it.
 ## Period 53
 
 The [receipt](off13-53.json) and [archived masks](off13-53-masks.json.gz)
-cover 2 of 7 support classes. The remaining 5 classes are open.
-All 26,319 balanced triples fail skew by lag 8.
+cover all 7 support classes.
+All skew survivors fail the agreement test by lag 5.
 
 | Support | Multipliers | Assignments | Disjoint | Sized | Balanced | Exact skew | Pairs |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 738835574146 | 25 | 135,493,050,112 | 405,834 | 14,989 | 13,041 | 0 | 0 |
 | 8976818252114 | 25 | 135,518,983,552 | 405,786 | 15,367 | 13,278 | 0 | 0 |
-| Total | 50 | 271,012,033,664 | 811,620 | 30,356 | 26,319 | 0 | 0 |
+| 81536280954894 | 25 | 135,525,452,416 | 404,758 | 14,907 | 12,956 | 0 | 0 |
+| 97001837431075 | 25 | 135,525,621,504 | 406,521 | 15,181 | 13,114 | 0 | 0 |
+| 140808433329410 | 25 | 135,516,545,024 | 405,872 | 14,992 | 13,064 | 0 | 0 |
+| 175925667430658 | 25 | 135,529,454,592 | 405,002 | 15,206 | 13,132 | 0 | 0 |
+| 796115423306754 | 25 | 175,780,076,416 | 6,135,512 | 117,998 | 111,930 | 546 | 0 |
+| Total | 175 | 988,889,183,616 | 8,569,285 | 208,640 | 190,515 | 546 | 0 |
 
 ## Checks and reproduction
 
@@ -116,10 +126,10 @@ the search for review.
 set -eu
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mpopcnt off13.cpp -o "$D/solve"
-python3 -IB off13.py 53 --supports 738835574146 8976818252114 \
+python3 -IB off13.py 53 \
     --compare off13-53.json --archive off13-53-masks.json.gz
 python3 -IB off13-control.py "$D/solve" 53
-python3 -IB off13.py 53 --supports 738835574146 8976818252114 \
+python3 -IB off13.py 53 \
     --work "$D/work" --binary "$D/solve" --controls \
     --compare off13-53.json --archive off13-53-masks.json.gz
 ~~~
