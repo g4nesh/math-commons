@@ -5,6 +5,11 @@ number $h$ of lag pairs with 21 agreements equals the number with
 17. The other $29-2h$ pairs have 19. Only $Q=2h$ in $\{6,8,10\}$
 survives the [larger support exclusions](character-sites59.md).
 
+**The case $Q=10$ is excluded.** Of the 1,339 surviving orbits,
+1,337 fail the divisor or joint quadratic tests and the last two
+fail the cyclotomic norm test. This leaves only $Q=6$ and $Q=8$
+for a rank-30 pair at period 59.
+
 ## Complete spectral enumeration
 
 Apply the [direct support scan](character-sites59.cpp) separately
@@ -46,10 +51,10 @@ recorded here.
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 15,435 |
 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 13,974 |
-| [10](character-small59-10.json.gz) | 855 | 174 | 39 | 21 | 0 | 1,089 | 250 |
+| [10](character-small59-10.json.gz) | 1,027 | 211 | 54 | 45 | 2 | 1,339 | 0 |
 
-**1,089 of the 30,748 orbits are excluded by arithmetic.**
-The remaining 29,659 are open in this calculation.
+**1,339 of the 30,748 orbits are excluded by arithmetic.**
+The remaining 29,409 are open in this calculation.
 
 ## Replay
 

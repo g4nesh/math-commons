@@ -6,7 +6,7 @@ restrictions on the agreements in each row. For $s\ne0$ let
 \[
      a_s=(M_s-19)/2,\qquad a_0=0,\qquad Q=\sum_{s=1}^{29}a_s^2 .
 \]
-Then **$Q\in\{6,8,10\}$**. All nonzero-lag
+Then **$Q\in\{6,8\}$**. All nonzero-lag
 agreements lie in **$\{17,19,21\}$**. Of the 29 lag pairs
 exactly $Q/2$ have 17 agreements, $Q/2$ have 21 and the rest
 have 19.
@@ -20,8 +20,9 @@ The tests at [two](#the-fourteen-cases-at-q2) and
 The [unit-deviation test](character-unit59.md) excludes $Q=16$,
 and [direct support enumeration](character-sites59.md) excludes
 $Q=12$ and $Q=14$.
-The [short support census](character-small59.md) records the
-remaining cases and arithmetic exclusions. The rank-30 case is open.
+At $Q=10$ the [short support census](character-small59.md) rules
+out all 1,339 orbits left by the spectral bound. The rank-30 case
+is open at $Q=6$ and $Q=8$.
 
 ## Power and fourth moment
 

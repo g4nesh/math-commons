@@ -9,9 +9,9 @@ give $3\le h\le7$.
 
 **Neither $h=6$ nor $h=7$ is possible.** Thus exactly three,
 four or five of the 29 opposite lag pairs have 17 agreements,
-the same number have 21 and all others have 19. This still
-leaves the existence of a rank-30 pair open. See the
-[short supports](character-small59.md) for the remaining cases.
+the same number have 21 and all others have 19. The further
+[short support calculation](character-small59.md) excludes five,
+leaving only three or four.
 
 ## Direct enumeration
 
