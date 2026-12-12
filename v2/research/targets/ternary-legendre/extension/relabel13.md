@@ -4,8 +4,8 @@ Suppose a ternary Legendre pair at 53 or 59 has quotient weight 13.
 Allow independent translations, alphabet permutations and choices of
 reading direction. **The distance is at least nine at both periods.**
 The [two distance-eight tests](distance-eight.md) and [forward rotation
-calculation](rotation8.md) supply the last step. Equality requires a nonidentity
-forward rotation, by the [reversal](reversal9.md) and [transposition](exchange9.md)
+calculation](rotation8.md) supply the last step. Equality requires a [nonidentity
+forward rotation](rotation9.md), by the [reversal](reversal9.md) and [transposition](exchange9.md)
 exclusions at nine changes. Other relative decimations lie outside
 this comparison.
 
