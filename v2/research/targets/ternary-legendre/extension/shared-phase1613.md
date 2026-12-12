@@ -1,6 +1,6 @@
 # Shared colors at 53 with phase order 1613
 
-**Partial coverage.** The first 9 of 31 operators have been checked without a pair. The remaining 22 operators are open.
+**Partial coverage.** The first 13 of 31 operators have been checked without a pair. The remaining 18 operators are open.
 
 Align the shared color in the two words and write $E$ for its
 mask. After the [order-785 exclusion](shared-phase53.md), the
@@ -50,6 +50,10 @@ a pair.
 | [6](shared-phase1613-06.json.gz) | 25 | 95345377545018 | 481,164 | 962,988 | 15,104 | 1,518 | 10 | 0 |
 | [7](shared-phase1613-07.json.gz) | 25 | 133167023844614 | 481,376 | 962,548 | 15,772 | 1,458 | 18 | 0 |
 | [8](shared-phase1613-08.json.gz) | 25 | 237608132396893 | 481,884 | 962,724 | 15,680 | 1,558 | 6 | 0 |
+| [9](shared-phase1613-09.json.gz) | 25 | 259607881116951 | 480,644 | 964,116 | 15,304 | 1,672 | 16 | 0 |
+| [10](shared-phase1613-10.json.gz) | 25 | 339318711744771 | 481,116 | 963,644 | 15,216 | 1,634 | 6 | 0 |
+| [11](shared-phase1613-11.json.gz) | 25 | 425867054611875 | 481,580 | 962,800 | 15,252 | 1,650 | 8 | 0 |
+| [12](shared-phase1613-12.json.gz) | 29 | 54646949176739 | 481,716 | 963,272 | 14,976 | 1,666 | 10 | 0 |
 
 ## Replay
 
@@ -59,14 +63,14 @@ records. The controls use literal enumeration at 5 and 11.
 
 ~~~sh
 set -eu
-for i in $(seq 0 8)
+for i in $(seq 0 12)
 do
     f=$(printf "shared-phase1613-%02d.json.gz" "$i")
     python3 -IB shared-phase1613.py --begin "$i" --end "$((i+1))" --compare "$f"
 done
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mpopcnt mirror-colors.cpp -o "$D/solve"
-for i in $(seq 0 8)
+for i in $(seq 0 12)
 do
     f=$(printf "shared-phase1613-%02d.json.gz" "$i")
     python3 -IB shared-phase1613.py --begin "$i" --end "$((i+1))" --binary "$D/solve" --work "$D/work" --controls --compare "$f"
