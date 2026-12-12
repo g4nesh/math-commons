@@ -1,7 +1,7 @@
 # A length-53 first-row neighborhood with no unrestricted mate
 
 <!-- digest -->
-No normalized length-53 word with an asymmetric deficient set at Hamming distance at most four from any of eight specified first-row seeds has a ternary Legendre mate. There are 66 such words passing the individual Fourier ceiling. Norm tests exclude 65. For the last, a complete deficient-set search leaves 178 masks at the first split prime and zero at the second. The independent characteristic-three reconstruction also gives zero signed orientations. Under affine maps and color permutations preserving the deficient digit, the 66 Fourier-feasible words account for 363,792 labeled first rows. Unrestricted existence at length 53 remains open. [Complete search receipt](fixed-row-mates-53.txt)
+No normalized length-53 word with an asymmetric deficient set at Hamming distance at most four from any of eight specified first-row seeds has a ternary Legendre mate. There are 66 such words passing the individual Fourier ceiling. The three initial norm tests exclude 65. A [cyclotomic norm test](cyclotomic-norm.md) excludes the last. An independent complete deficient-set search for that row leaves 178 masks at the first split prime and zero at the second. The independent characteristic-three reconstruction also gives zero signed orientations. Under affine maps and color permutations preserving the deficient digit, the 66 Fourier-feasible words account for 363,792 labeled first rows. Unrestricted existence at length 53 remains open. [Complete search receipt](fixed-row-mates-53.txt)
 <!-- /digest -->
 
 The first rows come from the eight words in the [length-53 constructive search](nonreal53-search.md#words-and-error-certificates). Take every word of composition $(17,18,18)$ at ordinary Hamming distance at most four from either word of any of its four reported pairs. Keep a word if its deficient set is asymmetric under all cyclic reflections and its physical Fourier energy is at most 108 at every nonprincipal frequency. There are exactly **66 distinct words**. Every one has at least two nonreal lag classes and an odd winding at some lag. Their mates can have any deficient set and any arrangement of the other two colors.
@@ -31,6 +31,26 @@ The sole row passing all three tests is
 It has 13 nonreal displacements up to sign and maximum physical energy between 105.96 and 105.98. Its complementary rational norm factors as
 $$91937617\cdot224722029255622923139\cdot34010415475753675006791212216209.$$
 All three primes are 1 modulo 159. Two conjugate choices pass both quadratic projections. Each orientation determines at most one normalized mate up to translation. Indeed, two candidate algebraic integers $P_Y$ with the same principal ideal and the same $P_Y\overline{P_Y}$ differ by a unit having absolute value one at every complex embedding. Kronecker's theorem makes this unit a root of unity in $K$, of the form $\pm\omega^a\zeta_p^b$. Multiplying the physical rows by $\omega-1$ in the primitive component shows that the two coefficient lists differ by such a shift and phase and an additive constant. The sets of three symbols each sum to zero, forcing that constant to vanish. The deficient-zero normalization then fixes the phase. The conjugate ideal, if realizable, is realized by conjugate reversal up to a unit. Its [reference approximate pair](nonreal53-search.md) supplied the seed for this experiment; the mate search uses no proximity condition.
+
+### Cyclotomic norm exclusion
+
+The [augmented trace form](cyclotomic-norm.md) gives an exclusion
+before assigning any sites of the mate. With $P_X=F_X+(1+\omega)G_X$
+formed from the digit 1 and 2 masks of $X$
+and $T=36-P_X\overline{P_X}$, take $H=T T^\sigma$, where
+$\sigma$ conjugates $\omega$ alone. If a mate exists, then
+$W=P_Y P_Y^\sigma$ satisfies $W\overline W=H$ and
+$W(1)\equiv18\bmod53$. There are four choices of roots modulo
+the three primes up to simultaneous inversion. The [new check](fixed-row-cyclotomic.py)
+finds zero unit vectors in all four lattices. It first repeats the
+original 66-row norm tests, including the two surviving quadratic
+orientations. Run with Python 3.12 and `python-flint==0.9.0`.
+
+~~~sh
+python3 -IB fixed-row-cyclotomic.py
+~~~
+
+### Independent search by deficient sets
 
 For a potential mate let $B$ be its size-17 deficient set and center it by its unique cyclic translation. Let $E$ be the indicator of the complement of $B$, $x$ the signed first row and $D=x^{\circ2}$. A star reverses exponents, $N(v)=vv^*$. The [two signed-digit equations and their discriminant](ternary-lift.md#two-modular-orientations) give
 $$
