@@ -13,6 +13,8 @@ scale on the primitive field **requires multiplier $1$ or $-1$**.
 Indeed [the multiplier argument](color-ratio-multipliers.md#norm-one-scale)
 would put each word in the family above for any other multiplier.
 The argument leaves open comparisons with other scales.
+The same exclusion forces [all 104 nonprincipal Fourier powers](power-conjugates.md)
+of a pair to be distinct.
 
 ## Parametrizing all the words
 
