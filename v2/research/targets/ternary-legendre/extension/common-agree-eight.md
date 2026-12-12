@@ -6,7 +6,7 @@ for the switches. At **period 53 at least ten sites outside $E$
 must agree**. The [six-site exclusions](common-color-six.md) and
 [agreement congruence](shared-color-sum.md#consequences) already give
 an even number of at least eight. Here we exclude eight for either
-size of $E$. At **period 59** an even number of extra agreements must likewise be **at least ten**. This covers every shared deficient color. The odd counts for a shared majority require separate tests.
+size of $E$. At **period 59** an even number of extra agreements must likewise be **at least ten**. This covers every shared deficient color. The [seven-site exclusion](common-color-seven.md) gives at least nine extra agreements even for a shared majority.
 
 ## Which signed blocks must be tested?
 

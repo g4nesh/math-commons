@@ -58,7 +58,7 @@ def control(p,a,f,g):
 def bounds(p):
     h=(p+1)//3
     # Lower bounds on extra agreements, before using switch parity.
-    least=10 if p==53 else 7
+    least=10 if p==53 else 9
     for e in (h-1,h):
         for parity in (0,1):
             if parity and e==h-1:
@@ -67,7 +67,7 @@ def bounds(p):
                 continue
             values=[]
             for s in range(1,p-e-least+1):
-                if s%2!=parity or p-e-s==8:
+                if s%2!=parity:
                     continue
                 cost=p//2+e if parity else s+4
                 upper=(4*h*s-s*s+(2*e-h-1)*parity)//2-cost

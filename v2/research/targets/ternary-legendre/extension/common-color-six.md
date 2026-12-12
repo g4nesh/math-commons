@@ -12,7 +12,7 @@ the shared color is deficient.
 
 At 59 **at least seven other positions agree and at least seven switch**. For a shared deficient color both numbers are even and hence at least eight.
 
-The [seven-site calculation](common-color-seven.md) raises the switch bound at 53.
+The [seven-site calculation](common-color-seven.md) raises the switch bound at 53 and both bounds at 59.
 
 ## The two block sizes
 

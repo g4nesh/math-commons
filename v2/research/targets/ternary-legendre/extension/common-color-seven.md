@@ -7,7 +7,7 @@ switch count is odd, so there are at least nine switches and at
 most 26 additional agreements. This uses the [agreement congruence](shared-color-sum.md#consequences)
 and the [six-site exclusions](common-color-six.md).
 
-The period-59 seven-site case remains open.
+At 59 **at least eight other positions agree and at least eight switch**. With a shared majority their sum is 39, so the odd block has at least nine sites.
 
 ## Normalization
 
@@ -38,6 +38,7 @@ are impossible. Every remaining support has trivial stabilizer.
 | Period | Classes | Reflected | Searched | Shared size | Binary masks | Of required weight |
 |---:|---:|---:|---:|---:|---:|---:|
 | [53](common-color-seven-53.json.gz) | 55,980 | 100 | 55,880 | 18 | 58,625,884,160 | 4,697,641,496 |
+| [59](common-color-seven-59.json.gz) | 99,756 | 126 | 99,630 | 20 | 836,033,839,104 | 46,787,030,782 |
 
 ## The two sign tests
 
@@ -68,6 +69,8 @@ for review.
 |---:|---:|:---:|---:|---:|---:|---:|---:|---:|
 | 53 | 18 | $C$ | 83,341 | 77,354 | 0 | 0 | 0 | 0 |
 | 53 | 18 | $S$ | 4,823 | 4,823 | 2,110 | 9,616 | 2,908 | 0 |
+| 59 | 20 | $C$ | 175,719 | 165,566 | 130,557 | 1,226,232 | 348,756 | 0 |
+| 59 | 20 | $S$ | 6,097 | 6,097 | 2,806 | 24,008 | 6,821 | 0 |
 
 At 53 the lack of consistent systems for $C$ independently checks
 the prediction that the number of extra agreements must be even.
@@ -85,13 +88,13 @@ The hardware flags are optional.
 
 ~~~sh
 set -eu
-for p in 53
+for p in 53 59
 do
     python3 -IB common-color-odd.py "$p" --compare "common-color-seven-$p.json.gz"
 done
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mpclmul -mpopcnt common-color-odd.cpp -o "$D/odd"
-for p in 53
+for p in 53 59
 do
     python3 -IB common-color-odd.py "$p" --work "$D/work" --binary "$D/odd" \
         --controls --compare "common-color-seven-$p.json.gz"

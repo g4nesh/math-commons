@@ -6,7 +6,7 @@ $D_j$ be its winding. Write $p=3h-1$ and $n=(p-1)/2$. Put
 \[
  \mathcal E=\sum_{j=1}^n \big((M_j-h+1)^2+3D_j^2\big).
 \]
-Then **$\mathcal E\le568$ at 53 and $\mathcal E\le732$ at 59**.
+Then **$\mathcal E\le568$ at 53 and $\mathcal E\le716$ at 59**.
 A reflected match gives the same bounds by conjugating and reversing
 the second word. Each row gives the same sum because their centered
 agreements and windings are opposite. No quotient weight restriction
@@ -80,8 +80,8 @@ so $TV=UD$ at every primitive root and also at 1 by skewness.
 Each term in $\mathcal E$ is divisible by four since $U_j,D_j$ have
 the same parity. There are at least two odd windings up to sign and
 their number is even. Thus $\sum U_j^2\ge2$ and $\sum D_j^2$ is even.
-The [six-site exclusions](common-color-six.md) give $c\ge7$.
-An [even number of agreements](common-agree-eight.md) gives $c\ge10$.
+The [seven-site exclusions](common-color-seven.md) give $c\ge8$.
+Excluding [eight agreements](common-agree-eight.md) gives $c\ge9$, hence $c\ge10$ when even.
 At 53 the [agreement congruence](shared-color-sum.md) forces $c$ even.
 A deficient shared color forces both $c,s$ even at either period.
 
@@ -90,7 +90,7 @@ A deficient shared color forces both $c,s$ even at either period.
 | 53 | 17 | Even | 26 | 568 | 188 |
 | 53 | 18 | Odd | 25 | 552 | 182 |
 | 59 | 19 | Even | 30 | 716 | 238 |
-| 59 | 20 | Even | 32 | 732 | 242 |
+| 59 | 20 | Even | 30 | 716 | 238 |
 | 59 | 20 | Odd | 29 | 700 | 232 |
 
 The [checker](shared-color-energy.py) maximizes the bounds directly
