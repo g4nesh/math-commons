@@ -15,8 +15,8 @@ partial.** Only completed shapes appear in the physical results.
 
 ## Completed shapes
 
-The [physical receipt](asymmetric59-weight17-results.json) covers 13,357
-of the 71,198 tasks. The other 57,841 tasks lie outside this receipt.
+The [physical receipt](asymmetric59-weight17-results.json) covers 16,066
+of the 71,198 tasks. The other 55,132 tasks lie outside this receipt.
 Each completed orbit has zero exact pairs. Orbit numbers follow the
 catalog order and start at zero.
 
@@ -27,6 +27,7 @@ catalog order and start at zero.
 | 14 | 2,686 | 1,442,035,272,318 | 90,127,499,940 | 509,504 | 39,865 | 0 |
 | 16 | 2,681 | 1,439,350,917,753 | 89,960,002,466 | 508,547 | 39,673 | 0 |
 | 18 | 2,645 | 1,420,023,564,885 | 88,751,102,509 | 502,262 | 38,918 | 0 |
+| 21 | 2,709 | 1,454,383,303,317 | 45,449,607,533 | 514,866 | 39,862 | 0 |
 
 For orbit 18, the masks are 314682385512 and 9324137784848480.
 The arithmetic tests remove 3,062 orientations by power and 1,885 more
@@ -98,8 +99,8 @@ lags. A witness pauses the run. Verification rebuilds every packet
 and checks exact coverage and all recorded counters.
 
 ~~~sh
-python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 3 8 14 16 18 --run "$D/phase"
-python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 3 8 14 16 18 --verify "$D/verified.json"
+python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 3 8 14 16 18 21 --run "$D/phase"
+python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 3 8 14 16 18 21 --verify "$D/verified.json"
 python3 -IB asymmetric59-results17.py "$D/verified.json" --compare asymmetric59-weight17-results.json
 ~~~
 
