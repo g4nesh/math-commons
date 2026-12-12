@@ -5,7 +5,7 @@ entire color. After naming that color 1, let $E$ be its set of sites,
 $C$ the other agreements and $S$ the switches. Then **both $C$ and $S$
 have at least six sites**. In particular a five-change alignment that
 preserves the pair equations would have to use all three letters at
-the changed sites. The [short progression search](five-progressions.md) covers mixed changes on a subset of the supports.
+the changed sites. The [short progression search](five-progressions.md) covers mixed changes on a subset of the supports. The [six-site search](common-color-six.md) strengthens both bounds at 53.
 
 ## Both five-site cases in one traversal
 
