@@ -2,7 +2,7 @@
 
 The [minimum quotient calculation](hermitian59.md) supplies four binary masks up to shifts, dilations and scalar multiplication. Here a reflection means a symmetry **within a single color of one row**. A [reflection taking a color to the other row](color-norms59.md) is a separate condition.
 
-**If the quotient has weight 13, neither row can have a reflection-symmetric deficient color.** The [19-site inventory](reflected59-inventory-19.json) gives 197,336 cases after the input and output checks. All have been tested. The [20-site inventory](reflected59-inventory-20.json) gives 1,551,823 majority-color cases. The deficient-color result leaves those cases open.
+**If the quotient has weight 13, neither row can have a reflection-symmetric deficient color.** The [19-site inventory](reflected59-inventory-19.json) gives 197,336 cases after the input and output checks. All have been tested. The [20-site inventory](reflected59-inventory-20.json) gives 1,551,823 majority-color cases. The [majority-color results](#majority-color-results) exclude one of the four quotient classes.
 
 ## Marking a color
 
@@ -43,6 +43,14 @@ The [completion receipt](reflected59-19.json) covers all four support classes. E
 
 The [finalist checker](reflected59-finalists.py) reads each ordered stream, checks it against the inventory, recomputes all totals and digests, then selects every mask with any filling through lag 8. It repeats these systems by joining two lists of unrestricted assignments. The [selected cases](reflected59-19-finalists.json) permit this second check without the large work directory. The one filling that passed the first nine lags failed at lag 10. A pair would pass all 29, so the deficient-color exclusion follows. This applies to either row by the normalization above.
 
+## Majority-color results
+
+The [majority receipt](reflected59-20.json) covers 387,416 of 1,551,823 systems. The independent join checks all [22 masks](reflected59-20-finalists.json) with a filling through lag 8. The two fillings reaching lag 9 fail at lag 10. This excludes a reflected majority color for the first representative. The other three classes remain open for this test.
+
+| Support | Assignments | Correct sizes in both rows | Through lag 8 | Through lag 9 | Through lag 10 |
+|---:|---:|---:|---:|---:|---:|
+| 42147678219 | 203,119,132,672 | 25,539,051,964 | 22 | 2 | 0 |
+
 ## Checks and reproduction
 
 The [expanded control](reflected59-control.py) takes the first and last eight masks per list and every excess-dimension system. It splits the 39 positions into sets of 19 and 20, matches all pairs of subsets by the forbidden output positions and counts digit transitions directly. All 32 counters agree with the kernel method on each of [155 cases](reflected59-control.json). Among 131,072,000 assignments, 16,478,296 have the right sizes in both rows. Fourteen pass the first five lags and none passes the sixth. These samples are included in full runs.
@@ -70,6 +78,15 @@ python3 -IB reflected59-check.py reflected59-19.json
 python3 -IB reflected59-finalists.py reflected59-19.json "$D/check" --compare reflected59-19-finalists.json
 python3 -IB reflected59.py "$D/cases" 19 --solver "$D/solve" --audit "$D/check" --compare reflected59-19.json
 python3 -IB reflected59-finalists.py reflected59-19.json "$D/check" --work "$D/cases" --compare reflected59-19-finalists.json
+~~~
+
+To replay the covered majority-color systems, use the same directory and the following selection.
+
+~~~sh
+python3 -IB reflected59-check.py reflected59-19.json reflected59-20.json
+python3 -IB reflected59.py "$D/cases" 20 --supports 42147678219 \
+    --solver "$D/solve" --audit "$D/check" --compare reflected59-20.json
+python3 -IB reflected59-finalists.py reflected59-20.json "$D/check" --work "$D/cases" --compare reflected59-20-finalists.json
 ~~~
 
 For physical completion, the [driver](reflected59.py) pins sources and binaries, saves compressed blocks of 256 cases, and checks the full ordered stream on resumption. Each raw line lists the marked masks, dimension, assignment count, two successive weight counts and 29 successive shift counts. A completed support receipt includes a digest of these lines. For example, the following selects one support. Without the support selector it covers the entire marked size. Omitting the binaries checks existing blocks without running missing cases.
