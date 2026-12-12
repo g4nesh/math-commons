@@ -6,7 +6,7 @@ restrictions on the agreements in each row. For $s\ne0$ let
 \[
      a_s=(M_s-19)/2,\qquad a_0=0,\qquad Q=\sum_{s=1}^{29}a_s^2 .
 \]
-Then **$4\le Q\le20$ and $Q$ is even**. Also, some $a_s$ is odd.
+Then **$4\le Q\le16$ and $Q$ is even**. Also, some $a_s$ is odd.
 Every $|a_s|\le2$, so all nonzero-lag agreements lie in
 **$\{15,17,19,21,23\}$**.
 At least [four sites differ from the mean](character-sparse59.md)
@@ -40,7 +40,9 @@ Parseval,
       =\frac1{59}\sum_k A(\zeta^k)^4\le 2Q c^2 .
 \]
 Indeed $\sum_{s\ne0}b_s^2\ge\sum_{s\ne0}|b_s|\ge b_0$.
-As $c^2<45$, even $Q$ is at most 20.
+As $c^2<45$, even $Q$ is at most 20. The
+[frequency sign enumeration](character-signs59.md) excludes 18 and 20
+after applying the bound on the individual entries below.
 
 ## The fourteen cases at $Q=2$
 
