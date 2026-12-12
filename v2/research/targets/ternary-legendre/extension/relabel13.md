@@ -2,10 +2,9 @@
 
 Suppose a ternary Legendre pair at 53 or 59 has quotient weight 13.
 Allow independent translations, alphabet permutations and choices of
-reading direction. **The distance is at least eight at 53 and at least
-seven at 59.** At 59 only an alphabet rotation without reversal could
-attain seven. This statement does not allow different decimations of
-the two rows beyond reversing direction.
+reading direction. **The distance is at least eight at both periods.** This statement
+does not allow different decimations of the two rows beyond reversing
+direction.
 
 ## Reducing to six comparisons
 
@@ -22,7 +21,7 @@ unless restricted.
 | Compare $X$ with | Bound at 53 | Bound at 59 | Reason |
 |---|---:|---:|---|
 | $Y$ | 12 | 12 | [Corresponding translations](translated-distance.md) |
-| $\alpha Y$, $\alpha\ne1$ | 8 | 7 | [Rotations](rotate13.md) |
+| $\alpha Y$, $\alpha\ne1$ | 8 | 8 | [Rotations](rotate13.md) |
 | $\alpha\overline Y$ | 8 | 8 | [Transposition](#transposition-without-reversing-positions) |
 | $Y^*$ | 16 | 14 | [Plain reversal](mirror-distance.md) |
 | $\alpha Y^*$, $\alpha\ne1$ | 8 | 8 | [Rotated reversal](#rotated-reversal) |
