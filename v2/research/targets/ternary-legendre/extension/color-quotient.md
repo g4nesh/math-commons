@@ -43,6 +43,8 @@ At 59 there are 29 lags up to sign and the same argument permits different sizes
 
 ## Translated or reflected colors
 
+Across the nine choices of colors, there is [at most one actual match](one-color-match.md) by translation or reflection, even when several pairs have equal primitive norms.
+
 A translation between masks is incompatible with the first rule for that pair of labels. Indeed $V=\eta U$ is binary at the primitive components and carries the chosen first mask there to the chosen second one. This follows directly from the [indicator formula](color-norms59.md#two-roots-determine-the-possibilities), since conjugating the coefficients fixes $V$. A nonempty proper binary mask cannot vanish at a primitive root, because the order of 2 is $p-1$ at both primes. Cancellation would make $V$ a shift on both primitive factors. Lifting to all sites could add only a constant, which must be zero as every nonzero constant would produce a zero letter. The resulting shifted phase copies are impossible. Applying the same argument to the adjoint orientation shows a reflection cannot use the second rule.
 
 In particular, at 53 any translated color match forces $W$ to be binary and any reflected color match forces $U$ to be binary after normalization. The latter must relate corresponding letters. At 59 these implications hold with two coefficient values in place of binary coefficients.
