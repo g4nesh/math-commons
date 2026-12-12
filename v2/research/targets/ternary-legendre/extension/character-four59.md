@@ -7,7 +7,7 @@ As the 29 entries sum to zero, the only possibility has two $+1$
 and two $-1$. This means two pairs of lags with 21 agreements, two
 with 17, and all others with 19. The other row exchanges 17 and 21.
 
-**Partial result.** Of 2,457 orbits, 2,146 are excluded and 311 remain open.
+**Partial result.** Of 2,457 orbits, 2,210 are excluded and 247 remain open.
 
 ## Counting patterns
 
@@ -55,10 +55,10 @@ choices without using the quadratic-field restrictions.
 | Reason for exclusion | Orbits |
 |---|---:|
 | Power bound | 720 |
-| Coprime divisor | 1,212 |
-| Eisenstein residue at 59 | 145 |
-| Further residue at 3 | 33 |
-| Imaginary quadratic lattice | 35 |
+| Coprime divisor | 1,258 |
+| Eisenstein residue at 59 | 151 |
+| Further residue at 3 | 38 |
+| Imaginary quadratic lattice | 42 |
 | Cyclotomic norm | 1 |
 
 The checker recomputes the complement of these orbits and compares
