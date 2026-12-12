@@ -1,0 +1,51 @@
+{
+  "period": 59,
+  "rows": [
+    {
+      "controls": [
+        {
+          "color": 99167500689949344,
+          "counts": [
+            2046,
+            2046,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "index": 793547,
+          "sha256": "2283631205baafcb1054a91727f69c2c8c3426c5fef915b12d14bd9baaef4c34"
+        },
+        {
+          "color": 514576482245282862,
+          "counts": [
+            1023,
+            511,
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "index": 1886,
+          "sha256": "0519e2f69751c3cfe9cc8cffb4aab64a59bb7b318866c5781dd12fe5cdf27e30"
+        }
+      ],
+      "support": 42147678219
+    }
+  ],
+  "schema": 1,
+  "sources": {
+    "binary-unitary-53-13.json": "697c818f938409d63689ca31cd379f3c764dab5f61a67ea9b586e6cfa830dce5",
+    "binary-unitary-census59.txt": "9f93a55e937acb09349f55e61510ebd2028b8b7aec9fa15d9dffe02afa64ba76",
+    "mirror-blocks-53.json": "9eb3a49d654b7c0c2c1de88b472cd3d68d508c28c4e472fa0a95d889b83cfab5",
+    "mirror-blocks-59.json": "8159dbc5614be20ed226986d3010ee2f73a65c6c341291aa05e4d885b177bc4c",
+    "mirror-blocks-run.py": "edc2c96fba9e2d5130bd065d41e56253f669b5448e99abcab9f28be638b55601",
+    "mirror-blocks.cpp": "3e066512ef3e56b879834f01cb50685d8ab0800ab6707a9b4b85ebf707130c3b",
+    "mirror-blocks.py": "6779c3f99bb68978de67d7fa895f58670f06c4fc71f7d5c093934bc5c98bba60",
+    "mirror-colors-audit.py": "abb32c02c28971c3ae13971e75fed2f699b7961e043cb05994a12de4f94a7688",
+    "mirror-colors.cpp": "3c05fb6f06ea03b0c4d304b1bfad1ee6429dd15c9b18eff71b3b3126b9ba1efd",
+    "mirror-colors.py": "79c8599a26af2f31cdbb529f2db6c22ce045ad493d3d0da5e9650a5ef73d3a8f"
+  }
+}

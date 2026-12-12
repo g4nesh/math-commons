@@ -116,6 +116,14 @@ triples with a preimage, triples with a solution modulo four, all lifts,
 balanced lifts, balanced lifts satisfying exact skew, and physical pairs.
 The dimension records list $e,a,b,d$ followed by the number of masks.
 
+### Period 59
+
+The [verified groups](mirror-colors-59.json) cover 7,809,270 matched color masks in one of the four support classes. The other three classes remain open. The [direct controls](mirror-colors-59-audit.json) cover both sizes for each listed support.
+
+| Support | Triples | With preimage | Soluble | Lifts | Balanced | Exact skew | Pairs |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 42147678219 | 10,661,465,897 | 7,989,676,056 | 10,021 | 40,928 | 3,980 | 24 | 0 |
+
 ## Independent checks
 
 * The fixed masks come from the $2^m$ even words and their complements.
@@ -154,4 +162,9 @@ python3 -IB mirror-colors.py "$D/work" 53 \
     --binary "$D/solve" --compare mirror-colors-53.json
 python3 -IB mirror-colors-audit.py "$D/work" 53 \
     --compare mirror-colors-53-audit.json
+python3 -IB mirror-colors-summary.py mirror-colors-59.json --audit mirror-colors-59-audit.json --replay
+python3 -IB mirror-colors.py "$D/work" 59 --supports 42147678219 \
+    --binary "$D/solve" --compare mirror-colors-59.json
+python3 -IB mirror-colors-audit.py "$D/work" 59 --supports 42147678219 \
+    --compare mirror-colors-59-audit.json
 ~~~
