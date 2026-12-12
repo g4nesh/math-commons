@@ -28,7 +28,9 @@ def classify(p,factors):
         need(all(q%j for j in range(2,isqrt(q)+1)))
     short=[q for q in factors if q!=p and order(2,q)!=p-1]
     need(short==[5 if p==53 else 3])
-    free=size-p*short[0]
+    excluded=785 if p==53 else 3
+    need(excluded%short[0]==0 and size%(p*excluded)==0)
+    free=size-p*excluded
     need(free%(p*(p-1))==0)
     print("counts",p,free,free//(p*(p-1)),2**(n+1)-2,(2**(n+1)-2)*p*(p-1))
 

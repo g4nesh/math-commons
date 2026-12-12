@@ -8,7 +8,7 @@ the first row $X$ to the conjugate reversal of the second. The rows
 in this new pair are $X,UX$ and their letter 1 occupies $E,E^*$.
 The order $d$ of $U$ modulo shifts divides $5\cdot157\cdot1613$.
 
-**Order 157 is impossible.** The order must be divisible by 1613 or equal to 785. The search below also covers 9 of the 12 classes of order 785.
+**The order must be divisible by 1613.** The searches below exclude every remaining class with order dividing 785. The larger orders remain open.
 
 ## Fifteen remaining operators when 1613 does not divide the order
 
@@ -77,12 +77,17 @@ zero integer skew and checks the actual directed transitions.
 | [9](shared-phase53-09.json.gz) | 785 | 29 | 69372015519656 | 481,764 | 962,464 | 15,172 | 1,534 | 2 | 0 |
 | [10](shared-phase53-10.json.gz) | 785 | 29 | 208626885179589 | 480,864 | 962,528 | 15,592 | 1,660 | 4 | 0 |
 | [11](shared-phase53-11.json.gz) | 785 | 29 | 242620636584767 | 481,492 | 963,420 | 15,232 | 1,492 | 20 | 0 |
+| [12](shared-phase53-12.json.gz) | 785 | 29 | 273215526786838 | 481,152 | 962,544 | 15,424 | 1,560 | 22 | 0 |
+| [13](shared-phase53-13.json.gz) | 785 | 29 | 363518959630323 | 481,556 | 962,596 | 15,300 | 1,554 | 10 | 0 |
+| [14](shared-phase53-14.json.gz) | 785 | 29 | 659531628080254 | 481,404 | 963,280 | 16,212 | 1,696 | 40 | 0 |
 
 Each receipt stores 64 consecutive ranges of $2^{20}$ indices,
 including the weight histograms, restricted dimensions, counts and
 the individual lifts. Its seven totals count the disjoint candidate
 blocks, reachable blocks, soluble systems, lifts, balanced lifts,
 lifts with exact skew and pairs, in that order.
+
+Across all 15 operators the checker examined 285,520 lifts. Of these, 30,072 were balanced and 6,362 also had zero integer skew. None passed all directed transition counts.
 
 ## Reproduction
 
@@ -95,14 +100,14 @@ triples respectively.
 
 ~~~sh
 set -eu
-for i in $(seq 0 11)
+for i in $(seq 0 14)
 do
     f=$(printf "shared-phase53-%02d.json.gz" "$i")
     python3 -IB shared-phase53.py --begin "$i" --end "$((i+1))" --compare "$f"
 done
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mpopcnt mirror-colors.cpp -o "$D/solve"
-for i in $(seq 0 11)
+for i in $(seq 0 14)
 do
     f=$(printf "shared-phase53-%02d.json.gz" "$i")
     python3 -IB shared-phase53.py --begin "$i" --end "$((i+1))" --binary "$D/solve" --work "$D/work" --controls --compare "$f"

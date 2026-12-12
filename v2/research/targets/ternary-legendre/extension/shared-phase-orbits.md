@@ -57,8 +57,8 @@ Now $2^{26}+1=5\cdot53\cdot157\cdot1613$ and
 $2^{29}+1=3\cdot59\cdot3033169$. So at 53 the order $d$ has
 a factor 157 or 1613, and at 59 it has a factor 3,033,169. In
 each case 2 has order $p-1$ modulo that factor. The [period-53 search](shared-phase53.md)
-now excludes order 157 as well. This removes a further three phase
-orbits or 8,268 phases from the period-53 counts below.
+excludes orders 157 and 785 as well. This removes a further 15 phase
+orbits or 41,340 phases. **The order must be divisible by 1613.**
 
 ## Affine action and counts
 
@@ -73,17 +73,16 @@ For each norm-one phase, the nonzero elements of $K$ of that phase
 form a coset of the multiplicative group of the fixed field. Indeed
 $x\mapsto x^{2^n-1}$ has image of order $2^n+1$ and kernel of
 order $2^n-1$. Each nonzero element has two complementary binary
-lifts. Counting only the small-order exclusions above gives the
-following figures. The last column takes the union of all affine
+lifts. Removing all the excluded orders above gives the following figures. The last column takes the union of all affine
 images from one remaining phase.
 
 | Period | Phases left | Phase orbits | Masks per phase | Distinct images |
 |---:|---:|---:|---:|---:|
-| 53 | 67,108,600 | 24,350 | 134,217,726 | 369,904,052,856 |
+| 53 | 67,067,260 | 24,335 | 134,217,726 | 369,904,052,856 |
 | 59 | 536,870,736 | 156,888 | 1,073,741,822 | 3,674,344,514,884 |
 
-These counts impose no composition or physical lag tests. They do
-not establish the existence of a pair.
+For the surviving orders these counts impose no composition or lag
+tests. Existence of a pair remains open.
 
 ## Checks
 
