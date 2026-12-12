@@ -75,6 +75,10 @@ agree on all counters. Orbit 0 gave 15 balanced fillings on that input
 and orbit 3 gave 14. None passed every directed shift. The pilots are
 part of the frontier and are counted again in any full replay.
 
+A [four-coset traversal](asymmetric59-vector17.md) uses the same packets
+and physical checks. It agrees with the original cyclic traversal on one
+full input and 14 prefixes of another for each of the 26 shapes.
+
 The following commands use Python with NumPy and a C++17 compiler.
 The two compiler flags for hardware instructions are optional on
 other architectures. The [checker](asymmetric59-check17.py) compares
