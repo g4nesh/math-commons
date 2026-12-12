@@ -20,7 +20,8 @@ constexpr int W=P/3;
 constexpr U J=(U(1)<<P)-1;
 #if defined(ORDER_LIST)
 static_assert(P==53);
-U graph[171];
+constexpr int ORDER_COUNT=202;
+U graph[ORDER_COUNT];
 #elif defined(PERIOD53)
 constexpr U graph[5]={6887180205622392,1183040520326390,8981981161183744,
                       3350153753536010,2526864980240442};
@@ -181,7 +182,7 @@ int main(int argc,char** argv) {
     need(argc==7);
     int mode=std::stoi(argv[1]);
 #ifdef ORDER_LIST
-    need(mode>=0 && mode<171);
+    need(mode>=0 && mode<ORDER_COUNT);
     need(bool(std::cin>>graph[mode]) && graph[mode]<J && wt(graph[mode])==26);
 #endif
     waves();

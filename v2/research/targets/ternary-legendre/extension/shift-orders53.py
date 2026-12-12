@@ -1,4 +1,4 @@
-"""Orders 157 and 785 modulo phase and shift in the period-53 primitive conjugate test."""
+"""Orders 157, 785 and 1613 modulo phase and shift in the period-53 primitive conjugate test."""
 from pathlib import Path
 import argparse
 import gzip
@@ -28,7 +28,7 @@ def alphabet():
         support={x for x in range(4) if m>>x&1}
         match=any(len({bar[x]^mul(lam,x) for x in support})==1 for lam in (1,2,3))
         need(match==(len(support)<=2))
-    for p,limit,out in ((53,1613,[1,5,53,157,265,785]),(59,233,[1,59])):
+    for p,limit,out in ((53,8065,[1,5,53,157,265,785,1613,2731]),(59,233,[1,59])):
         n=((1<<(p-1))-1)//3
         need([d for d in range(1,limit) if n%d==0]==out)
     need([d for d in range(1,785) if ((1<<52)-1)//159%d==0]==[1,5,157])
@@ -38,11 +38,11 @@ alphabet()
 
 
 def catalogue():
-    for d,s in ((157,0),(785,0),(157,1)):
+    for d,s in ((157,0),(785,0),(157,1),(1613,0)):
         gen=K.power(11,((1<<52)-1)//d)
-        need(K.power(gen,d)==1 and K.power(gen,d//157)!=1)
+        need(K.power(gen,d)==1 and gen!=1)
         if d==785:
-            need(K.power(gen,d//5)!=1)
+            need(K.power(gen,d//5)!=1 and K.power(gen,d//157)!=1)
         units={j for j in range(1,d) if gcd(j,d)==1}
         indices=[]
         while units:
@@ -51,7 +51,7 @@ def catalogue():
             need(len(orb)==(1 if s else 52) and orb<=units)
             indices.append(j)
             units-=orb
-        need(len(indices)==(156 if s else (3 if d==157 else 12)))
+        need(len(indices)==(156 if s else {157:3,785:12,1613:31}[d]))
         for j in indices:
             t=K.mul(1<<s,K.power(gen,j))
             z=rho^K.div(1,1^t)
@@ -62,7 +62,7 @@ def catalogue():
 
 
 cases=list(catalogue())
-need(len(set(x for _,_,_,x in cases))==len(cases)==171)
+need(len(set(x for _,_,_,x in cases))==len(cases)==202)
 base["configure"](53,(e for _,_,_,e in cases))
 CUTS=((16,22),(17,22))
 
@@ -87,7 +87,7 @@ def parse(raw,mode,h,r,m):
 
 def controls(binary):
     from itertools import combinations
-    for i in (0,1,2,3,14,15,170):
+    for i in (0,1,2,3,14,15,170,171,201):
         for h,r in CUTS:
             for m in (16,17):
                 if m not in base["plan"](h,r):
@@ -102,7 +102,7 @@ def controls(binary):
                   (170,4522688187541,1874396516057418)):
         _,_,peaks=parse(run(binary,i,16,22,6),i,16,22,6)
         need(any(u[3:]==[a,b] for u in peaks))
-    print("both endpoint controls verified")
+    print("endpoint and hit controls verified")
 
 
 def collect(end,binary,work,ref,certdir):
@@ -191,7 +191,7 @@ if __name__=="__main__":
             payload=(json.dumps(data,sort_keys=True,separators=(",",":"))+"\n").encode("ascii")
             opts.write.write_bytes(gzip.compress(payload,mtime=0))
         print("coverage",end,len(cases),"blocks",len(data["blocks"]))
-        for i,j in ((0,3),(3,15),(15,171)):
+        for i,j in ((0,3),(3,15),(15,171),(171,202)):
             part=data["summary"][i:j]
             if part:
                 print(i,len(part),[sum(row[c] for row in part) for c in range(4,8)])

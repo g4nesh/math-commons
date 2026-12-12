@@ -5,7 +5,8 @@ to the nonzero elements of $\mathbb F_4$ and raise $X$ to a positive
 integer power $k$ by cyclic convolution. Count zero as a coefficient
 value if it occurs.
 
-* **At 53 each power through $k=1612$ uses at least three values.**
+* **At 53 the coefficients take at least three values for every
+  $k\le8064$ and every prime-power exponent.**
 * **At 59 each power through $k=232$ uses at least three values.**
   When the windings are all even, a power using fewer than three
   values requires $3033169\mid k$.
@@ -38,13 +39,14 @@ At 53 the group modulo phase has order
 \[
             5\cdot53\cdot157\cdot1613\cdot2731\cdot8191.
 \]
-Its divisors below 1613 are $1,5,53,157,265,785$. Of these
+Its divisors below 8065 are $1,5,53,157,265,785,1613,2731$.
+Of these
 $1,5,53,265$ were [excluded together](shift-ratio.md#five-ratios-at-53)
 since they give order dividing five modulo phase and shift.
 
-## Enumerating orders 157 and 785
+## Enumerating orders 157, 785 and 1613
 
-For $d=157,785$, write $s=0$ to test order exactly $d$ modulo
+For $d=157,785,1613$, write $s=0$ to test order exactly $d$ modulo
 phase. The case $d=157,s=1$ tests order exactly 157 modulo
 phase and shift when the shift part is nontrivial. Indeed rotating
 the alphabet removes the phase and simultaneous doubling of sites
@@ -54,7 +56,7 @@ modulo 53, this makes a nontrivial shift equal to $Z$. Thus write
   T=Z^s g_d^j,\qquad
   g_d=(1+Z+Z^3)^{(2^{52}-1)/d},\qquad \gcd(j,d)=1.
 \]
-The [checker](shift-orders53.py) verifies both generator orders.
+The [checker](shift-orders53.py) verifies the three generator orders.
 When $s=0$ take the smallest exponent in each doubling orbit. All
 these orbits have size 52. When $s=1$ keep all 156 exponents.
 The order of $T$ modulo phase in that last case is $53\cdot157$.
@@ -82,8 +84,9 @@ rows meeting the necessary power ceiling of 108.
 | 157 | 0 | 3 of 3 | 27,930,313 | 7,389,643 | 104 | 0 |
 | 785 | 0 | 12 of 12 | 111,699,655 | 29,562,501 | 486 | 12 |
 | 157 | 1 | 156 of 156 | 1,451,312,074 | 383,975,678 | 6,528 | 62 |
+| 1613 | 0 | 31 of 31 | 288,519,420 | 76,357,712 | 1,298 | 8 |
 
-For every row at or below 108 the checker computes the required norm of a mate. The [norm certificates](shift-ratio.md#excluding-the-rows-below-the-ceiling) exclude all of these rows. Counting distinct norms gives 27 by the coprime divisor test, 1 by the quadratic norm test, 9 by the simultaneous projections.
+For every row at or below 108 the checker computes the required norm of a mate. The [norm certificates](shift-ratio.md#excluding-the-rows-below-the-ceiling) exclude all of these rows. Counting distinct norms gives 29 by the coprime divisor test, 1 by the quadratic norm test, 11 by the simultaneous projections.
 
 For example $d=785,s=0,j=3$ gives the balanced masks
 $637785749784243$ and $5639572514965580$ with peak between
@@ -150,26 +153,35 @@ by at least one of
 \[
                 785,\qquad1613,\qquad2731,\qquad8191 .
 \]
-Without shifts one can replace 785 by **41,605**. In particular
-**if $k$ is a power of a prime other than 1613, at least three
-coefficient values occur**.
+Without shifts, **at least two distinct primes divide the first
+exponent that uses fewer than three values**. More precisely, any
+such exponent $k$ is a multiple of at least one of
+\[
+\begin{gathered}
+41605,\quad 1613a \quad(a=5,53,157),\\
+bc\quad (b=5,53,157,1613,\quad c=2731,8191).
+\end{gathered}
+\]
+The smallest number here is $5\cdot1613=8065$. In particular every
+prime-power exponent uses at least three values.
 
 Indeed, let $d$ be the order modulo phase. The order modulo phase
-and shift is $d/\gcd(d,53)$, since the shifts give the unique
-subgroup of order 53 in the cyclic group modulo phase. If none
-of $1613,2731,8191$ divides $k$, a shifted match requires
-$d\mid5\cdot53\cdot157$. The exclusions above remove every divisor
-except $5\cdot53\cdot157=41605$. This gives both divisibility
-conditions.
+and shift is $d/\gcd(d,53)$, since shifts give the unique subgroup
+of order 53 in the cyclic group modulo phase. The exclusions at
+orders 1, 5 and 157 in this latter group imply the condition with
+shifts. Exact order 1613 modulo phase and shift may still arise
+from $d=53\cdot1613$.
 
-For an unshifted prime-power match $d$ must be a prime power too,
-and the group order is square-free. The factorization
-$2^{26}-1=3\cdot2731\cdot8191$ excludes both 2731 and 8191.
-For either choice of $d$, we have $T^{3d}=1$, so $T$ belongs to
-$\mathbb F_{2^{26}}$.
-Then $z=\rho+(1+T)^{-1}$ belongs to the same field, contradicting
-the [degree-52 condition](color-ratio53.md). This leaves 1613 as the only
-possible prime. It is unknown whether a pair realizes it.
+Without shifts we need $d\mid k$. The group order is square-free.
+If $d$ divides $2731\cdot8191$, then $T^{3d}=1$ and
+$2^{26}-1=3\cdot2731\cdot8191$ put $T$ in $\mathbb F_{2^{26}}$.
+So $z=\rho+(1+T)^{-1}$ belongs to the same field, contradicting the
+[degree-52 condition](color-ratio53.md). Hence a factor 2731 or
+8191 in $d$ requires another factor among $5,53,157,1613$.
+If neither occurs but $1613\mid d$, the order-1613 calculation
+forces at least one further factor. Otherwise $d$ divides
+$5\cdot53\cdot157=41605$ and every proper divisor has been
+excluded. These are necessary divisibility conditions only.
 
 ## Replay
 
@@ -179,9 +191,9 @@ records. Add `-mbmi2 -mpopcnt -mavx512f` to compile the vector path on a support
 
 ~~~sh
 set -eu
-python3 -IB shift-orders53.py --end 171 --compare shift-orders53.json.gz
+python3 -IB shift-orders53.py --end 202 --compare shift-orders53.json.gz
 D=$(mktemp -d)
 c++ -std=c++17 -O3 -DPERIOD53 -DORDER_LIST shift-ratio.cpp -o "$D/scan"
-python3 -IB shift-orders53.py --binary "$D/scan" --controls --end 171 \
+python3 -IB shift-orders53.py --binary "$D/scan" --controls --end 202 \
     --work "$D/records" --compare shift-orders53.json.gz
 ~~~
