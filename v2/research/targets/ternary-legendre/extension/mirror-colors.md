@@ -88,15 +88,17 @@ when $e=h$.
 
 ### Period 53
 
-The [completed groups](mirror-colors-53.json) cover 2,888,456 matched color masks
-in 2 of the 7 support classes. No claim about the other 5 classes follows from these groups.
+The [completed groups](mirror-colors-53.json) cover 5,777,064 matched color masks
+in 4 of the 7 support classes. No claim about the other 3 classes follows from these groups.
 The [direct controls](mirror-colors-53-audit.json) include both sizes for each covered group.
 
 | Support | Triples | With preimage | Soluble | Lifts | Balanced | Exact skew | Pairs |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 738835574146 | 984,537,648 | 737,665,810 | 3,563 | 14,684 | 1,412 | 14 | 0 |
 | 8976818252114 | 984,539,584 | 737,775,258 | 3,687 | 15,044 | 1,630 | 12 | 0 |
-| Total | 1,969,077,232 | 1,475,441,068 | 7,250 | 29,728 | 3,042 | 26 | 0 |
+| 81536280954894 | 985,192,632 | 738,256,067 | 3,716 | 15,256 | 1,470 | 10 | 0 |
+| 97001837431075 | 984,130,984 | 737,430,831 | 3,730 | 15,324 | 1,610 | 6 | 0 |
+| Total | 3,938,400,848 | 2,951,127,966 | 14,696 | 60,308 | 6,122 | 42 | 0 |
 
 The seven counters in each size record count eligible triples $(E,C,S)$,
 triples with a preimage, triples with a solution modulo four, all lifts,
@@ -137,8 +139,8 @@ Without a binary the main search rereads completed batches only.
 python3 -IB mirror-colors-summary.py mirror-colors-53.json --audit mirror-colors-53-audit.json --replay
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mpopcnt mirror-colors.cpp -o "$D/solve"
-python3 -IB mirror-colors.py "$D/work" 53 --supports 738835574146 8976818252114 \
+python3 -IB mirror-colors.py "$D/work" 53 --supports 738835574146 8976818252114 81536280954894 97001837431075 \
     --binary "$D/solve" --compare mirror-colors-53.json
-python3 -IB mirror-colors-audit.py "$D/work" 53 --supports 738835574146 8976818252114 \
+python3 -IB mirror-colors-audit.py "$D/work" 53 --supports 738835574146 8976818252114 81536280954894 97001837431075 \
     --compare mirror-colors-53-audit.json
 ~~~
