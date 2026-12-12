@@ -11,8 +11,8 @@ A reflected match gives the same bounds by conjugating and reversing
 the second word. Each row gives the same sum because their centered
 agreements and windings are opposite. No quotient weight restriction
 enters the argument. The [signed overlap calculation](shared-winding-bound.md)
-uses the same energy identity to sharpen the separate bounds on
-squared windings to 166 and 196.
+and [large-overlap checks](shared-winding-runs.md) use the same identity
+to bound the sums of squared windings by 156 and 194.
 
 ## An exact identity
 

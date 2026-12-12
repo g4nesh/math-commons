@@ -12,6 +12,9 @@ forces the agreement counts of each row to differ from their mean
 on **at least three** lags up to sign. This argument imposes no
 quotient weight restriction.
 
+The [refinement by consecutive runs](shared-winding-runs.md) lowers
+the bounds to 156 and 194 by revisiting six combinations of sizes.
+
 ## Three overlaps
 
 Use the [shared-color energy notation](shared-color-energy.md#an-exact-identity).
