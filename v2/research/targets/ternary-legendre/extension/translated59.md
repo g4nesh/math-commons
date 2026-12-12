@@ -4,7 +4,8 @@
 shifts, no whole color class in one row is a translate of any color
 class in the other.** Together with the [reflection exclusion](aligned59.md),
 this gives the same conclusion for every translation or reflection of the
-sites in this branch. The [multiplicative search](multiplier59.md) also excludes the nonidentity square multipliers.
+sites in this branch. The [multiplicative search](multiplier59.md) excludes
+the other 56 multipliers, so the conclusion holds for all affine maps.
 
 ## Determining two masks from one
 

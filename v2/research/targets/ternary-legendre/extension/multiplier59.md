@@ -7,9 +7,10 @@ and reflections are excluded by the [translation](translated59.md) and
 [reflection](aligned59.md) checks. For $s\ne\pm1$, the fixed point of the
 map is unique. A common translation puts it at zero.
 
-**All nonidentity square multipliers are excluded** in this branch.
-The nonsquare multipliers other than $-1$ remain under examination.
-The reduction and enumeration below apply to both types.
+**No affine map takes any whole color of one row to a color of the
+other row in this branch.** The search below excludes all 56 remaining
+multipliers, completing the argument with the two earlier checks.
+It requires both exceptional alignments to have the same shift.
 
 ## Reduction to one mask
 
@@ -115,6 +116,29 @@ give one mask $E$ for each triple in traversal order.
 | 36 | 41 | 851 |
 | 49 | 53 | 945 |
 
+The [nonsquare receipt](multiplier59-nonsquare.json) covers the 28
+nonsquares other than $-1$ through the 14 representatives below. Its
+112 cases give 95,560 canonical balanced triples. None has the required
+agreement counts. The [compressed lists](multiplier59-nonsquare-masks.json.gz)
+use the same format as for squares.
+
+| Representative | Inverse | Balanced triples |
+|---:|---:|---:|
+| 2 | 30 | 6,845 |
+| 6 | 10 | 6,915 |
+| 8 | 37 | 6,811 |
+| 11 | 43 | 6,637 |
+| 13 | 50 | 6,881 |
+| 14 | 38 | 6,787 |
+| 18 | 23 | 6,705 |
+| 24 | 32 | 6,821 |
+| 31 | 40 | 7,048 |
+| 33 | 34 | 6,760 |
+| 39 | 56 | 7,005 |
+| 42 | 52 | 6,781 |
+| 44 | 55 | 6,742 |
+| 47 | 54 | 6,822 |
+
 Each case row lists $|E|,a,b$, the sign of the leading cycle, the origin
 bit, and eight counters. These count recursion nodes, terminal spaces,
 assignments in those spaces, disjoint assignments, assignments with the
@@ -144,15 +168,25 @@ separately. Direct subset enumeration agrees with cutoffs 2 and 6 on
 160 cases including all five flag choices, giving 48 balanced triples.
 
 The square-multiplier lists give 12,342 exclusions at degree 2, another 232
-at degree 4 and the last four at degree 6. The first command checks these
-lists alone. The remaining steps repeat the search. A completed case is
-saved separately, checked against its parameters and reused on resumption.
+at degree 4 and the last four at degree 6. For nonsquares the counts
+at degrees 2, 4, 6 and 8 are 93,931, 1,591, 37 and 1 respectively.
+The last triple has $s=44$, $|E|=19$, and $E=27553778572523338$ in
+binary mask notation with the integer written in decimal. Its degree-8
+sum is 47 modulo 59. At lag 1 it gives 46 agreements instead of 38.
+
+The first two commands check the saved lists. The remaining steps repeat
+the search. A completed case is saved separately, checked against its
+parameters and reused on resumption.
 
 ~~~sh
 python3 -IB multiplier59-compact.py multiplier59-square.json multiplier59-square-masks.json.gz
+python3 -IB multiplier59-compact.py multiplier59-nonsquare.json multiplier59-nonsquare-masks.json.gz
 D=$(mktemp -d)
 c++ -std=c++17 -O3 -mpopcnt multiplier59.cpp -o "$D/search"
 python3 -IB multiplier59.py "$D/work" --binary "$D/search" --controls \
     --multipliers 3 4 5 7 9 16 19 21 22 25 27 29 36 49 --compare multiplier59-square.json
 python3 -IB multiplier59-compact.py multiplier59-square.json multiplier59-square-masks.json.gz --work "$D/work"
+python3 -IB multiplier59.py "$D/work" --binary "$D/search" \
+    --multipliers 2 6 8 11 13 14 18 24 31 33 39 42 44 47 --compare multiplier59-nonsquare.json
+python3 -IB multiplier59-compact.py multiplier59-nonsquare.json multiplier59-nonsquare-masks.json.gz --work "$D/work"
 ~~~

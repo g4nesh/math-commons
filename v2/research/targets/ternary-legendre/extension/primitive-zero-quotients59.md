@@ -79,7 +79,8 @@ coefficient vectors. For the other 522 choices the shifts differ, so
 [no reflected color match](color-norms59.md) is possible across the rows.
 The [equal-shift calculation](aligned59.md) excludes such a match for the
 other six choices as well. For those six, the [translation search](translated59.md)
-also excludes every translated match.
+and the [multiplier search](multiplier59.md) exclude every remaining
+affine color match.
 
 ## Two tests on physical rows
 
