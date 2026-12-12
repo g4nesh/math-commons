@@ -1,6 +1,6 @@
 # Identity autocorrelation modulo two at 59
 
-**Partial search.** The first 65,536 of 771,540 eligible indices have been checked, with no row meeting the power bound. The other 706,004 indices remain open.
+**Partial search.** The first 131,072 of 771,540 eligible indices have been checked, with no row meeting the power bound. The other 640,468 indices remain open.
 
 The test is on individual ternary words with multiplicities $19,20,20$
 and autocorrelation $H=1$ in the cyclic ring over $\mathbb F_4$.
@@ -92,7 +92,7 @@ We scan $0\le j\le (Q-1)/2$, including the fixed index, a total of
 
 | Eligible indices in order | Last $i$ | Trials | First even weight 20 or 40 | Balanced | Fixed by reversal up to shift | Peak at most 120 |
 |---:|---:|---:|---:|---:|---:|---:|
-| 65,536 | 535,725 | 298,172,678,144 | 8,672,912,633 | 16,444 | 0 | 0 |
+| 131,072 | 1,099,341 | 596,345,356,288 | 17,345,740,046 | 32,888 | 0 | 0 |
 
 The [receipt](unit-spectrum59.json.gz) records each balanced
 $(i,j)$, block counts and SHA-256 digests, both for the raw stream
@@ -103,7 +103,7 @@ lags 1 through 29. It verifies the odd parities and uses the
 [cosine formula](even-phase59.md#two-power-calculations) with
 absolute error at most $1711/2^{36}$ in power. It may stop on a
 frequency whose lower bound exceeds the smallest peak upper bound
-already seen. The smallest peak in the tested range lies between 142.1450739 and 142.1450740. The best upper bound came from $(i,j)=(433355,1058242)$ at frequency 12 with masks $A=487814296198329150$, $B=85688450208090240$.
+already seen. The smallest peak in the tested range lies between 129.3132896 and 129.3132898. The best upper bound came from $(i,j)=(580523,2262366)$ at frequency 43 with masks $A=162207200941057660$, $B=413945271523819600$.
 
 ## Verification
 
@@ -122,10 +122,10 @@ execution add `-mavx512f -mavx512vpopcntdq -mvpclmulqdq -mavx512vbmi2` on a supp
 
 ~~~sh
 set -eu
-python3 -IB unit-spectrum59.py --end 65536 --compare unit-spectrum59.json.gz
+python3 -IB unit-spectrum59.py --end 131072 --compare unit-spectrum59.json.gz
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mpclmul -mpopcnt unit-spectrum59.cpp -o "$D/scan"
 python3 -IB unit-spectrum59.py --binary "$D/scan" --controls
-python3 -IB unit-spectrum59.py --binary "$D/scan" --end 65536 \
+python3 -IB unit-spectrum59.py --binary "$D/scan" --end 131072 \
     --work "$D/work" --compare unit-spectrum59.json.gz
 ~~~
