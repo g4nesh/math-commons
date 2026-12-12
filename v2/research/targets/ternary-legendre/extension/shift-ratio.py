@@ -13,10 +13,11 @@ spec=runpy.run_path(str(HERE/"one-split-spectrum.py"))
 SCALE=1<<36
 
 
-def configure(period,graphs=None):
-    global P,W,J,RHO,GRAPHS,CUTS
+def configure(period,graphs=None,weight=None):
+    global P,W,J,RHO,GRAPHS,CUTS,TRACE_ONE
     P=period
     W=P//3
+    TRACE_ONE=(period==53 or weight is not None)
     J=(1<<P)-1
     if P==53:
         RHO=3697175711994157
@@ -28,7 +29,11 @@ def configure(period,graphs=None):
         GRAPHS=(539929810981275630,385659912259913130,128469691799003448)
         CUTS=((18,24),(17,24))
     if graphs is not None:
-        need(P==53)
+        if weight is not None:
+            need(P==59 and weight in (19,20))
+            W=weight
+        else:
+            need(P==53)
         GRAPHS=tuple(graphs)
     roots.cache_clear()
     complement_norm.cache_clear()
@@ -81,7 +86,7 @@ def ratios():
 
 
 def peak(mode,A,B):
-    need(0<A<J and 0<B<J and not A&B and A.bit_count()==W and B.bit_count()==(W+1))
+    need(0<A<J and 0<B<J and not A&B and A.bit_count()==W and B.bit_count()==P//3+1)
     expected=0
     for j in range(P):
         if (A>>j)&1:
@@ -91,12 +96,12 @@ def peak(mode,A,B):
     need(B==expected)
     word=tuple(0 if A>>j&1 else 1 if B>>j&1 else 2 for j in range(P))
     pos=spec["directed"](P,word)
-    if P==59:
+    if not TRACE_ONE:
         need(all(m%2==1 and (f-g)%6==0 for m,f,g in pos))
     else:
         for s,(m,f,g) in enumerate(pos,1):
             rot=((A<<s)&J)^(A>>(P-s))
-            need((f-g)%3==0 and (A&rot).bit_count()%2==m%2)
+            need((f-g)%3==0 and ((A&rot).bit_count()+W+1)%2==m%2)
     scale=spec["SCALE"]
     table=spec["physical_grid"](P)
     vals=[P*scale+sum(q*table[(3*k*s+P*d)%(3*P)]

@@ -9,7 +9,8 @@ value if it occurs.
   $k\le8064$ and every prime-power exponent.**
 * **At 59 each power through $k=232$ uses at least three values.**
   When the windings are all even, a power using fewer than three
-  values requires $3033169\mid k$.
+  values requires $3033169\mid k$. The [order-233 search](shift-order233.md)
+  treats the next exponent without a shift.
 
 With a shift allowed, no primitive match of the word and its coefficient conjugate is possible for $1\le k<785$ at 53. The only orders below 785 modulo phase and shift are $1,5,157$, now excluded.
 

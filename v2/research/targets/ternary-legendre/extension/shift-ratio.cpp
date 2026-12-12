@@ -16,11 +16,16 @@ constexpr int P=53;
 #else
 constexpr int P=59;
 #endif
+#ifdef MAJORITY
+static_assert(P==59);
+constexpr int W=20;
+#else
 constexpr int W=P/3;
+#endif
+constexpr int ERROR_BOUND=W==20 ? 80 : 78;
 constexpr U J=(U(1)<<P)-1;
 #if defined(ORDER_LIST)
-static_assert(P==53);
-constexpr int ORDER_COUNT=202;
+constexpr int ORDER_COUNT=P==53 ? 202 : 4;
 U graph[ORDER_COUNT];
 #elif defined(PERIOD53)
 constexpr U graph[5]={6887180205622392,1183040520326390,8981981161183744,
@@ -101,7 +106,7 @@ struct Search {
     }
     void check(U A,U B) {
         disjoint++;
-        if(wt(B)!=W+1)return;
+        if(wt(B)!=P/3+1)return;
         balanced++;
         hash+=A*(B+1);
         for(int k=1;k<P;k++) {
@@ -109,7 +114,7 @@ struct Search {
             for(U x=A;x;x&=x-1) z+=w[0][k][__builtin_ctzll(x)];
             for(U y=B;y;y&=y-1) z+=w[1][k][__builtin_ctzll(y)];
             Wide norm=Wide(z.x)*z.x+Wide(z.y)*z.y;
-            if(norm>Wide(2*(P+1)+12)*S*S+2*78*12*S+78*78) {discard[k]++;return;}
+            if(norm>Wide(2*(P+1)+12)*S*S+2*ERROR_BOUND*12*S+ERROR_BOUND*ERROR_BOUND) {discard[k]++;return;}
         }
         survivors++;
         std::cout<<"H "<<A<<" "<<B<<"\n";
@@ -183,7 +188,7 @@ int main(int argc,char** argv) {
     int mode=std::stoi(argv[1]);
 #ifdef ORDER_LIST
     need(mode>=0 && mode<ORDER_COUNT);
-    need(bool(std::cin>>graph[mode]) && graph[mode]<J && wt(graph[mode])==26);
+    need(bool(std::cin>>graph[mode]) && graph[mode]<J && wt(graph[mode])==(P==53 ? 26 : 30));
 #endif
     waves();
     Search s(mode,std::stoi(argv[2]),std::stoi(argv[3]),std::stoi(argv[4]));
