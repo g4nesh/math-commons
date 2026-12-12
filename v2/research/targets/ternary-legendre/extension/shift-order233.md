@@ -11,7 +11,7 @@ We test **exact order 233 modulo phase**, with no shift. By the
 this is the first order left to check for a convolution power with
 at most two values.
 
-**Partial coverage.** The case $w=19$, $j=1$ is excluded. The other seven weight and ratio combinations remain open.
+**Partial coverage.** The first 4 of the eight weight and ratio combinations are excluded. The other 4 combinations remain open.
 
 ## Four ratios and two weights
 
@@ -74,21 +74,24 @@ the norm required of a partner.
 | $w$ | $j$ | Disjoint | Balanced | At most 132 | At most 120 |
 |---:|---:|---:|---:|---:|---:|
 | 19 | 1 | 90,357,529 | 22,671,159 | 64 | 0 |
+| 19 | 3 | 90,356,352 | 22,674,288 | 68 | 2 |
+| 19 | 7 | 90,362,687 | 22,675,029 | 88 | 2 |
+| 19 | 17 | 90,347,893 | 22,666,191 | 68 | 0 |
 
-None of the recorded rows meets the necessary ceiling.
+All the retained rows with powers at most 120 fail the [necessary partner tests](shift-ratio.md#excluding-the-rows-below-the-ceiling). Counting distinct norms gives 2 by coprime divisors.
 
 ## Replay
 
-The [receipt](shift-order233.json.gz) includes 25 raw blocks and the norm certificates.
+The [receipt](shift-order233.json.gz) includes 100 raw blocks and the norm certificates.
 Check it with the first command. The rest repeat both cuts with direct
 controls on the largest head counts. Add `-mbmi2 -mpopcnt -mavx512f`
 for the vector path on a supporting processor.
 
 ~~~sh
 set -eu
-python3 -IB shift-order233.py --end 1 --compare shift-order233.json.gz
+python3 -IB shift-order233.py --end 4 --compare shift-order233.json.gz
 D=$(mktemp -d)
 c++ -std=c++17 -O3 -DORDER_LIST shift-ratio.cpp -o "$D/a19"
 c++ -std=c++17 -O3 -DORDER_LIST -DMAJORITY shift-ratio.cpp -o "$D/a20"
-python3 -IB shift-order233.py --binary "$D/a19" "$D/a20" --controls --work "$D/work" --end 1 --compare shift-order233.json.gz
+python3 -IB shift-order233.py --binary "$D/a19" "$D/a20" --controls --work "$D/work" --end 4 --compare shift-order233.json.gz
 ~~~
