@@ -30,9 +30,9 @@ compares all counters and balanced lists.
 
 | Period | Operators | Supports | Labeled | Representatives | Fixed | Trace passes | Both nonzero | Balanced | Exact skew | Pairs |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [53](rotation9-53.json.gz) | 218 of 323 | 18,228,146,300 | 89,700,707,942,300 | 9,115,702,700 | 3,259,100 | 350,397,936,019 | 1,130,400 | 35,575 | 0 | 0 |
+| [53](rotation9-53.json.gz) | 228 of 323 | 19,064,299,800 | 93,815,419,315,800 | 9,533,854,200 | 3,408,600 | 366,470,976,837 | 1,182,524 | 37,168 | 0 | 0 |
 
-At 53 the 218 operators represent 266 shifts before quotienting by dilation. No period-59 operator is included yet.
+At 53 the 228 operators represent 276 shifts before quotienting by dilation. No period-59 operator is included yet.
 
 The operator list follows the [shift plan](translate13.md#the-shifted-operators).
 At 53 the support with five representative shifts comes first, then
@@ -57,10 +57,10 @@ totals are 8,140 jointly nonzero results, 1,700 balanced words and
 
 ~~~sh
 set -eu
-python3 -IB rotation9.py 53 --end 218 --compare rotation9-53.json.gz
+python3 -IB rotation9.py 53 --end 228 --compare rotation9-53.json.gz
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mavx512f -mavx512vpopcntdq -mbmi2 -mpopcnt rotation9.cpp -o "$D/check"
-python3 -IB rotation9.py 53 --end 218 --binary "$D/check" --controls --work "$D/work" --compare rotation9-53.json.gz
+python3 -IB rotation9.py 53 --end 228 --binary "$D/check" --controls --work "$D/work" --compare rotation9-53.json.gz
 ~~~
 
 The hardware flags are optional on machines without the corresponding
