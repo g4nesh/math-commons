@@ -81,9 +81,9 @@ rows meeting the necessary power ceiling of 108.
 |---:|---:|---:|---:|---:|---:|---:|
 | 157 | 0 | 3 of 3 | 27,930,313 | 7,389,643 | 104 | 0 |
 | 785 | 0 | 12 of 12 | 111,699,655 | 29,562,501 | 486 | 12 |
-| 157 | 1 | 40 of 156 | 372,242,983 | 98,483,553 | 1,648 | 16 |
+| 157 | 1 | 56 of 156 | 521,158,448 | 137,892,862 | 2,270 | 24 |
 
-For every row at or below 108 the checker computes the required norm of a mate. The [norm certificates](shift-ratio.md#excluding-the-rows-below-the-ceiling) exclude all of these rows. Counting distinct norms gives 11 by the coprime divisor test, 1 by the quadratic norm test, 2 by the simultaneous projections.
+For every row at or below 108 the checker computes the required norm of a mate. The [norm certificates](shift-ratio.md#excluding-the-rows-below-the-ceiling) exclude all of these rows. Counting distinct norms gives 14 by the coprime divisor test, 1 by the quadratic norm test, 3 by the simultaneous projections.
 
 For example $d=785,s=0,j=3$ gives the balanced masks
 $637785749784243$ and $5639572514965580$ with peak between
@@ -151,9 +151,9 @@ records. Add `-mbmi2 -mpopcnt -mavx512f` to compile the vector path on a support
 
 ~~~sh
 set -eu
-python3 -IB shift-orders53.py --end 55 --compare shift-orders53.json.gz
+python3 -IB shift-orders53.py --end 71 --compare shift-orders53.json.gz
 D=$(mktemp -d)
 c++ -std=c++17 -O3 -DPERIOD53 -DORDER_LIST shift-ratio.cpp -o "$D/scan"
-python3 -IB shift-orders53.py --binary "$D/scan" --controls --end 55 \
+python3 -IB shift-orders53.py --binary "$D/scan" --controls --end 71 \
     --work "$D/records" --compare shift-orders53.json.gz
 ~~~
