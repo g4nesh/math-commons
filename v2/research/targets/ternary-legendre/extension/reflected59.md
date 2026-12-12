@@ -2,7 +2,7 @@
 
 The [minimum quotient calculation](hermitian59.md) supplies four binary masks up to shifts, dilations and scalar multiplication. Here a reflection means a symmetry **within a single color of one row**. A [reflection taking a color to the other row](color-norms59.md) is a separate condition.
 
-**If the quotient has weight 13, neither row can have a reflection-symmetric deficient color.** The [19-site inventory](reflected59-inventory-19.json) gives 197,336 cases after the input and output checks. All have been tested. The [20-site inventory](reflected59-inventory-20.json) gives 1,551,823 majority-color cases. The [majority-color results](#majority-color-results) exclude three of the four quotient classes.
+**If the quotient has weight 13, every color of either row has trivial affine stabilizer.** The [19-site inventory](reflected59-inventory-19.json) gives 197,336 cases after the input and output checks. All have been tested. The [20-site inventory](reflected59-inventory-20.json) gives 1,551,823 majority-color cases. The [majority-color results](#majority-color-results) exclude all of them.
 
 ## Marking a color
 
@@ -45,13 +45,19 @@ The [finalist checker](reflected59-finalists.py) reads each ordered stream, chec
 
 ## Majority-color results
 
-The [majority receipt](reflected59-20.json) covers 1,162,835 of 1,551,823 systems. The independent join checks all [75 masks](reflected59-20-finalists.json) with a filling through lag 8. The seven fillings reaching lag 9 fail at lag 10. This excludes a reflected majority color for the first three representatives. The 388,988 systems for the fourth representative remain outside this receipt.
+The [majority receipt](reflected59-20.json) covers all 1,551,823 systems. The independent join checks all [97 masks](reflected59-20-finalists.json) with a filling through lag 8. The seven fillings reaching lag 9 fail at lag 10. This excludes a reflected majority color for every representative.
 
 | Support | Assignments | Correct sizes in both rows | Through lag 8 | Through lag 9 | Through lag 10 |
 |---:|---:|---:|---:|---:|---:|
 | 42147678219 | 203,119,132,672 | 25,539,051,964 | 22 | 2 | 0 |
 | 152950555145 | 203,359,780,864 | 25,570,578,356 | 23 | 1 | 0 |
 | 558568772617 | 203,189,911,552 | 25,547,754,044 | 30 | 4 | 0 |
+| 562658353245 | 203,946,459,136 | 25,642,322,798 | 22 | 0 | 0 |
+| **Total** | **813,615,284,224** | **102,299,707,162** | **97** | **7** | **0** |
+
+## Affine stabilizers
+
+A nontrivial translation has a single orbit, so it cannot preserve a color of size 19 or 20. Any affine map with multiplier different from 1 has a unique fixed point. With that point as origin it acts by multiplication. A multiplier of even order has a power equal to $-1$, which would give a reflection preserving the same color. The only remaining nontrivial order divides 58 and is odd, hence is 29. Its orbits have sizes 1, 29 and 29, and no union has size 19 or 20. This proves the stabilizer claim.
 
 ## Checks and reproduction
 
@@ -82,11 +88,11 @@ python3 -IB reflected59.py "$D/cases" 19 --solver "$D/solve" --audit "$D/check" 
 python3 -IB reflected59-finalists.py reflected59-19.json "$D/check" --work "$D/cases" --compare reflected59-19-finalists.json
 ~~~
 
-To replay the covered majority-color systems, use the same directory and the following selection.
+To replay all majority-color systems, use the same directory.
 
 ~~~sh
 python3 -IB reflected59-check.py reflected59-19.json reflected59-20.json
-python3 -IB reflected59.py "$D/cases" 20 --supports 42147678219 152950555145 558568772617 \
+python3 -IB reflected59.py "$D/cases" 20 \
     --solver "$D/solve" --audit "$D/check" --compare reflected59-20.json
 python3 -IB reflected59-finalists.py reflected59-20.json "$D/check" --work "$D/cases" --compare reflected59-20-finalists.json
 ~~~
