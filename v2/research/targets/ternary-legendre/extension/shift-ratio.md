@@ -1,7 +1,7 @@
 # Comparing a word with its own coefficient conjugate
 
 At period **53**, for either word $X$ of a ternary Legendre pair and
-any $1\le k<157$, the equality
+any $1\le k<785$, the equality
 \[
             \overline X^{\,k}=\lambda Z^s X^k
 \]
@@ -67,8 +67,13 @@ shifts has order
 \[
         \frac{2^{52}-1}{3\cdot53}=5\cdot157\cdot1613\cdot2731\cdot8191 .
 \]
-Thus for $1\le k<157$ it suffices to exclude $T^5$ in that subgroup.
-Rotate the letters to remove the scalar from $T^5$. Then $T$ is a
+For $1\le k<157$ it suffices to exclude $T^5$ in that subgroup.
+The only other possible order below 785 is 157. The
+[order-157 computation](shift-orders53.md#enumerating-orders-157-and-785)
+excludes both trivial and nontrivial shift in that case.
+
+For the orders dividing five, rotate the letters to remove the
+scalar from $T^5$. Then $T$ is a
 shift times a fifth root of unity. A trivial shift puts $T$, hence
 $z$, in the field of order 16, impossible by the
 [degree-52 result](color-ratio53.md). Normalize the shift to 1

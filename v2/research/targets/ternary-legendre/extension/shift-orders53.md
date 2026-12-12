@@ -10,7 +10,7 @@ value if it occurs.
   When the windings are all even, a power using fewer than three
   values requires $3033169\mid k$.
 
-With a shift allowed at 53, the [bound through 156](shift-ratio.md) still applies. Both zero-shift rows of the table are complete. The nontrivial shift case of order 157 remains open.
+With a shift allowed, no primitive match of the word and its coefficient conjugate is possible for $1\le k<785$ at 53. The only orders below 785 modulo phase and shift are $1,5,157$, now excluded.
 
 ## Testing the number of values
 
@@ -81,9 +81,9 @@ rows meeting the necessary power ceiling of 108.
 |---:|---:|---:|---:|---:|---:|---:|
 | 157 | 0 | 3 of 3 | 27,930,313 | 7,389,643 | 104 | 0 |
 | 785 | 0 | 12 of 12 | 111,699,655 | 29,562,501 | 486 | 12 |
-| 157 | 1 | 136 of 156 | 1,265,750,949 | 334,903,699 | 5,672 | 56 |
+| 157 | 1 | 156 of 156 | 1,451,312,074 | 383,975,678 | 6,528 | 62 |
 
-For every row at or below 108 the checker computes the required norm of a mate. The [norm certificates](shift-ratio.md#excluding-the-rows-below-the-ceiling) exclude all of these rows. Counting distinct norms gives 24 by the coprime divisor test, 1 by the quadratic norm test, 9 by the simultaneous projections.
+For every row at or below 108 the checker computes the required norm of a mate. The [norm certificates](shift-ratio.md#excluding-the-rows-below-the-ceiling) exclude all of these rows. Counting distinct norms gives 27 by the coprime divisor test, 1 by the quadratic norm test, 9 by the simultaneous projections.
 
 For example $d=785,s=0,j=3$ gives the balanced masks
 $637785749784243$ and $5639572514965580$ with peak between
@@ -143,6 +143,34 @@ $335173$, $427646016158061073067953$ and $1556194642100904112139774191$.
 Of eight choices, two pass both Eisenstein residues. Two pass the
 quadratic test on its own. The two sets are disjoint.
 
+## Restrictions beyond the first exponents
+
+At period 53 a match allowing shifts requires $k$ to be divisible
+by at least one of
+\[
+                785,\qquad1613,\qquad2731,\qquad8191 .
+\]
+Without shifts one can replace 785 by **41,605**. In particular
+**if $k$ is a power of a prime other than 1613, at least three
+coefficient values occur**.
+
+Indeed, let $d$ be the order modulo phase. The order modulo phase
+and shift is $d/\gcd(d,53)$, since the shifts give the unique
+subgroup of order 53 in the cyclic group modulo phase. If none
+of $1613,2731,8191$ divides $k$, a shifted match requires
+$d\mid5\cdot53\cdot157$. The exclusions above remove every divisor
+except $5\cdot53\cdot157=41605$. This gives both divisibility
+conditions.
+
+For an unshifted prime-power match $d$ must be a prime power too,
+and the group order is square-free. The factorization
+$2^{26}-1=3\cdot2731\cdot8191$ excludes both 2731 and 8191.
+For either choice of $d$, we have $T^{3d}=1$, so $T$ belongs to
+$\mathbb F_{2^{26}}$.
+Then $z=\rho+(1+T)^{-1}$ belongs to the same field, contradicting
+the [degree-52 condition](color-ratio53.md). This leaves 1613 as the only
+possible prime. It is unknown whether a pair realizes it.
+
 ## Replay
 
 The first command checks the stored records. The second run
@@ -151,9 +179,9 @@ records. Add `-mbmi2 -mpopcnt -mavx512f` to compile the vector path on a support
 
 ~~~sh
 set -eu
-python3 -IB shift-orders53.py --end 151 --compare shift-orders53.json.gz
+python3 -IB shift-orders53.py --end 171 --compare shift-orders53.json.gz
 D=$(mktemp -d)
 c++ -std=c++17 -O3 -DPERIOD53 -DORDER_LIST shift-ratio.cpp -o "$D/scan"
-python3 -IB shift-orders53.py --binary "$D/scan" --controls --end 151 \
+python3 -IB shift-orders53.py --binary "$D/scan" --controls --end 171 \
     --work "$D/records" --compare shift-orders53.json.gz
 ~~~
