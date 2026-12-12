@@ -97,8 +97,8 @@ $t$ of odd order, put
 Then **$r>h/750$**, so two majority masks have symmetric difference
 greater than $h/375$. At 53 and 59 this inequality and integrality
 alone give at least two sites for the two majority masks.
-The quantitative improvement applies to longer words. At 53 the
-[one-replacement calculation](majority-one.md) raises the lower
+The quantitative improvement applies to longer words. At both
+periods the [one-replacement calculation](majority-one.md) raises the lower
 bound on the symmetric difference to four.
 
 Let $D=E-F$, $R=F-(E+t)$ in indicator notation and $c=e^{i\pi/3}$.

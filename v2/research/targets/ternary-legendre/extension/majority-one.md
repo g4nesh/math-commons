@@ -1,13 +1,13 @@
 # Majority masks differing from translates by one replacement
 
-At period 53 let $E,F$ be the two majority masks in **one row** of a
+At period 53 or 59 let $E,F$ be the two majority masks in **one row** of a
 ternary Legendre pair. For every shift $t$,
 \[
    |F\mathbin{\triangle}(E+t)|\ge 4 .
 \]
 This needs no restriction on the mate or on the quotient. In fact the
-same bound holds for any word with counts $(17,18,18)$ satisfying the
-individual power ceiling. The [odd-order bound](majority-translation.md)
+same bound holds for any word with counts $(h-1,h,h)$ satisfying the
+individual power ceiling at either period, where $h=(p+1)/3$. The [odd-order bound](majority-translation.md)
 rules out equality of the masks. The calculation here excludes a
 symmetric difference of two. The comparison is within one word, so it
 does not imply a distance bound between words.
@@ -104,6 +104,7 @@ rows, summing $E$ and $F$ directly.
 | 11 | 35 | 120 | 36 | 8 | 8 |
 | 17 | 462 | 2,520 | 129 | 4 | 4 |
 | [53](majority-one-53.json) | 4,537,567,650 | 79,342,611,480 | 39 | 0 | 0 |
+| [59](majority-one-59.json) | 68,923,264,410 | 1,343,120,024,400 | 18 | 0 | 0 |
 
 At 5, 11 and 17 the driver also generates every subset of the required
 size containing $p-1$, tries every nonzero $v$ and checks disjointness,
@@ -114,7 +115,7 @@ of survivors. A passing word need not have a mate.
 
 The receipt records the two list lengths, block boundaries, counts,
 surviving rows and a digest of the executable output for each block.
-The first command checks the receipt structure, source and coordinate
+The first two checks verify receipt structure, source and coordinate
 hashes, counts and any final rows. The compiled replay checks coverage
 by repeating the search. Each finished block can be resumed with the
 same executable and working directory.
@@ -122,6 +123,7 @@ same executable and working directory.
 ~~~sh
 set -eu
 python3 -IB majority-one.py 53 --compare majority-one-53.json
+python3 -IB majority-one.py 59 --compare majority-one-59.json
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mpopcnt majority-one.cpp -o "$D/scan"
 for p in 5 11 17
@@ -130,4 +132,6 @@ do
 done
 python3 -IB majority-one.py 53 --binary "$D/scan" --work "$D/work" \
     --compare majority-one-53.json
+python3 -IB majority-one.py 59 --binary "$D/scan" --work "$D/work" \
+    --compare majority-one-59.json
 ~~~
