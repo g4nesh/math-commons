@@ -1,0 +1,101 @@
+# When can a convolution power use only two values?
+
+For a word $X$ of a ternary Legendre pair reduce the three letters
+to the nonzero elements of $\mathbb F_4$ and raise $X$ to a positive
+integer power $k$ by cyclic convolution. Count zero as a coefficient
+value if it occurs.
+
+* **At 53 each power through $k=784$ uses at least three values.**
+* **At 59 each power through $k=232$ uses at least three values.**
+  When the windings are all even, a power using fewer than three
+  values requires $3033169\mid k$.
+
+With a shift allowed at 53, the [bound through 156](shift-ratio.md) still applies. The zero-shift result uses all three order-157 cases. Order 785 is still open.
+
+## Testing the number of values
+
+Use the two [primitive evaluations](shift-ratio.md#primitive-evaluations)
+$X_+,X_-$ and their ratio $T=X_-/X_+$. Both evaluations are nonzero.
+The map $x\mapsto\bar x+\lambda x=x^2+\lambda x$ on $\mathbb F_4$
+is binary linear with kernel $\{0,\lambda\}$ for $\lambda\ne0$.
+Its fibers each have size two. A list using at most two distinct
+values lies in one fiber for some $\lambda$, by taking the difference
+of the values if there are two.
+
+Apply this to the coefficients of $X^k$. The test is whether
+$\overline{X^k}+\lambda X^k$ is constant **as a coefficient list**,
+that is, a scalar multiple of $J=1+Z+\cdots+Z^{p-1}$. Equivalently it
+vanishes on both primitive factors. With $\lambda$ represented by
+$\rho^i$ on the first factor, this asks that $T^k=\rho^i$ and
+$T^{-k}=\rho^{-i}$, two equivalent conditions. In particular the
+first power using at most two values is exactly the order of $T$
+modulo the phases. No shift is allowed. At 59 the claims follow
+from the [stronger test allowing shifts](shift-ratio.md). In
+particular, order 59 modulo phase would already be trivial modulo
+phase and shift.
+
+At 53 the group modulo phase has order
+\[
+            5\cdot53\cdot157\cdot1613\cdot2731\cdot8191.
+\]
+Its divisors below 1613 are $1,5,53,157,265,785$. Of these
+$1,5,53,265$ were [excluded together](shift-ratio.md#five-ratios-at-53)
+since they give order dividing five modulo phase and shift.
+
+## Enumerating orders 157 and 785
+
+For $d=157,785$, write $s=0$ to test order exactly $d$ modulo
+phase. The case $d=157,s=1$ tests order exactly 157 modulo
+phase and shift when the shift part is nontrivial. Indeed rotating
+the alphabet removes the phase and simultaneous doubling of sites
+and coefficient conjugation squares $T$. Since 2 is primitive
+modulo 53, this makes a nontrivial shift equal to $Z$. Thus write
+\[
+  T=Z^s g_d^j,\qquad
+  g_d=(1+Z+Z^3)^{(2^{52}-1)/d},\qquad \gcd(j,d)=1.
+\]
+The [checker](shift-orders53.py) verifies both generator orders.
+When $s=0$ take the smallest exponent in each doubling orbit. All
+these orbits have size 52. When $s=1$ keep all 156 exponents.
+The order of $T$ modulo phase in that last case is $53\cdot157$.
+
+Use the [period-53 ratio reduction](shift-ratio.md#five-ratios-at-53).
+In every case $TT^*=1$, so $z=\rho+(1+T)^{-1}$ satisfies
+$z+z^*=1$. Winding parity forces the first mask $A$ to be
+deficient. The even lift of $z$ gives the second mask by binary
+convolution with $A$. Its 26 bits select one from each opposite
+pair of sites since $z+z^*=1$ lifts to $J+1$.
+
+## Coverage
+
+Cases are in the order of the table and then by increasing $j$.
+The [records](shift-orders53.json.gz) use zero-based indices and
+include $(d,s,j)$, the lift of $z$, counts and raw blocks. Each
+case covers 609,599,676,595 translation classes of 17-sets before
+disjointness. Two cuts of the [scanner](shift-ratio.cpp) must agree
+on the disjoint count, balanced count, checksum, rejection counts
+and every row at the relaxed bound of 120. The final column counts
+rows meeting the necessary power ceiling of 108.
+
+| $d$ | $s$ | Cases | Disjoint | Balanced | At most 120 | At most 108 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 157 | 0 | 3 of 3 | 27,930,313 | 7,389,643 | 104 | 0 |
+| 785 | 0 | 1 of 12 | 9,306,237 | 2,458,697 | 56 | 0 |
+| 157 | 1 | 0 of 156 | — | — | — | — |
+
+No row in the checked cases meets the power ceiling.
+
+## Replay
+
+The first command checks the stored records. The second run
+includes fresh enumeration and compares the output with those
+records. Add `-mbmi2 -mpopcnt -mavx512f` to compile the vector path on a supporting CPU.
+
+~~~sh
+set -eu
+python3 -IB shift-orders53.py --end 4 --compare shift-orders53.json.gz
+D=$(mktemp -d)
+c++ -std=c++17 -O3 -DPERIOD53 -DORDER_LIST shift-ratio.cpp -o "$D/scan"
+python3 -IB shift-orders53.py --binary "$D/scan" --controls --end 4 \
+    --work "$D/records" --compare shift-orders53.json.gz
+~~~

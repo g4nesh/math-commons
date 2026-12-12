@@ -1,4 +1,4 @@
-// Periods 53 and 59. Quotients of the two primitive evaluations differing by a scalar shift.
+// Periods 53 and 59. Ratios of the two primitive evaluations.
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -18,7 +18,10 @@ constexpr int P=59;
 #endif
 constexpr int W=P/3;
 constexpr U J=(U(1)<<P)-1;
-#ifdef PERIOD53
+#if defined(ORDER_LIST)
+static_assert(P==53);
+U graph[171];
+#elif defined(PERIOD53)
 constexpr U graph[5]={6887180205622392,1183040520326390,8981981161183744,
                       3350153753536010,2526864980240442};
 #else
@@ -69,7 +72,7 @@ struct Search {
     std::vector<U> avec,bvec;
     std::vector<unsigned> offset,start;
     Search(int mode_,int h_,int r_,int m_):mode(mode_),h(h_),l(P-r_-h_),r(r_),m(m_) {
-        need(0<=mode && mode<(P==53?5:3) && 14<=h && h<=20 && 21<=r && r<=25 && 1<=m && m<=std::min(h,W));
+        need(0<=mode && mode<int(sizeof(graph)/sizeof(*graph)) && 14<=h && h<=20 && 21<=r && r<=25 && 1<=m && m<=std::min(h,W));
         for(int i=0;i<P;i++) col[i]=rotate(graph[mode],i);
         prefix(0,0,0,0);
         middle(0,0,0,0);
@@ -176,7 +179,12 @@ struct Search {
 
 int main(int argc,char** argv) {
     need(argc==7);
+    int mode=std::stoi(argv[1]);
+#ifdef ORDER_LIST
+    need(mode>=0 && mode<171);
+    need(bool(std::cin>>graph[mode]) && graph[mode]<J && wt(graph[mode])==26);
+#endif
     waves();
-    Search s(std::stoi(argv[1]),std::stoi(argv[2]),std::stoi(argv[3]),std::stoi(argv[4]));
+    Search s(mode,std::stoi(argv[2]),std::stoi(argv[3]),std::stoi(argv[4]));
     s.run(std::stoul(argv[5]),std::stoul(argv[6]));
 }

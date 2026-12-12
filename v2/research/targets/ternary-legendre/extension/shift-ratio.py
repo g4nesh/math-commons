@@ -13,7 +13,7 @@ spec=runpy.run_path(str(HERE/"one-split-spectrum.py"))
 SCALE=1<<36
 
 
-def configure(period):
+def configure(period,graphs=None):
     global P,W,J,RHO,GRAPHS,CUTS
     P=period
     W=P//3
@@ -27,6 +27,9 @@ def configure(period):
         RHO=420134283961986372
         GRAPHS=(539929810981275630,385659912259913130,128469691799003448)
         CUTS=((18,24),(17,24))
+    if graphs is not None:
+        need(P==53)
+        GRAPHS=tuple(graphs)
     roots.cache_clear()
     complement_norm.cache_clear()
     plan.cache_clear()

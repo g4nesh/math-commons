@@ -26,6 +26,8 @@ of $k$th powers with $X$ up to phase and shift. In particular the
 cannot occur in both orientations. Conjugating a single word need
 not preserve the pair condition.
 
+Without a shift the test characterizes convolution powers with at most two coefficient values. The [order calculation](shift-orders53.md) gives a stronger bound in that setting at 53.
+
 ## Primitive evaluations
 
 For $p=53$ or 59 use $K=\mathbb F_2[Z]/(1+Z+\cdots+Z^{p-1})$
