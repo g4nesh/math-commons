@@ -2,7 +2,7 @@
 
 At lengths 53 and 59, suppose the words of a ternary Legendre pair differ at
 exactly five sites after an alignment preserving the pair equations.
-**The five sites cannot fit in five consecutive slots of a cyclic
+**The five sites cannot fit in six consecutive slots of a cyclic
 arithmetic progression with any nonzero step.** The
 [shared-color calculation](common-color-five.md) also excludes five
 changes involving just two letters on arbitrary supports. The case
@@ -21,6 +21,7 @@ the additive congruence before composition or exact correlation checks.
 | Diameter | Classes | Labeled supports at 53 | At 59 | Templates per period | Mixed per period | Modular matches at 53 | At 59 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | [4](five-progressions-4.json) | 1 | 1,378 | 1,711 | 109 | 103 | 0 | 0 |
+| [5](five-progressions-5.json) | 2 | 5,512 | 6,844 | 410 | 390 | 0 | 0 |
 
 ## Checking the symmetry reduction
 
@@ -93,13 +94,13 @@ to resume at the first unfinished template.
 
 ~~~sh
 set -eu
-for d in 4
+for d in 4 5
 do
     python3 -IB five-progressions.py "$d" --compare "five-progressions-$d.json"
 done
-python3 -IB five-progressions-audit.py 4
+python3 -IB five-progressions-audit.py 5
 D=$(mktemp -d)
-for d in 4
+for d in 4 5
 do
     python3 -IB five-progressions.py "$d" --work "$D" --controls \
         --compare "five-progressions-$d.json"
