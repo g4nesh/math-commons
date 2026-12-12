@@ -10,9 +10,9 @@ the lower bounds improve from eight to nine.
   leaves at least nine differences.
 
 Thus distance eight would require a nontrivial [phase rotation without
-reversal](rotate13.md). This note does not exclude that case. The
-counts below measure candidates in the stated normalizations. They
-are not counts up to all symmetries.
+reversal](rotate13.md). The [separate rotation check](rotation8.md#coverage)
+records progress on that case. The counts below measure candidates in
+the stated normalizations, before dividing by all symmetries.
 
 ## Rotated reversal
 
