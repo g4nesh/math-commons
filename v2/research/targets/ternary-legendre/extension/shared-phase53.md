@@ -8,7 +8,7 @@ the first row $X$ to the conjugate reversal of the second. The rows
 in this new pair are $X,UX$ and their letter 1 occupies $E,E^*$.
 The order $d$ of $U$ modulo shifts divides $5\cdot157\cdot1613$.
 
-**Order 157 is impossible.** The order must be divisible by 1613 or equal to 785. The search below also covers 6 of the 12 classes of order 785.
+**Order 157 is impossible.** The order must be divisible by 1613 or equal to 785. The search below also covers 9 of the 12 classes of order 785.
 
 ## Fifteen remaining operators when 1613 does not divide the order
 
@@ -74,6 +74,9 @@ zero integer skew and checks the actual directed transitions.
 | [6](shared-phase53-06.json.gz) | 785 | 25 | 167809411084054 | 482,032 | 962,652 | 15,004 | 1,684 | 18 | 0 |
 | [7](shared-phase53-07.json.gz) | 785 | 25 | 478992402255971 | 481,356 | 963,252 | 14,996 | 1,570 | 10 | 0 |
 | [8](shared-phase53-08.json.gz) | 785 | 29 | 50156273063734 | 482,681 | 958,792 | 69,096 | 7,818 | 6,142 | 0 |
+| [9](shared-phase53-09.json.gz) | 785 | 29 | 69372015519656 | 481,764 | 962,464 | 15,172 | 1,534 | 2 | 0 |
+| [10](shared-phase53-10.json.gz) | 785 | 29 | 208626885179589 | 480,864 | 962,528 | 15,592 | 1,660 | 4 | 0 |
+| [11](shared-phase53-11.json.gz) | 785 | 29 | 242620636584767 | 481,492 | 963,420 | 15,232 | 1,492 | 20 | 0 |
 
 Each receipt stores 64 consecutive ranges of $2^{20}$ indices,
 including the weight histograms, restricted dimensions, counts and
@@ -92,14 +95,14 @@ triples respectively.
 
 ~~~sh
 set -eu
-for i in $(seq 0 8)
+for i in $(seq 0 11)
 do
     f=$(printf "shared-phase53-%02d.json.gz" "$i")
     python3 -IB shared-phase53.py --begin "$i" --end "$((i+1))" --compare "$f"
 done
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mpopcnt mirror-colors.cpp -o "$D/solve"
-for i in $(seq 0 8)
+for i in $(seq 0 11)
 do
     f=$(printf "shared-phase53-%02d.json.gz" "$i")
     python3 -IB shared-phase53.py --begin "$i" --end "$((i+1))" --binary "$D/solve" --work "$D/work" --controls --compare "$f"
