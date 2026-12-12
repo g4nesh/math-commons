@@ -1,6 +1,6 @@
 # Affine matches of one color for minimum-weight quotients at 53
 
-Suppose a period-53 ternary Legendre pair has a quotient of weight 13. Remove its global phase and translation from the second row. If the positions of a color in the first row and of its corresponding color in the second row are affinely equivalent, **the matching map must be a reflection**. This holds for the deficient color and for either corresponding majority color. Existence of a pair with such a reflection remains open.
+Suppose a period-53 ternary Legendre pair has a quotient of weight 13. Remove its global phase and translation from the second row. If the positions of a color in the first row and of its corresponding color in the second row are affinely equivalent, **the matching map must be a reflection**. This holds for the deficient color and for either corresponding majority color. The [full reflection search](mirror-colors.md#period-53) now excludes that last multiplier. Thus no affine map can match corresponding colors.
 
 ## From the quotient to a binary mask equation
 

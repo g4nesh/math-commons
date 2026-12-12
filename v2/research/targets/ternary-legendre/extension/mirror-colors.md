@@ -8,6 +8,13 @@ deficient letters already correspond after the scalar normalization.
 We use the matched color as the first variable. This gives a separate
 traversal that includes the earlier short blocks.
 
+**At 53 no affine map carries any color of one row to the corresponding
+color in the other row when the quotient has weight 13.** The [multiplier
+exclusion](binary-unitary-affine-color53.md) leaves only a reflection, and
+the [seven full searches](#period-53) exclude it. This concerns corresponding
+labels after removing the quotient scalar. It does not exclude a match
+between the two differently labeled majority colors.
+
 ## Eliminating the preimage condition
 
 Write $p=2m+1=3h-1$, and set $K(H)=H+(UH)^*$ over the binary cyclic
@@ -88,8 +95,9 @@ when $e=h$.
 
 ### Period 53
 
-The [completed groups](mirror-colors-53.json) cover 5,777,064 matched color masks
-in 4 of the 7 support classes. No claim about the other 3 classes follows from these groups.
+The [completed groups](mirror-colors-53.json) cover 10,108,760 matched color masks
+in all seven support classes. This excludes every reflected match between
+corresponding colors at quotient weight 13 and period 53.
 The [direct controls](mirror-colors-53-audit.json) include both sizes for each covered group.
 
 | Support | Triples | With preimage | Soluble | Lifts | Balanced | Exact skew | Pairs |
@@ -98,7 +106,10 @@ The [direct controls](mirror-colors-53-audit.json) include both sizes for each c
 | 8976818252114 | 984,539,584 | 737,775,258 | 3,687 | 15,044 | 1,630 | 12 | 0 |
 | 81536280954894 | 985,192,632 | 738,256,067 | 3,716 | 15,256 | 1,470 | 10 | 0 |
 | 97001837431075 | 984,130,984 | 737,430,831 | 3,730 | 15,324 | 1,610 | 6 | 0 |
-| Total | 3,938,400,848 | 2,951,127,966 | 14,696 | 60,308 | 6,122 | 42 | 0 |
+| 140808433329410 | 986,369,112 | 738,908,670 | 3,717 | 15,432 | 1,510 | 32 | 0 |
+| 175925667430658 | 987,670,324 | 737,793,753 | 3,837 | 16,388 | 1,732 | 82 | 0 |
+| 796115423306754 | 983,482,864 | 737,853,168 | 3,536 | 14,404 | 1,872 | 0 | 0 |
+| Total | 6,895,923,148 | 5,165,683,557 | 25,786 | 106,532 | 11,236 | 156 | 0 |
 
 The seven counters in each size record count eligible triples $(E,C,S)$,
 triples with a preimage, triples with a solution modulo four, all lifts,
@@ -139,8 +150,8 @@ Without a binary the main search rereads completed batches only.
 python3 -IB mirror-colors-summary.py mirror-colors-53.json --audit mirror-colors-53-audit.json --replay
 D=$(mktemp -d)
 c++ -O3 -std=c++17 -mpopcnt mirror-colors.cpp -o "$D/solve"
-python3 -IB mirror-colors.py "$D/work" 53 --supports 738835574146 8976818252114 81536280954894 97001837431075 \
+python3 -IB mirror-colors.py "$D/work" 53 \
     --binary "$D/solve" --compare mirror-colors-53.json
-python3 -IB mirror-colors-audit.py "$D/work" 53 --supports 738835574146 8976818252114 81536280954894 97001837431075 \
+python3 -IB mirror-colors-audit.py "$D/work" 53 \
     --compare mirror-colors-53-audit.json
 ~~~
