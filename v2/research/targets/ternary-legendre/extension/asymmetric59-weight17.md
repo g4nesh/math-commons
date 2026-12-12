@@ -15,13 +15,13 @@ partial.** Only completed shapes appear in the physical results.
 
 ## Completed shapes
 
-The [physical receipt](asymmetric59-weight17-results.json) covers 35,589
-of the 71,198 tasks. The other 35,609 tasks lie outside this receipt.
+The [physical receipt](asymmetric59-weight17-results.json) covers 38,357
+of the 71,198 tasks. The other 32,841 tasks lie outside this receipt.
 Each completed orbit has zero exact pairs. Orbit numbers follow the
 catalog order and start at zero.
 
 The [vector worker](asymmetric59-vector17.md) produced the results for
-orbits 0, 1, 2, 7, 19, 23. The remaining rows used the reference worker.
+orbits 0, 1, 2, 7, 10, 19, 23. The remaining rows used the reference worker.
 The two builds ran with separate plans and the same input catalog.
 For each vector orbit the original driver verified all transferred
 checkpoints and gave the same receipt as the vector run. This checks
@@ -36,6 +36,7 @@ also repeats the first task of every shape with both executables.
 | 3 | 2,685 | 1,441,498,401,405 | 90,093,281,402 | 510,256 | 39,541 | 0 |
 | 7 | 2,777 | 1,490,890,525,401 | 46,590,499,011 | 528,429 | 41,027 | 0 |
 | 8 | 2,660 | 1,428,076,628,580 | 89,255,103,704 | 504,732 | 39,315 | 0 |
+| 10 | 2,768 | 1,486,058,687,184 | 92,878,809,125 | 525,563 | 40,612 | 0 |
 | 14 | 2,686 | 1,442,035,272,318 | 90,127,499,940 | 509,504 | 39,865 | 0 |
 | 16 | 2,681 | 1,439,350,917,753 | 89,960,002,466 | 508,547 | 39,673 | 0 |
 | 18 | 2,645 | 1,420,023,564,885 | 88,751,102,509 | 502,262 | 38,918 | 0 |
@@ -118,8 +119,8 @@ lags. A witness pauses the run. Verification rebuilds every packet
 and checks exact coverage and all recorded counters.
 
 ~~~sh
-python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 0 1 2 3 7 8 14 16 18 19 21 23 25 --run "$D/phase"
-python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 0 1 2 3 7 8 14 16 18 19 21 23 25 --verify "$D/verified.json"
+python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 0 1 2 3 7 8 10 14 16 18 19 21 23 25 --run "$D/phase"
+python3 -IB asymmetric59-run17.py "$D/tasks" --orbits 0 1 2 3 7 8 10 14 16 18 19 21 23 25 --verify "$D/verified.json"
 python3 -IB asymmetric59-results17.py "$D/verified.json" --compare asymmetric59-weight17-results.json
 ~~~
 
