@@ -1,0 +1,125 @@
+# Affine matches of differently named majority colors
+
+Use a [binary quotient](mirror-blocks.md#three-fixed-masks) of weight
+13 at period 53 or 59 and remove the scalar. The deficient colors
+correspond, so a match of differently named colors under an affine map
+must use both majority labels. [Translations](translate13.md) and
+[reflections](mirror-colors.md#different-labels-under-a-reflection) are
+excluded at both periods. The search below concerns the other multipliers.
+
+## A reduction to one mask
+
+Write $Y=UX$ and $p=3h-1$. Let $D_s$ send position $i$ to $si$ modulo
+$p$. Take the affine map from the second row to the first. For $s\ne1$
+a common translation puts its unique fixed point at zero, leaving the
+operator $U$ unchanged. Order the labels so that $X_0=D_s Y_1$. Put
+$L=D_s U$ on binary masks and write
+\[
+  E=X_0,\qquad D=X_1=L^{-1}E,\qquad T=D_sY_0=LE .
+\]
+The first two masks are $(E,D)$ in the first row and $(T,E)$ in the
+reindexed second row. Each remaining mask is the complement of the union
+of the first two. Thus the required conditions before checking lags are
+\[
+ |E|=|D|=|T|=h,\qquad E\cap(D\cup T)=\varnothing .
+\]
+They suffice for both partitions and the quotient relation since
+$LJ=J$ on the all-ones mask $J$. For the lag tests use $(UE,UD)$ in
+the original order of the second row.
+
+Exchange the rows, reverse both and interchange labels 0 and 1.
+The normalized quotient remains $U$ since $UU^*=1$ and interchanging
+two labels is a common phase rotation and conjugation. The new first
+mask is $(UD)^*$ and the multiplier becomes $s^{-1}$. This involution
+preserves the pair equations. The only self-inverse multipliers are
+$1,-1$. Use the smaller of $s,s^{-1}$ in each remaining orbit, giving
+25 representatives at 53 and 28 at 59 for each $U$.
+
+## Enumerating the sets
+
+To favor the denser half of $E$, let $H$ be the first $(p-1)/2$ sites.
+Split into two disjoint cases. Either $|E\cap H|\ge h/2$ or there are
+at least $h/2+1$ sites of $E$ in the complement. In each case put the
+chosen half last in the basis, reserving an anchor outside it. All
+possible $E$ are even because $h$ is even. A basis for the even space
+toggles each non-anchor site together with the anchor. Attach $L^{-1}$
+and $L$ images to each basis vector to carry the three masks together.
+
+The [enumerator](off13.cpp) keeps an affine space of triples.
+Each remaining basis vector owns one site of $E$ on which the seed
+and all other vectors are zero. For the last such vector branch on
+its site $i$. A zero drops the vector. A one adds the vector to the
+seed and imposes $D_i=T_i=0$. To impose this pair of linear equations,
+use the first independent columns of the remaining two-bit projections
+as pivots. Reject a seed whose projection lies outside their span.
+Otherwise reduce the seed and every other column by those pivots
+and drop the pivots. This preserves the owned sites of the remaining
+vectors and gives all solutions in the branch.
+
+Prune only by the counts of forced ones, forced zeros and the maximum
+possible count in the chosen half. With at most nine variables left,
+traverse the entire affine space in Gray order. Check both disjointness
+conditions, all three sizes and the half condition. Optional AVX-512
+instructions perform the disjointness tests on eight consecutive
+assignments together. Reversing the lane order on alternate blocks
+preserves the scalar order. The two half searches can encounter the
+same balanced assignment before checking the final half condition.
+Only its own half can emit it.
+
+## Period 53
+
+The [receipt](off13-53.json) and [archived masks](off13-53-masks.json.gz)
+cover 2 of 7 support classes. The remaining 5 classes are open.
+All 26,319 balanced triples fail skew by lag 8.
+
+| Support | Multipliers | Assignments | Disjoint | Sized | Balanced | Exact skew | Pairs |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 738835574146 | 25 | 135,493,050,112 | 405,834 | 14,989 | 13,041 | 0 | 0 |
+| 8976818252114 | 25 | 135,518,983,552 | 405,786 | 15,367 | 13,278 | 0 | 0 |
+| Total | 50 | 271,012,033,664 | 811,620 | 30,356 | 26,319 | 0 | 0 |
+
+## Checks and reproduction
+
+Each support class records the multipliers in increasing order. For
+each multiplier the two counter lists follow the order of the two
+half searches. They count visited nodes, terminal spaces, assignments,
+disjoint triples, triples of the required sizes, balanced triples
+in the designated half, exact skew passes and pairs. The final maps
+count first failures of skew and, among its survivors, agreements.
+
+The [driver](off13.py) checks the two forward images and the inverse
+representative identity on every balanced output. It computes directed
+lag counts from the two words in their original indexing. The archive
+contains $E$ for each such record in support, multiplier and half order.
+It suffices to reproduce all balanced rows, check their rejections and
+reconstruct the output digest. Verifying completeness requires the
+full enumeration.
+
+For small controls, try every unitary binary operator and every nonzero
+multiplier, including $1,-1$. Enumerate both majority masks directly
+and compare all $E$ with the solver at two cutoffs. At period 5 the
+20 jobs give 60 balanced triples and 20 pairs. At period 11 the
+330 jobs give 5,500 triples and 220 pairs. At the first support in
+each larger period a [second check](off13-control.py) takes $s=1$
+and expands the [translation archive](translate13.md) at shift zero.
+The resulting sets agree exactly, with 1,113 masks at 53 and 1,416
+at 59.
+
+The first driver command for each period checks its archive. The
+control and full run use the executable. Add the compiler option
+`-mavx512f` on a supporting host to enable the eight-lane test.
+Completed multipliers are checkpointed separately. Reusing a working
+directory checks source and binary digests. A pair at 53 or 59 stops
+the search for review.
+
+~~~sh
+set -eu
+D=$(mktemp -d)
+c++ -O3 -std=c++17 -mpopcnt off13.cpp -o "$D/solve"
+python3 -IB off13.py 53 --supports 738835574146 8976818252114 \
+    --compare off13-53.json --archive off13-53-masks.json.gz
+python3 -IB off13-control.py "$D/solve" 53
+python3 -IB off13.py 53 --supports 738835574146 8976818252114 \
+    --work "$D/work" --binary "$D/solve" --controls \
+    --compare off13-53.json --archive off13-53-masks.json.gz
+~~~
