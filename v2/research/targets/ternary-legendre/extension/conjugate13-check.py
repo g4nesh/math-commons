@@ -13,7 +13,13 @@ need,Ring = M["need"],M["Ring"]
 def check(inv,file):
     data = json.loads(file.read_bytes())
     p,d,rows = (data[k] for k in ("period","distance","rows"))
-    need(p in (53,59) and 9<=d<=12 and data["config"]==M["config"](),"parameters")
+    if d==13:
+        extra = runpy.run_path(str(HERE/"conjugate13-extend.py"))
+        inv,config = extra["inventory"](),extra["config"]()
+    else:
+        need(9<=d<=12,"distance")
+        config = M["config"]()
+    need(p in (53,59) and data["config"]==config,"parameters")
     need([r["support"] for r in rows]==M["I"]["SHORT"]["masks"](p),"support order")
     actual = []
     for row,source in zip(rows,inv[str(p)],strict=True):
