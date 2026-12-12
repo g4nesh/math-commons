@@ -6,6 +6,7 @@ the lower bounds improve from eight to nine.
 
 * If the rows are read in opposite directions, **at least nine sites
   differ** even after arbitrary shifts and alphabet permutations.
+  The [distance-nine calculation](reversal9.md) raises this to ten.
 * In the same direction a relative transposition of letters also
   leaves at least nine differences. A [further check](exchange9.md)
   raises that bound to ten.
