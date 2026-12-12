@@ -66,6 +66,10 @@ conjugate and reverse the second row first. That operation preserves
 its autocorrelations. General relative dilations are outside this
 argument.
 
+The [sum of squares calculation](shared-color-energy.md) also bounds
+the winding magnitudes and the deviations of agreement counts from
+$h-1$ in any row with a shared color.
+
 ## Recovering the mate
 
 Given the first word and the normalized shared set, the only possible
