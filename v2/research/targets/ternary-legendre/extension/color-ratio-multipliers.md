@@ -29,6 +29,11 @@ when the transformation on the masks is a binary unitary cyclic
 convolution. A comparison of ratios alone permits arbitrary nonzero
 scale.
 
+At 59 without the odd-winding assumption, a norm-one comparison
+at any other multiplier requires [identity autocorrelation modulo
+two](unit-spectrum59.md#why-this-case-matters). The search there
+is partial.
+
 ## A common field element
 
 Put $n=(p-1)/2$. Reversal on $K$ acts by $x^*=x^{2^n}$.
