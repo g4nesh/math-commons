@@ -4,6 +4,9 @@
 At length 53 a pair with just one nonreal lag up to sign is impossible. The [full census](skew-lags53-result.json) contains 60,602 distinct normalized single-lag profiles and zero matches. At length 59 the necessary absolute winding magnitudes are **2, 4, 6, 8 or 10**. Each word's three color transforms must be pairwise coprime in the cyclotomic integer ring, and each must be coprime to its own conjugate. The length-59 case remains open.
 <!-- /digest -->
 
+At length 59 an [integral polynomial argument](single-common59.md)
+excludes a shared color at magnitude ten.
+
 ## The parity and spectral restrictions
 
 Let $p=3h-1$ be an odd prime and normalize both words to color-class sizes $(h-1,h,h)$ as in the [pair reduction](README.md#why-reflections-suffice). For a word $w$ with classes $E,F,G$ in that order, let $M(s)$ count agreements at shift $s$. Define

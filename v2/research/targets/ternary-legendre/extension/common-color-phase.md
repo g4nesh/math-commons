@@ -8,6 +8,10 @@ At length 53 or 59, suppose a color in each word occupies exactly the same sites
 
 The existing [three-change](three-mixed.md) and [two-letter four-change](four-frontier-shared.md) exclusions give the lower bound for \(S\). This note proves the lower bound for \(C\), which can count different positions. It also gives the reflection obstruction at every distance.
 
+At 59 the [single-lag trace bound](single-common59.md) also rules
+out a shared color if there is just one nonreal lag up to sign and its
+absolute winding is ten.
+
 ## The three blocks have the same binary phase
 
 Let \(W\) take values \(+1,-1\) on \(C\) according as the common letter is \(\omega,\omega^2\), and vanish elsewhere. Let \(\delta\) take values \(+1,-1\) on \(S\) according to the orientation of the switch. Use \(Z\) for the cyclic shift, star for reversal, and \(J\) for the all-ones element. Put \(p=3h-1\), \(e=|E|\). As in the [common-color equations](four-frontier-shared.md), the two ordinary complex words are
