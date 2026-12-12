@@ -60,6 +60,10 @@ The receipt binds the sorted orientations, power witnesses, signed
 norms and divisors to one digest per orbit. Regenerating the screen
 also recovers the list of signs for each worker.
 
+A [portable checkpoint](search-checkpoint.md#portable-weight-17-tasks)
+restores the saved task outputs and regenerates their packet hashes without
+repeating the full phase traversal. The steps below give a fresh replay.
+
 ## Controls and replay
 
 The two pilot inputs use the first surviving orientation of orbits
