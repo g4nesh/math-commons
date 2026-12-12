@@ -164,7 +164,7 @@ dilation fixes $I(z)$ exactly when it carries $z$ to one of the six
 ratios. In particular $I(z)$ has degree $n$ if two color norms
 coincide, and $2n$ otherwise. For any second row, at most two
 multipliers can match these invariants. If there are two, they
-are negatives of each other.
+are negatives of each other. The [cross-row calculation](color-ratio-multipliers.md) further restricts the multipliers using the common autocorrelation.
 
 There is also a test inside the fixed field. Put $N(A)=AA^*$,
 $D=A^*B+AB^*$ and $r_A=N(A)/D$, and likewise for the other
