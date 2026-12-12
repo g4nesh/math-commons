@@ -9,6 +9,7 @@ restrictions on the agreements in each row. For $s\ne0$ let
 Then **$4\le Q\le20$ and $Q$ is even**. Also, some $a_s$ is odd.
 Every $|a_s|\le2$, so all nonzero-lag agreements lie in
 **$\{15,17,19,21,23\}$**.
+The [four-lag test](character-four59.md) covers part of the case $Q=4$.
 These conditions do not settle the rank-30 case.
 
 ## Power and fourth moment
