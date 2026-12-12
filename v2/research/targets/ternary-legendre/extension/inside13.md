@@ -170,6 +170,18 @@ An invariant set would have size 0 or 1 modulo 13, excluding 18.
 Consequently the six families of affine images at period 53 have
 $6\cdot53\cdot52=16{,}536$ distinct sets in total.
 
+## Period 59
+
+The [receipt](inside13-59.json) and [archived masks](inside13-59-masks.json.gz)
+cover 2 of 4 support classes. The remaining 2 classes are open.
+All 52,950 balanced choices fail skew by lag 9.
+
+| Support | Multipliers | Independent sets | Disjoint | Balanced | Exact skew | Pairs |
+|---:|---:|---:|---:|---:|---:|---:|
+| 42147678219 | 28 | 1,435,017,710,280 | 121,613 | 26,426 | 0 | 0 |
+| 152950555145 | 28 | 1,435,017,710,280 | 122,404 | 26,524 | 0 | 0 |
+| Total | 56 | 2,870,035,420,560 | 244,017 | 52,950 | 0 | 0 |
+
 ## Checks and reproduction
 
 The receipt gives each multiplier, the number of crossing edges, the
@@ -201,4 +213,9 @@ python3 -IB inside13.py 53 \
 python3 -IB inside13.py 53 \
     --work "$D/work" --binary "$D/solve" --controls \
     --compare inside13-53.json --archive inside13-53-masks.json.gz
+python3 -IB inside13.py 59 --supports 42147678219 152950555145 \
+    --compare inside13-59.json --archive inside13-59-masks.json.gz
+python3 -IB inside13.py 59 --supports 42147678219 152950555145 \
+    --work "$D/work" --binary "$D/solve" --controls \
+    --compare inside13-59.json --archive inside13-59-masks.json.gz
 ~~~
