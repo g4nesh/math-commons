@@ -1,7 +1,9 @@
 # Affine equivalence of majority colors within a row
 
 Suppose a ternary Legendre pair at period 53 or 59 has quotient of weight
-13. Let $p=3h-1$. **At 53 the six color masks have 16,536 distinct affine images in total.**
+13. Let $p=3h-1$. At both periods the three colors in either row
+belong to **three distinct affine orbits with trivial stabilizers**.
+At 53 the six color masks have 16,536 distinct affine images in total.
 The question here is whether an affine map of the sites
 can send the $h$ positions of one majority letter to the $h$ positions of
 the other **in the same row**. The [cross-row test](off13.md) has different
@@ -177,14 +179,24 @@ $6\cdot53\cdot52=16{,}536$ distinct sets in total.
 ## Period 59
 
 The [receipt](inside13-59.json) and [archived masks](inside13-59-masks.json.gz)
-cover 2 of 4 support classes. The remaining 2 classes are open.
-All 52,950 balanced choices fail skew by lag 9.
+cover all 4 support classes.
+All 106,468 balanced choices fail skew by lag 10.
 
 | Support | Multipliers | Independent sets | Disjoint | Balanced | Exact skew | Pairs |
 |---:|---:|---:|---:|---:|---:|---:|
 | 42147678219 | 28 | 1,435,017,710,280 | 121,613 | 26,426 | 0 | 0 |
 | 152950555145 | 28 | 1,435,017,710,280 | 122,404 | 26,524 | 0 | 0 |
-| Total | 56 | 2,870,035,420,560 | 244,017 | 52,950 | 0 | 0 |
+| 558568772617 | 28 | 1,435,017,710,280 | 121,673 | 26,722 | 0 | 0 |
+| 562658353245 | 28 | 1,435,017,710,280 | 122,355 | 26,796 | 0 | 0 |
+| Total | 112 | 5,740,070,841,120 | 488,045 | 106,468 | 0 | 0 |
+
+Thus at 59 each row separately has three distinct affine orbits of
+color masks. The deficient size again separates the third color.
+By the [stabilizer calculation](reflected59.md) all three orbits are
+free, giving $3\cdot59\cdot58=10{,}266$ distinct images per row.
+Counting the two rows together additionally requires excluding
+[cross-row matches of different labels](off13.md#period-59) and
+[corresponding labels](mirror-colors.md#period-59).
 
 ## Checks and reproduction
 
@@ -217,9 +229,9 @@ python3 -IB inside13.py 53 \
 python3 -IB inside13.py 53 \
     --work "$D/work" --binary "$D/solve" --controls \
     --compare inside13-53.json --archive inside13-53-masks.json.gz
-python3 -IB inside13.py 59 --supports 42147678219 152950555145 \
+python3 -IB inside13.py 59 \
     --compare inside13-59.json --archive inside13-59-masks.json.gz
-python3 -IB inside13.py 59 --supports 42147678219 152950555145 \
+python3 -IB inside13.py 59 \
     --work "$D/work" --binary "$D/solve" --controls \
     --compare inside13-59.json --archive inside13-59-masks.json.gz
 ~~~
