@@ -1,0 +1,9 @@
+0 6 10 13 3 links=1 mat=68
+0 6 10 14 4 links=33 mat=608
+0 6 10 15 5 links=280 mat=3002 place=86
+0 7 9 16 3 links=3854 mat=15861 place=922
+0 7 9 17 4 links=13354 mat=55668 place=9048
+0 7 9 18 5 links=41629 mat=180051 place=30347
+0 8 8 17 3 links=7512 mat=31686 place=1306
+0 8 8 18 4 links=23686 mat=103604 place=12936
+0 8 8 19 5 links=67094 mat=320305 mix=48 place=40961 triple=48 two=48

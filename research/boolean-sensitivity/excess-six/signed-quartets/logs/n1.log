@@ -1,0 +1,6 @@
+1 6 9 8 0 mat=5
+1 6 9 9 1 links=1 mat=51
+1 7 8 8 -2 core=1 domains=1 links=2 mat=5 mix=1 place=1 triple=1 two=1
+1 7 8 9 -1 core=2 domains=2 flag=2 links=26 mat=51 mix=13 place=4291 triple=13 two=13
+1 7 8 10 0 core=24 domains=612 flag=16 links=199 mat=315 mix=5867 place=107333 triple=5483 two=5467
+1 7 8 11 1 core=310 domains=12101 flag=46 links=789 mat=1203 mix=176015 place=868824 triple=113099 two=112375

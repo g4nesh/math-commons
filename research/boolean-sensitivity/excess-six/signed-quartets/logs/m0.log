@@ -1,0 +1,13 @@
+0 6 10 13 3 mat=335
+0 6 10 14 4 links=127 mat=3610
+0 7 9 13 0 links=30 mat=335
+0 7 9 14 1 links=432 mat=4118 place=875
+0 7 9 15 2 links=2496 mat=19285 place=52426
+0 7 9 16 3 links=9968 mat=68161 mix=10 place=106399 triple=10 two=7
+0 7 9 17 4 links=33597 mat=215397 place=1155
+0 8 8 13 -1 links=17 mat=199
+0 8 8 14 0 links=224 mat=2153 place=1150
+0 8 8 15 1 links=1334 mat=10563 place=111903
+0 8 8 16 2 links=5470 mat=38309 mix=9 place=465281 triple=9 two=9
+0 8 8 17 3 links=18830 mat=122617 place=457104
+0 8 8 18 4 links=57415 mat=373001 place=4430
