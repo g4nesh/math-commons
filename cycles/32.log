@@ -1,0 +1,3 @@
+cut 3 2 H=55455 W=5 U=6 spent=65 rows 7 21 13 16 127 127 127 127 127 28 57
+cut 3 2 H=55455 W=5 U=6 spent=65 rows 14 21 6 9 127 127 127 127 127 28 86
+3 rows 657 pairs 25720 charged=419135 cut=2 faces=14834 nodes=114618 passed=307818 read=64111 shapes=21175 sums=17797 tables=811711 unit=17797
