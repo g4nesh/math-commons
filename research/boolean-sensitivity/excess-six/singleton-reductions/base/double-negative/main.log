@@ -1,0 +1,8 @@
+0 rows 97 pairs 372 charged=69 passed=63 shapes=315 tables=69
+1 rows 295 pairs 3413 charged=11124 faces=320 nodes=1719 passed=9515 read=1247 shapes=21175 sums=362 tables=11505 unit=362
+2 rows 303 pairs 228 charged=34 passed=34 shapes=7773 tables=34
+5 rows 830 pairs 12954 charged=63684 faces=1017 nodes=40555 passed=51849 read=3567 shapes=67051 sums=1175 tables=74660 unit=1175
+7 rows 902 pairs 7684 charged=24463 faces=73 nodes=505 passed=20370 read=360 shapes=75947 sums=87 tables=25615 unit=87
+9 rows 644 pairs 626 charged=213 passed=107 shapes=33912 tables=213
+10 rows 775 pairs 1545 charged=203 passed=201 shapes=34334 tables=203
+11 rows 834 pairs 1817 charged=238 faces=39 nodes=10631 passed=238 read=109 shapes=49559 sums=57 tables=249 unit=57

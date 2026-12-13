@@ -1,0 +1,15 @@
+# Two negative quartets and one exceptional pair
+
+Private conditional follow-up to **c486a28738b2e928b8b4e9cbab3e9504433189e6**. Use [its assumptions and graph reductions](base/README.md), including exclusion of a triangle of three zero weights. Some links in the base excerpts lead back to that earlier private packet. The [base pentagon argument](base/double-negative/proof.md) defines the notation and the minimizing cycle. We address the previously open singleton meetings. For each file in **logs/** the first digit is the mode and the second the exact overlap. These exclusions allow both exceptional pair signs and all flag positions.
+
+## New filters
+
+Among all cycles minimizing the three original criteria, also minimize \(\sum H_i\). This preserves every previous restriction. Modes 3, 4 and 6 have no negative cycle edge. The checker uses the original row generator. In **pentagon.cpp** the class filter counts the labels with both membership bits on the cycle and among all exterior rows. In particular we lift the earlier mode 3 requirement of a zero triangle and instead forbid zero mutual weight between two rows each missing the same cycle weight. The shared signed half-degree can still be negative.
+
+For each row try the charges \(c=-b\) on the five contacts. Allow at most one exceptional charge when the cycle has none, zero otherwise. A noninteraction has charge zero. A zero-weight contact exclusive to a negative has charge one or two. The unsigned pair link bounds three times each adjacent half-degree by \(4w+c+2n\) for \(n\) incident negatives. Any replacement of a cycle vertex by this row has two unit new contacts by evaluation on the new pentagon. If neither creates a negative edge and the row and replaced vertex have the same number of memberships, then for equal exceptional edge counts the two new charges sum to at least the sum of the removed charges by the new minimization rule. This supplements the earlier replacement tests.
+
+Record the intervals of each charge and the sum of the five, separately for zero and one exception in a row. Try each possible row paying the exception and also none. Require all five target charges \(B_i\) and their sum within the resulting intervals. Retain only corresponding possibilities in pair and contact tests. Also apply the [jump test](jump.md). All further sum tests, triangle variables, and branching on column edge choices are as in the base calculation. An undecided leaf counts as a survivor. The logs require zero survivors.
+
+To reproduce, run **bash replay.sh 33** for example, replacing 33 by the two digits of each included log. The last stage of the pipeline compares the exact output. Python 3.11 or later and GNU C++17 with assertions are required. No network access is used.
+
+The four logs exclude mode 3 with overlap three, mode 4 with overlap zero and mode 6 with either remaining overlap. Modes 3 at one and two and 4 at one remain open here, as does the separate bipartite branch. Run python3 -IB controls.py for the cubic profiles and an explicit six-vertex cubic from the projective plane. Deleting one face fails its Boolean test.
