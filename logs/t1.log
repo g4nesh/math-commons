@@ -1,0 +1,10 @@
+1 5 10 8 4 mat=5
+1 5 10 9 5 mat=48
+1 6 9 10 2 links=36 mat=302 place=8
+1 6 9 11 3 links=181 mat=1072 place=134
+1 6 9 12 4 links=774 mat=3361 mix=284 place=921 triple=160 two=159
+1 6 9 13 5 links=2459 mat=9443 mix=3302 place=1977 triple=76 two=76
+1 7 8 12 2 links=2642 mat=3965 place=240
+1 7 8 13 3 domains=146 links=7565 mat=11749 mix=7061 place=2304 triple=3843 two=3651
+1 7 8 14 4 domains=3539 links=21096 mat=33700 mix=152072 place=10510 triple=52809 two=51985
+1 7 8 15 5 domains=186 links=56800 mat=92861 mix=416811 place=16232 triple=13566 two=12305

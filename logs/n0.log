@@ -1,0 +1,7 @@
+0 7 9 13 0 links=9 mat=68 place=1
+0 7 9 14 1 links=118 mat=667 place=14552
+0 7 9 15 2 domains=15 links=834 mat=3725 mix=64 place=306776 triple=64 two=59
+0 8 8 13 -1 links=5 mat=41 place=1
+0 8 8 14 0 links=64 mat=360 place=10151
+0 8 8 15 1 domains=2 links=447 mat=2017 mix=7 place=296927 triple=7 two=7
+0 8 8 16 2 domains=16 links=2127 mat=8879 mix=229 place=2258367 triple=227 two=222
