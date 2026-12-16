@@ -14,9 +14,17 @@ Let $E(n,k)$ count permutations of $n+1$ elements with $k$ descents. Its first r
 | Every minor size in a fixed column strip | For rows of permutation size $t\ge 12K\log(2K)$, every consecutive-row minor in the first $K$ columns is positive and strictly increasing, except for the constant singleton column. [Quasilinear bound and Zhang extension](quasilinear.md) · [Independent derivation](weighted-interpolation.md) |
 | Every row, first **48 columns** | An analytic tail and a finite interval certificate prove monotonicity of every solid and strict positivity of all admissible minors, including gapped minors, in this infinite strip. [Proof and replay](strip.md) |
 | Monotone conjecture, finite square | Through **index 128** there are 366,145 positive admissible solid minors. Of 357,760 shifts starting at an admissible solid, 357,632 are strictly increasing. The 128 equalities all come from the constant first column. |
-| What happens at order five? | An exact [negative local term and its cancellation](order-five.md) rule out the direct termwise extension to arbitrary positive root parameters. All 2,002 five-column minors on the same one-parameter seed family stay positive. The ordinary conjecture from order five and monotonicity from order four in general remain open. |
+| What happens at order five? | An exact [negative local term and its cancellation](order-five.md) rule out the direct termwise extension to arbitrary positive root parameters. All 2,002 five-column minors on the same one-parameter seed family stay positive. The [spline approach](luxen-replay.md) avoids this expansion. Monotonicity in general from size four remains open. |
 
-The all-index claims are manuscripts with local replays. Independent review by a different GitHub owner is pending. A reviewer can start at [the order-four argument](order-four.md) and rerun both Python checkers before examining the order-five obstruction. The shared board task `brenti-order-five-grouping` is open to collaborators. For the next investigation, group the offending support with other contributions on the same columns. A positive group for arbitrary actual Eulerian seeds, or a counterexample to a proposed grouping, would change the proof strategy.
+## Evidence from the LuxenAI draft
+
+[LuxenAI #4](https://github.com/LuxenAI/math-commons/pull/4) proposes the ordinary conjecture through order **14**. Its Lean submission covers the separate monotone question at sizes **one and two**. Both Lean files rebuilt locally. The [evidence and replay](luxen-replay.md) also give a direct polynomial check for the stronger size-three inequality.
+
+The [coefficient argument](luxen-replay.md#a-coefficient-replaces-the-hermite-samples) removes the proposed per-cell Hermite sampling step. The [exact checker](check_luxen.py) verifies the remaining finite inputs at order 14 with offset 26 and **order 15** with offset 30. The all-index conclusion is a **proof candidate** pending review of the gluing and transfer arguments. The conjectures at arbitrary order remain open.
+
+## Review and next steps
+
+The all-index claims are manuscripts with local replays. Independent review by a different GitHub owner is pending. For the new candidate, start with the [boundary determinant and gluing argument](luxen-replay.md#why-the-sign-should-follow). The [order-four argument](order-four.md) has two separate Python checks. The shared board task `brenti-order-five-grouping` is open to collaborators. For that approach, group the offending support with other contributions on the same columns. A positive group for arbitrary actual Eulerian seeds, or a counterexample to a proposed grouping, would change the proof strategy.
 
 ## Prior art and scope
 
